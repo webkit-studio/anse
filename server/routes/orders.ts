@@ -1,6 +1,6 @@
 import { dodaniBody, orderCreateBody, orderUpdateBody, phaseBody } from "../../shared/api-contracts";
 import { chybejiciDodani, dodavatelNazev, type DodaniRow } from "../../shared/dodani";
-import { castkaHalere, czDate, items as czItems } from "../../shared/format";
+import { castkaHalere, czDate, items as czItems, zapisZeStareZalozky } from "../../shared/format";
 import { paramyZDefinice, paramyZKonfiguratoru } from "../../shared/item-view";
 import { konfigSummary } from "../../shared/konfigurator";
 import {
@@ -195,7 +195,7 @@ export const orderRoutes: Route[] = [
       join contacts c on c.id = o.contact_id
       where o.phase in ('k_zamereni', 'k_montazi')
         and (${!mine} or ${ctx.user.id} = any(o.assignee_ids))
-      order by coalesce(o.term_montaz, o.measured_at, current_date), o.measured_time nulls last, o.created_at
+      order by coalesce(o.term_montaz, o.measured_at, current_date), case when o.phase = 'k_zamereni' then o.measured_time end nulls last, o.created_at
     `;
     const contacts = await db`
       select c.id, c.name, c.phone, c.place, c.fresh, c.assignee_ids, c.cancelled,
@@ -418,6 +418,12 @@ export const orderRoutes: Route[] = [
 
     if (ctx.user.role !== "kancelar" && OFFICE_ONLY_FIELDS.some((k) => body[k] !== undefined)) {
       throw new ApiError(403, "Tyto údaje může měnit jen kancelář.");
+    }
+    for (const key of ["price_customer", "price_montage"] as const) {
+      const nova = body[key];
+      if (nova !== undefined && zapisZeStareZalozky(before[key] as string | undefined, nova)) {
+        throw new ApiError(409, "Aplikace se mezitím aktualizovala. Načti stránku znovu.");
+      }
     }
     if (
       body.kind !== undefined &&

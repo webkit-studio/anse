@@ -541,7 +541,7 @@ test("zrušená zakázka technika není v Moje ani Čeká, je v Archivu; Dnes uk
   await expect(sekce("Moje").locator(".card", { hasText: ZIVA })).toBeVisible();
   await expect(page.locator(".card", { hasText: ZRUSENA })).toHaveCount(0);
   // „Čeká" drží jen K nacenění — žádná zrušená, hotová ani k fakturaci.
-  await expect(sekce("Čeká").locator(".badge", { hasText: /Zrušeno|Hotovo/ })).toHaveCount(0);
+  await expect(sekce("Čeká").locator(".card").filter({ hasNotText: "K nacenění" })).toHaveCount(0);
 
   await page.getByRole("button", { name: "Archiv", exact: true }).click();
   await expect(sekce("Archiv").locator(".card", { hasText: ZRUSENA })).toBeVisible();

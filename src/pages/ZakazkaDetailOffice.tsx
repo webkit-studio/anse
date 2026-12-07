@@ -247,6 +247,7 @@ export default function ZakazkaDetailOfficePage() {
   useEffect(() => {
     if (!order || loaded) return;
     setPrice(castkaDoPole(order.price_customer));
+    setPriceChyba(false);
     setInvoice(order.invoice_no);
     setLoaded(true);
   }, [order, loaded]);
@@ -658,7 +659,8 @@ export default function ZakazkaDetailOfficePage() {
                 <Button
                   variant="primary"
                   className="btn-block"
-                  disabled={busy || d.blocking.length > 0}
+                  // Neplatná cena v poli se neuložila — objednat se starou nejde.
+                  disabled={busy || priceChyba || d.blocking.length > 0}
                   onClick={() => void movePhase("k_montazi")}
                 >
                   Objednáno

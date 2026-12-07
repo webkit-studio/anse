@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { orderUpdateBody } from "./api-contracts";
-import { castkaDoPole, castkaHalere, castkaProUlozeni, jenCastka, money } from "./format";
+import {
+  castkaDoPole,
+  castkaHalere,
+  castkaProUlozeni,
+  jenCastka,
+  money,
+  zapisZeStareZalozky,
+} from "./format";
 
 // Cena zakázky a cena práce s desetinnou čárkou (H01 #9). Jedno parsování
 // pro pole, server, blokace i zobrazení — ať se pravidla nerozejdou.
@@ -40,6 +47,28 @@ describe("částky", () => {
     expect(money("18.400")).toBe("18 400 Kč");
     expect(money("dohodou")).toBe("dohodou");
     expect(money("", "bez ceny")).toBe("bez ceny");
+  });
+
+  it("historické tečky po tisících se čtou jako tisíce — blokace i zobrazení souhlasí", () => {
+    expect(castkaHalere("18.400")).toBe(1840000);
+    expect(castkaHalere("1.234.567")).toBe(123456700);
+    expect(castkaHalere("1.500,-")).toBe(150000);
+    expect(castkaDoPole("18.400")).toBe("18400");
+    expect(castkaProUlozeni("18.400")).toBe("18400");
+    // dvě místa za tečkou zůstávají desetinná
+    expect(castkaHalere("18.40")).toBe(1840);
+  });
+
+  it("záložka se starým kódem nesmí desetinnou cenu uložit 100× vyšší", () => {
+    expect(zapisZeStareZalozky("30806.50", "3080650")).toBe(true);
+    expect(zapisZeStareZalozky("3400.05", "340005")).toBe(true);
+    // běžné změny projdou
+    expect(zapisZeStareZalozky("30806.50", "30806.50")).toBe(false);
+    expect(zapisZeStareZalozky("30806.50", "31000")).toBe(false);
+    expect(zapisZeStareZalozky("18400", "18400")).toBe(false);
+    // historický zápis s tečkou po tisících stará záložka opraví správně
+    expect(zapisZeStareZalozky("18.400", "18400")).toBe(false);
+    expect(zapisZeStareZalozky("", "100")).toBe(false);
   });
 
   it("do pole česky s čárkou, píše se jen číslo a oddělovač", () => {

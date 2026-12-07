@@ -58,10 +58,13 @@ const CASTKA = /^(\d{1,9})(?:[.,](\d{1,2}))?$/;
  * nesmysl („dohodou", tři desetinná místa) → null.
  */
 export function castkaHalere(value: string | null | undefined): number | null {
-  const s = (value ?? "")
+  let s = (value ?? "")
     .replace(/\s+/g, "")
     .replace(/kč$/i, "")
     .replace(/[.,]-$/, "");
+  // Historický zápis s tečkami po tisících („18.400", „1.234.567") — desetinná
+  // místa jsou nejvýš dvě, takže trojice za tečkou jsou vždy tisíce.
+  if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
   const m = CASTKA.exec(s);
   if (!m) return null;
   return Number(m[1]) * 100 + Number((m[2] ?? "0").padEnd(2, "0"));
@@ -88,6 +91,16 @@ export function castkaDoPole(value: string | null | undefined): string {
 /** Co jde do pole s částkou napsat: číslice a desetinná čárka / tečka. */
 export function jenCastka(input: string): string {
   return input.replace(/[^\d.,]/g, "");
+}
+
+/**
+ * Záložka otevřená před nasazením H01 bere z ceny jen číslice: z uložených
+ * „30806.50" udělá „3080650" a uložila by je už pouhým opuštěním pole.
+ * Takový zápis server odmítne (409) a klient si zakázku načte znovu.
+ */
+export function zapisZeStareZalozky(ulozeno: string | null | undefined, nova: string): boolean {
+  const stara = (ulozeno ?? "").trim();
+  return /^\d{1,9}\.\d{2}$/.test(stara) && nova === stara.replace(/\D/g, "");
 }
 
 /** Hláška u pole, když částka nedává smysl (stejná na klientu i na serveru). */

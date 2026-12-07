@@ -47,6 +47,8 @@ describe("blokující kroky", () => {
     }
     expect(blockingFor("k_zamereni", { ...full, price_montage: "3400.50" }, 1, false)).toEqual([]);
     expect(blockingFor("k_zamereni", { ...full, price_montage: "0.50" }, 1, false)).toEqual([]);
+    // historický zápis s tečkou po tisících je platná cena
+    expect(blockingFor("k_zamereni", { ...full, price_montage: "3.400" }, 1, false)).toEqual([]);
   });
 
   it("cena zakázky: desetinná projde, ručně psaný text ne", () => {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { HOURLY_RATE } from "@shared/types";
-import { castkaDoPole, castkaHalere, jenCastka, money } from "@shared/format";
+import { CASTKA_CHYBA, castkaDoPole, castkaHalere, jenCastka, money } from "@shared/format";
 import { api, isConflict } from "../api/client";
 import { useInvalidateOrder, useOrder } from "../api/hooks";
 import { TechDetailFramed } from "../components/Shell";
@@ -47,7 +47,7 @@ export default function CenaPracePage() {
       return;
     }
     if (halere === null) {
-      setChyba("Zadej částku, např. 3400 nebo 3400,50 (nejvýš 2 desetinná místa).");
+      setChyba(CASTKA_CHYBA);
       return;
     }
     setBusy(true);

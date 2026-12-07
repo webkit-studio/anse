@@ -188,7 +188,7 @@ export default function ZakazkyPage() {
           </section>
         ))}
 
-      {shown === 0 && !orders.isPending && (
+      {shown === 0 && !orders.isPending && !orders.isPlaceholderData && (
         <EmptyState title="Žádné zakázky">
           <p>
             {filter === "vse"

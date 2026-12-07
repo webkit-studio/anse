@@ -122,8 +122,8 @@ test("feed: jen přidělené zakázky, bez cen, bez zrušených, hotové jen mě
   const marekText = (await stahniFeed(anonym, await mujOdkaz(marek))).text.replace(/\r\n /g, "");
   expect(marekText).toContain(`SUMMARY:Zaměření · ${jmenoB}\r\n`);
   expect(marekText).not.toContain(jmenoA);
-  expect(marekText).not.toContain("51 707");
-  expect(marekText).not.toContain("6 420");
+  // Cena se ukládá jednotně bez mezer (H01 #9) — hledat oba tvary.
+  for (const cena of ["51 707", "51707", "6 420", "6420"]) expect(marekText).not.toContain(cena);
 
   // Hotová zakázka: 40 dní po dokončení z feedu zmizí, 5 dní po dokončení v něm je
   const sql = db();
