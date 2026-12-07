@@ -101,6 +101,7 @@ formulářů a konfigurátor, exporty, rutiny, drobná změna ve schváleném vz
 
 | Návrh | Issue | Stav | Schváleno |
 |---|---|---|---|
+| D01 detail zakázky | #10 | běží | – |
 
 ## Lane
 
@@ -127,5 +128,9 @@ S stavba · D návrh · H oprava · R revize · P výkon · L drobná úprava pr
 | S04 | Zaměření a montáže v kalendáři (ICS) | #5 | A | #4 | 017 | test + e2e | hotovo |
 | L01 | Přihlášení: uložení do hesel, 90 dní, odvolání session | #6 | A | – | 018 | test + e2e | hotovo |
 | S05 | Vlastní přihlašovací kód v Nastavení | #7 | A | #6 | 019 | test + e2e | hotovo |
+
+| L02 | Odhlášení i pro technika | #8 | A | – | – | test + e2e | spuštěno |
+| H01 | Opravy z provozu (zrušené, podpis, kalendář, ceny, štítek) | #9 | A | #8 | – | test + e2e | čeká |
+| D01 | Návrh: přehlednější detail zakázky | #10 | – | – | – | – | spuštěno |
 
 Tabulka je jen snímek. Pravdu drží issue.
