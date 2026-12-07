@@ -11,6 +11,10 @@ async function prihlasit(page: Page, code: string) {
   await page.goto("/login");
   await page.getByLabel("Přihlašovací kód").fill(code);
   await expect(page).not.toHaveURL(/\/login(\?|$)/);
+  // Načtení po přihlášení musí doběhnout — jinak by čekání na „load" po
+  // odhlášení chytilo tohle.
+  await page.waitForLoadState("load");
+  await expect(page.getByRole("navigation", { name: "Hlavní navigace" }).first()).toBeVisible();
 }
 
 async function bezSession(page: Page) {
@@ -43,6 +47,15 @@ test("technik: Zprávy → Nastavení → Odhlásit, Zpět pak neukáže zakázk
   await expect(odhlasit).toBeVisible();
   expect((await odhlasit.boundingBox())!.height).toBeGreaterThanOrEqual(48);
   await expect(page.getByText("Přihlášený účet: Jakub Svoboda")).toBeVisible();
+
+  // Bez signálu odhlášení neprojde — řekne to toast a nikam se neodchází.
+  await page.route("**/api/logout", (route) => route.abort("internetdisconnected"));
+  await odhlasit.click();
+  await expect(page.getByText(/^Odhlášení se nepodařilo\. Bez připojení/)).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  expect((await page.request.get("/api/me")).status()).toBe(200);
+  await page.unroute("**/api/logout");
+  await expect(odhlasit).toBeEnabled();
 
   // Značka zmizí jen se skutečným načtením stránky (nová paměť = prázdná
   // cache). A s čím stará stránka odchází, zapíše pagehide — přesně tenhle

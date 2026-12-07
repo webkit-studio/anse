@@ -52,10 +52,14 @@ export function useOfficeView(): boolean {
  * přihlašovací formulář. Předtím se přihlášení synchronně vykreslí i ve staré
  * stránce — prohlížeč ji umí po „Zpět" vrátit z back-forward cache tak, jak
  * ji opustil, a bez toho by ukázal zakázky z doby před odhlášením.
+ *
+ * Nepovedené odhlášení (bez signálu) hlásí toast: přežije i zavření panelu,
+ * takže nikdo neodejde od telefonu v domnění, že je odhlášený.
  */
-function useOdhlasit(naChybu: (zprava: string) => void) {
+function useOdhlasit() {
   const logout = useLogout();
   const navigate = useNavigate();
+  const toast = useToast();
 
   function odhlasit() {
     if (logout.isPending) return;
@@ -64,35 +68,23 @@ function useOdhlasit(naChybu: (zprava: string) => void) {
         navigate("/login", { replace: true, flushSync: true });
         window.location.replace("/login");
       },
-      (err: unknown) => naChybu(err instanceof Error ? err.message : "Odhlášení se nepodařilo."),
+      (err: unknown) =>
+        toast(`Odhlášení se nepodařilo. ${err instanceof Error ? err.message : "Zkus to znovu."}`),
     );
   }
 
-  return { odhlasit, pending: logout.isPending };
+  return { odhlasit, pending: logout.isPending, popisek: logout.isPending ? "Odhlašuji…" : "Odhlásit" };
 }
 
 /** Konec panelu Nastavení ve Zprávách: odhlášení a kdo je přihlášený. */
 function OdhlasitRadek() {
   const me = useMe();
-  const [chyba, setChyba] = useState<string | null>(null);
-  const { odhlasit, pending } = useOdhlasit(setChyba);
+  const { odhlasit, pending, popisek } = useOdhlasit();
   return (
     <div className="sheet-odhlasit">
-      <Button
-        className="btn-block"
-        disabled={pending}
-        onClick={() => {
-          setChyba(null);
-          odhlasit();
-        }}
-      >
-        {pending ? "Odhlašuji…" : "Odhlásit"}
+      <Button className="btn-block" disabled={pending} onClick={odhlasit}>
+        {popisek}
       </Button>
-      {chyba && (
-        <p className="field-msg field-msg-error" role="alert">
-          {chyba}
-        </p>
-      )}
       {me.data && <p className="sheet-ucet">Přihlášený účet: {me.data.name}</p>}
     </div>
   );
@@ -271,7 +263,8 @@ export function NotifBell({ variant = "sheet" }: { variant?: "sheet" | "popover"
                 </Link>
                 <h3 className="card-section-title card-section-title-inline sheet-subtitle">E-maily</h3>
                 <NotifPrefsPanel />
-                {/* Technik (a kancelář na telefonu) jinou cestu k odhlášení nemá. */}
+                {/* Technik a kancelář na telefonu jinou cestu k odhlášení nemají;
+                    na monitoru je navíc v levé navigaci (panel je všude stejný). */}
                 <OdhlasitRadek />
               </>
             ) : (
@@ -427,8 +420,7 @@ const RAIL: { to: string; label: string; icon: IconName; end: boolean }[] = [
  *  formulář položky) — kancelář uprostřed práce nesmí přijít o navigaci. */
 export function Rail() {
   const me = useMe();
-  const toast = useToast();
-  const { odhlasit, pending } = useOdhlasit(toast);
+  const { odhlasit, pending, popisek } = useOdhlasit();
   const fresh = useFreshCount();
   const freshCount = fresh.data?.count ?? 0;
 
@@ -453,7 +445,7 @@ export function Rail() {
       <div className="rail-user">
         <span>{me.data?.name}</span>
         <button type="button" className="link-btn" disabled={pending} onClick={odhlasit}>
-          Odhlásit
+          {popisek}
         </button>
       </div>
     </aside>
