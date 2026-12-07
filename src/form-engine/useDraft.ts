@@ -11,8 +11,35 @@ export interface DraftData {
  * Rozepsaný formulář přežije výpadek signálu / zavření prohlížeče.
  * Klíč per zakázka+typ (nová položka) nebo per položka (editace).
  */
+const DRAFT_PREFIX = "anse-draft:";
+
+/** Klíče všech rozepsaných položek v tomhle prohlížeči (i cizích účtů). */
+export function rozepsanePolozky(): string[] {
+  try {
+    const klice: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k?.startsWith(DRAFT_PREFIX)) klice.push(k);
+    }
+    return klice;
+  } catch {
+    return [];
+  }
+}
+
+/** Odhlášení (H01 #9): rozepsaná data zákazníka nesmí zůstat dalšímu na telefonu. */
+export function smazRozepsane(): void {
+  for (const k of rozepsanePolozky()) {
+    try {
+      localStorage.removeItem(k);
+    } catch {
+      // úložiště nedostupné — není co mazat
+    }
+  }
+}
+
 export function useDraft(key: string | null) {
-  const storageKey = key ? `anse-draft:${key}` : null;
+  const storageKey = key ? `${DRAFT_PREFIX}${key}` : null;
   const saveTimer = useRef<ReturnType<typeof setTimeout>>();
 
   return useMemo(

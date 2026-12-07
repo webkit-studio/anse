@@ -257,7 +257,8 @@ test.describe("kancelář (desktop)", () => {
     await page.getByRole("button", { name: "Objednáno" }).click();
     await expect(page.getByText("K montáži").first()).toBeVisible();
 
-    // cena česky i v seznamu zakázek
+    // cena česky v detailu (po objednání už mimo panel) i v seznamu zakázek
+    await expect(page.locator('[data-row="cena-zakazky"]')).toContainText("30 806,50 Kč");
     await page.goto("/zakazky");
     await expect(page.locator("tr.row-link", { hasText: CONTACT })).toContainText("30 806,50 Kč");
 

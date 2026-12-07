@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { NOTIF_EVENTS } from "@shared/types";
 import { ago } from "@shared/format";
@@ -11,6 +12,7 @@ import {
   useNotifications,
   useSetNotifPref,
 } from "../api/hooks";
+import { rozepsanePolozky, smazRozepsane } from "../form-engine/useDraft";
 import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
 import { useToast } from "./Toast";
@@ -55,16 +57,22 @@ export function useOfficeView(): boolean {
  *
  * Nepovedené odhlášení (bez signálu) hlásí toast: přežije i zavření panelu,
  * takže nikdo neodejde od telefonu v domnění, že je odhlášený.
+ *
+ * Rozepsané položky (`anse-draft:*`) odhlášení smaže — na sdíleném telefonu by
+ * je jinak viděl další (H01 #9). Když nějaké jsou, napřed se zeptá. Smažou se
+ * až po úspěšném odhlášení: bez signálu zůstane přihlášený i s rozepsaným.
  */
 function useOdhlasit() {
   const logout = useLogout();
   const navigate = useNavigate();
   const toast = useToast();
+  const [potvrdit, setPotvrdit] = useState(0);
 
-  function odhlasit() {
-    if (logout.isPending) return;
+  function provest() {
+    setPotvrdit(0);
     logout.mutateAsync().then(
       () => {
+        smazRozepsane();
         navigate("/login", { replace: true, flushSync: true });
         window.location.replace("/login");
       },
@@ -73,19 +81,89 @@ function useOdhlasit() {
     );
   }
 
-  return { odhlasit, pending: logout.isPending, popisek: logout.isPending ? "Odhlašuji…" : "Odhlásit" };
+  function odhlasit() {
+    if (logout.isPending) return;
+    const pocet = rozepsanePolozky().length;
+    if (pocet > 0) setPotvrdit(pocet);
+    else provest();
+  }
+
+  const dialog =
+    potvrdit > 0 ? (
+      <PotvrzeniOdhlaseni pocet={potvrdit} onOdhlasit={provest} onZrusit={() => setPotvrdit(0)} />
+    ) : null;
+
+  return {
+    odhlasit,
+    dialog,
+    pending: logout.isPending,
+    popisek: logout.isPending ? "Odhlašuji…" : "Odhlásit",
+  };
+}
+
+/** Potvrzení nad vším ostatním — stejné ve Zprávách i v levé navigaci. */
+function PotvrzeniOdhlaseni({
+  pocet,
+  onOdhlasit,
+  onZrusit,
+}: {
+  pocet: number;
+  onOdhlasit: () => void;
+  onZrusit: () => void;
+}) {
+  const titulek = useId();
+  const text = useId();
+  useEffect(() => {
+    // Esc = Zrušit (fokus má bezpečná volba přes autoFocus).
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onZrusit();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onZrusit]);
+
+  // Portál: sheet Zpráv má transform a overflow, fixní vrstva by v něm uvízla.
+  return createPortal(
+    <div className="confirm-backdrop" onClick={onZrusit}>
+      <div
+        className="confirm"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby={titulek}
+        aria-describedby={text}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2 id={titulek} className="confirm-title">
+          Odhlásit se?
+        </h2>
+        <p id={text} className="confirm-text">
+          Máš rozepsané položky ({pocet}). Odhlášením se smažou.
+        </p>
+        <div className="confirm-actions">
+          <Button autoFocus onClick={onZrusit}>
+            Zrušit
+          </Button>
+          <Button variant="danger" onClick={onOdhlasit}>
+            Odhlásit
+          </Button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
 }
 
 /** Konec panelu Nastavení ve Zprávách: odhlášení a kdo je přihlášený. */
 function OdhlasitRadek() {
   const me = useMe();
-  const { odhlasit, pending, popisek } = useOdhlasit();
+  const { odhlasit, dialog, pending, popisek } = useOdhlasit();
   return (
     <div className="sheet-odhlasit">
       <Button className="btn-block" disabled={pending} onClick={odhlasit}>
         {popisek}
       </Button>
       {me.data && <p className="sheet-ucet">Přihlášený účet: {me.data.name}</p>}
+      {dialog}
     </div>
   );
 }
@@ -420,7 +498,7 @@ const RAIL: { to: string; label: string; icon: IconName; end: boolean }[] = [
  *  formulář položky) — kancelář uprostřed práce nesmí přijít o navigaci. */
 export function Rail() {
   const me = useMe();
-  const { odhlasit, pending, popisek } = useOdhlasit();
+  const { odhlasit, dialog, pending, popisek } = useOdhlasit();
   const fresh = useFreshCount();
   const freshCount = fresh.data?.count ?? 0;
 
@@ -448,6 +526,7 @@ export function Rail() {
           {popisek}
         </button>
       </div>
+      {dialog}
     </aside>
   );
 }

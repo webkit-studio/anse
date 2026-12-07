@@ -439,6 +439,15 @@ export default function ZakazkaDetailOfficePage() {
                   placeholder="zadá technik"
                   onSave={(v) => patch({ price_montage: v })}
                 />
+                {/* Při nacenění se cena píše v panelu; potom tu zůstane vidět. */}
+                {order.phase !== "k_naceneni" && !!(order.price_customer ?? "").trim() && (
+                  <ValueRow
+                    label="Cena zakázky"
+                    row="cena-zakazky"
+                    copy={false}
+                    value={money(order.price_customer)}
+                  />
+                )}
                 {typJdeZmenit(order.phase) ? (
                   <ValueRow label="Typ" row="typ" value="">
                     <Chips
