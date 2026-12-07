@@ -101,7 +101,7 @@ formulářů a konfigurátor, exporty, rutiny, drobná změna ve schváleném vz
 
 | Návrh | Issue | Stav | Schváleno |
 |---|---|---|---|
-| D01 detail zakázky | #10 | běží | – |
+| D01 detail zakázky | #10 | návrh hotový, čeká na schválení · [artifact](https://claude.ai/artifact/1yKxHQBUWrVKXwAaYrsoR6) · `docs/navrhy/d01-detail-zakazky/` | – |
 
 ## Lane
 
