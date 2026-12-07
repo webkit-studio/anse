@@ -3386,6 +3386,22 @@ input[type="date"] {
   margin: var(--sp-4) 0 var(--sp-1);
 }
 
+/* Odhlášení na konci Nastavení ve Zprávách (L02 #8), pod ním přihlášený účet. */
+.sheet-odhlasit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}
+
+.sheet-ucet {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--c-text-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 /* === Responzivita ======================================================= */
 
 @media (max-width: 1023px) {

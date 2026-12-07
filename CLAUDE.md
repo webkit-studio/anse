@@ -64,6 +64,11 @@ uživatelem, port 5433, DB `anse` — connection string
   `one-time-code` ani SPA `navigate`. Pole je textové (ne `numeric`):
   6. číslice a doplněný kód odesílají hned (`samoOdeslat` v
   `shared/codes.ts`), ručně psaný vlastní kód tlačítkem „Přihlásit".
+  **Odhlášení** (L02): Zprávy → ⚙ Nastavení → Odhlásit (každý; technik
+  jinou cestu nemá) a levá navigace kanceláře, obojí `useOdhlasit`
+  v `Shell.tsx`: po `POST /api/logout` nejdřív `navigate(…, flushSync)` na
+  přihlášení (stará stránka nesmí jít do back-forward cache se zakázkami),
+  pak skutečná navigace `location.replace("/login")`.
 - **Vlastní kód** (S05, migrace 019): Nastavení → Přihlašovací kód
   (`/nastaveni/kod`, technik ze Zprávy → ⚙ Nastavení), `PUT /api/me/code`.
   Kód je 6 číslic (vygenerovaný) nebo 8–64 znaků (vlastní, **nesmí
