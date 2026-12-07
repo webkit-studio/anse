@@ -68,7 +68,9 @@ uživatelem, port 5433, DB `anse` — connection string
   jinou cestu nemá) a levá navigace kanceláře, obojí `useOdhlasit`
   v `Shell.tsx`: po `POST /api/logout` nejdřív `navigate(…, flushSync)` na
   přihlášení (stará stránka nesmí jít do back-forward cache se zakázkami),
-  pak skutečná navigace `location.replace("/login")`.
+  pak skutečná navigace `location.replace("/login")`. Rozepsané položky
+  (`anse-draft:*` v localStorage) odhlášení smaže — když nějaké jsou, napřed
+  se zeptá; maže až po úspěšném `POST /api/logout` (H01).
 - **Vlastní kód** (S05, migrace 019): Nastavení → Přihlašovací kód
   (`/nastaveni/kod`, technik ze Zprávy → ⚙ Nastavení), `PUT /api/me/code`.
   Kód je 6 číslic (vygenerovaný) nebo 8–64 znaků (vlastní, **nesmí
@@ -135,6 +137,15 @@ uživatelem, port 5433, DB `anse` — connection string
 - Fakturační adresa je příznak `addr_fakt_same` (odvozuje se z montážní),
   ne kopie textu.
 - Co brání posunu dál, počítá server (`blockingFor()`); UI to jen vypisuje.
+  V K montáži se „Podpis zákazníka" hlásí až po termínu montáže (H01).
+- **Ceny** (`price_customer`, `price_montage`) jsou v DB text, historicky ručně
+  psaný. Nové hodnoty jdou přes kontrakt (`castka()` v `shared/api-contracts.ts`):
+  čárka i tečka, nejvýš 2 desetinná místa, ukládá se jednotně („30806.50").
+  Čte se jen `castkaHalere`, zobrazuje `money()` („30 806,50 Kč") — i v PDF;
+  SQL součty ve statistikách parsují stejně. „Cena práce" blokuje, dokud není
+  > 0; „Cena zakázky" smí být 0, ne text (H01).
+- Technikovo „Vše" v Zakázkách = Moje (K zaměření, K montáži) + Čeká
+  (jen K nacenění), filtr `aktivni`; K fakturaci, hotové a zrušené jen v Archivu.
 - **Konfigurátor** (`shared/konfigurator/`, čistý modul): produkty se schématem
   naměřeným z konfigurátorů dodavatelů (`podklady/data/*`). Dodavatelé a jejich
   weby žijí v `shared/dodavatele.ts`; Neva je napojená bez pravidel závislostí

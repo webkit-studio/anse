@@ -206,8 +206,31 @@ test.describe("kancelář (desktop)", () => {
 
     // panel fáze: cena zakázky + termín pro každého dodavatele, teprve pak Objednáno
     await expect(page.getByRole("button", { name: "Objednáno" })).toBeDisabled();
-    await page.locator("#p-cena").fill("18400");
+    // Cena s desetinnou čárkou (H01 #9): tři desetinná místa hlásí pole hned,
+    // 30806,50 se uloží jednotně a vrátí se česky.
+    await page.locator("#p-cena").fill("30806,505");
     await page.locator("#p-cena").blur();
+    await expect(page.getByText(/Zadej částku, např\. 30806 nebo 30806,50/)).toBeVisible();
+    await page.locator("#p-cena").fill("30806,50");
+    await page.locator("#p-cena").blur();
+    await expect(page.getByText(/Zadej částku, např\. 30806 nebo 30806,50/)).toHaveCount(0);
+    await expect
+      .poll(async () => {
+        const r = (await (await page.request.get(`/api/orders/${id}`)).json()) as {
+          order: { price_customer: string };
+        };
+        return r.order.price_customer;
+      })
+      .toBe("30806.50");
+    await expect(page.locator("#p-cena")).toHaveValue("30806,50");
+    // Server formát revaliduje — API bez formuláře nesmysl neuloží.
+    const { order: predCenou } = (await (await page.request.get(`/api/orders/${id}`)).json()) as {
+      order: { updated_at: string };
+    };
+    const spatnaCena = await page.request.patch(`/api/orders/${id}`, {
+      data: { price_customer: "30806,505", expected_updated_at: predCenou.updated_at },
+    });
+    expect(spatnaCena.status()).toBe(400);
     await page.locator("#dodani-jackwest").click();
     await page.locator(".calendar-day:not(:disabled)").nth(10).click();
     await expect(page.locator("#dodani-jackwest")).not.toContainText("Vyber datum");
@@ -233,6 +256,11 @@ test.describe("kancelář (desktop)", () => {
 
     await page.getByRole("button", { name: "Objednáno" }).click();
     await expect(page.getByText("K montáži").first()).toBeVisible();
+
+    // cena česky v detailu (po objednání už mimo panel) i v seznamu zakázek
+    await expect(page.locator('[data-row="cena-zakazky"]')).toContainText("30 806,50 Kč");
+    await page.goto("/zakazky");
+    await expect(page.locator("tr.row-link", { hasText: CONTACT })).toContainText("30 806,50 Kč");
 
     // přidaná montážnice se dozví o zakázce i o termínu dodání
     const darina = await page.context().browser()!.newContext({ baseURL: "http://localhost:5173" });
@@ -280,8 +308,24 @@ test("technik: montáž → podpis → hotovo", async ({ page }) => {
   // dva dodavatelé = dva termíny, technik vidí oba (jen data)
   await expect(page.getByText("Dodání · Jack West")).toBeVisible();
   await expect(page.getByText("Dodání · Ostatní")).toBeVisible();
-  await page.locator('[data-row="montaz"] .value-row-edit').click();
+
+  // Podpis až po termínu montáže (H01 #9): bez termínu chybí jen termín
+  // a patka vede rovnou k němu, ne k podpisu.
+  const lista = page.locator(".warn-bar", { hasText: "Než pošleš dál" });
+  await expect(lista.getByRole("button", { name: "Termín montáže" })).toBeVisible();
+  await expect(lista.getByRole("button", { name: "Podpis zákazníka" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Podepsat" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Zadat termín montáže" }).click();
   await page.getByRole("button", { name: "Uložit termín" }).click();
+  await expect(lista.getByRole("button", { name: "Podpis zákazníka" })).toBeVisible();
+  await expect(lista.getByRole("button", { name: "Termín montáže" })).toHaveCount(0);
+
+  // bez podpisu server montáž dál nepustí
+  const bezPodpisu = await page.request.post(`/api/orders/${orderUrl.split("/").pop()}/phase`, {
+    data: { to: "k_fakturaci", expected: "k_montazi", reason: "" },
+  });
+  expect(bezPodpisu.status()).toBe(422);
+  expect(((await bezPodpisu.json()) as { blocking: string[] }).blocking).toEqual(["Podpis zákazníka"]);
 
   // podpis: bez něj se Hotovo neodešle
   await page.getByRole("button", { name: "Podepsat" }).click();
@@ -459,4 +503,61 @@ test.describe("kancelář: opravy (desktop)", () => {
     await page.getByRole("link", { name: /Přidat položku/ }).click();
     await expect(page.getByRole("heading", { name: "Co opravujeme" })).toBeVisible();
   });
+});
+
+// --- H01 #9: zrušené mimo „Čeká", štítek termínu zaměření na Dnes -------------
+
+test("zrušená zakázka technika není v Moje ani Čeká, je v Archivu; Dnes ukáže termín zaměření", async ({
+  page,
+}) => {
+  await page.request.post("/api/login", { data: { code: "111111" } });
+  const zitra = new Date(Date.now() + 86_400_000);
+  const zitraIso = `${zitra.getFullYear()}-${String(zitra.getMonth() + 1).padStart(2, "0")}-${String(zitra.getDate()).padStart(2, "0")}`;
+
+  // Technik-zakladatel se přiděluje sám — obě zakázky jsou jeho.
+  async function zakazka(jmeno: string, cas: string | null) {
+    const { contact } = (await (
+      await page.request.post("/api/contacts", { data: { name: jmeno, phone: "608 555 666" } })
+    ).json()) as { contact: { id: string } };
+    const res = await page.request.post("/api/orders", {
+      data: { contact_id: contact.id, measured_at: zitraIso, measured_time: cas },
+    });
+    expect(res.status()).toBe(201);
+    return ((await res.json()) as { id: string }).id;
+  }
+  const ZRUSENA = `E2E Zrušená ${SUFFIX}`;
+  const ZIVA = `E2E Živá ${SUFFIX}`;
+  const zrusenaId = await zakazka(ZRUSENA, null);
+  await zakazka(ZIVA, "14:00");
+  const zruseni = await page.request.post(`/api/orders/${zrusenaId}/phase`, {
+    data: { to: "zruseno", expected: "k_zamereni", reason: "E2E zákazník si to rozmyslel" },
+  });
+  expect(zruseni.ok()).toBe(true);
+
+  const sekce = (titulek: string) =>
+    page.locator("section.queue", { has: page.locator(".queue-title", { hasText: titulek }) });
+
+  await page.goto("/zakazky");
+  await expect(sekce("Moje").locator(".card", { hasText: ZIVA })).toBeVisible();
+  await expect(page.locator(".card", { hasText: ZRUSENA })).toHaveCount(0);
+  // „Čeká" drží jen K nacenění — žádná zrušená, hotová ani k fakturaci.
+  await expect(sekce("Čeká").locator(".card").filter({ hasNotText: "K nacenění" })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Archiv", exact: true }).click();
+  await expect(sekce("Archiv").locator(".card", { hasText: ZRUSENA })).toBeVisible();
+  await expect(page.locator(".card", { hasText: ZIVA })).toHaveCount(0);
+
+  // API: „aktivni" archiv vůbec neposílá
+  const { orders } = (await (await page.request.get("/api/orders?filter=aktivni")).json()) as {
+    orders: { phase: string }[];
+  };
+  expect(orders.length).toBeGreaterThan(0);
+  expect(orders.filter((o) => ["k_fakturaci", "hotovo", "zruseno"].includes(o.phase))).toEqual([]);
+
+  // Dnes: karta K zaměření nese štítek termínu, bez času jen datum
+  await page.goto("/");
+  await expect(page.locator(".card", { hasText: ZIVA }).locator(".badge-warn")).toHaveText(
+    /^Zaměření \d{1,2}\. \d{1,2}\.( \d{4})? · 14:00$/,
+  );
+  await expect(page.locator(".card", { hasText: ZRUSENA })).toHaveCount(0);
 });

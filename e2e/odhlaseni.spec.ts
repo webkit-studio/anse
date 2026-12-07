@@ -130,3 +130,55 @@ test("kancelář na telefonu má Odhlásit taky, na monitoru v levé navigaci", 
     await monitor.close();
   }
 });
+
+// H01 #9: rozepsaná položka nesmí na sdíleném telefonu zůstat dalšímu.
+// Odhlášení se napřed zeptá, Zrušit nic nesmaže, Odhlásit smaže všechno.
+test("rozepsaná položka: odhlášení se zeptá a po novém přihlášení žádný draft", async ({ page }) => {
+  await prihlasit(page, "111111");
+  const c = await page.request.post("/api/contacts", {
+    data: { name: `E2E Rozepsaná ${Date.now()}`, phone: "777 000 222" },
+  });
+  const contactId = ((await c.json()) as { contact: { id: string } }).contact.id;
+  const o = await page.request.post("/api/orders", { data: { contact_id: contactId } });
+  const orderId = ((await o.json()) as { id: string }).id;
+
+  const drafty = () =>
+    page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("anse-draft:")));
+
+  // rozepsat položku (draft se ukládá s krátkým zpožděním)
+  await page.goto(`/zakazky/${orderId}`);
+  await page.getByRole("button", { name: "Přidat první položku" }).click();
+  await page.locator(".product-tile").first().click();
+  await page.locator("#f-sirka").fill("900");
+  await expect.poll(drafty).toHaveLength(1);
+
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Zprávy/ }).click();
+  await page.getByRole("button", { name: "Nastavení", exact: true }).click();
+  const odhlasit = page.locator(".sheet-odhlasit").getByRole("button", { name: "Odhlásit" });
+  await odhlasit.click();
+
+  const dialog = page.getByRole("alertdialog", { name: "Odhlásit se?" });
+  await expect(dialog).toContainText("Máš rozepsané položky (1). Odhlášením se smažou.");
+  // Zrušit: nic se nestane, draft zůstává, uživatel je přihlášený.
+  await dialog.getByRole("button", { name: "Zrušit" }).click();
+  await expect(dialog).toHaveCount(0);
+  expect(await drafty()).toHaveLength(1);
+  expect((await page.request.get("/api/me")).status()).toBe(200);
+
+  await odhlasit.click();
+  const nacteni = page.waitForEvent("load");
+  await dialog.getByRole("button", { name: "Odhlásit" }).click();
+  await nacteni;
+  await expect(page).toHaveURL(/\/login$/);
+  await bezSession(page);
+  expect(await drafty()).toEqual([]);
+
+  // po novém přihlášení je formulář prázdný
+  await prihlasit(page, "111111");
+  expect(await drafty()).toEqual([]);
+  await page.goto(`/zakazky/${orderId}`);
+  await page.getByRole("button", { name: "Přidat první položku" }).click();
+  await page.locator(".product-tile").first().click();
+  await expect(page.locator("#f-sirka")).toHaveValue("");
+});

@@ -3029,6 +3029,11 @@ input[type="date"] {
 
 .calendar-day {
   aspect-ratio: 1;
+  /* Velikost dne určuje šířka sloupce. Globální min-height tlačítek (48 px)
+     by přes aspect-ratio nafoukla i šířku a sloupec „ne" by vypadl z bubliny
+     v panelu kanceláře (H01 #9) i ze sheetu na úzkém telefonu. */
+  min-height: 0;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3073,8 +3078,13 @@ input[type="date"] {
   border: 1px solid var(--c-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-pop);
-  padding: var(--sp-3);
-  width: 300px;
+  /* 7 dní × 40 px + mezery + okraj — dny pod 40 px se na myš trefují špatně. */
+  padding: var(--sp-2);
+  width: 312px;
+}
+
+.calendar-mini .calendar-grid {
+  gap: 2px;
 }
 
 .calendar-mini .calendar-day {
@@ -3392,6 +3402,54 @@ input[type="date"] {
   flex-direction: column;
   gap: var(--sp-2);
   margin-top: var(--sp-4);
+}
+
+/* Potvrzení odhlášení s rozepsanými položkami (H01 #9) — nad sheetem Zpráv
+   i nad levou navigací, proto vlastní vrstva a střed obrazovky. */
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  background: rgba(10, 16, 14, 0.4);
+  animation: fade-in var(--t-med) both;
+}
+
+.confirm {
+  width: 100%;
+  max-width: 360px;
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  background: var(--c-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+  text-align: left;
+}
+
+.confirm-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--c-ink);
+}
+
+.confirm-text {
+  margin: 0;
+  font-size: 15px;
+  color: var(--c-text);
+}
+
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.confirm-actions .btn {
+  flex: 1 1 120px;
 }
 
 .sheet-ucet {
@@ -4148,8 +4206,9 @@ input[type="date"] {
   color: var(--c-ink);
 }
 
-/* Kalendář pod řádkem, zarovnaný k pravé hraně (výběr data je vpravo). */
-.dodani-row .calendar {
+/* Kalendář pod řádkem, zarovnaný k pravé hraně (výběr data je vpravo) —
+   i u jediného dodavatele, jinak by bublina z úzkého panelu vyjela doprava. */
+.dodani .calendar {
   top: 100%;
   right: 0;
 }

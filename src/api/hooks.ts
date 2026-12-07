@@ -159,7 +159,7 @@ export function useOverview(enabled = true) {
   });
 }
 
-export function useOrders(search: string, filter: OrderPhase | "vse" | "archiv" | "opravy") {
+export function useOrders(search: string, filter: OrderPhase | "vse" | "aktivni" | "archiv" | "opravy") {
   const params = new URLSearchParams();
   if (search) params.set("search", search);
   if (filter !== "vse") params.set("filter", filter);

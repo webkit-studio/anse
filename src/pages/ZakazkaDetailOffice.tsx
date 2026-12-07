@@ -8,7 +8,16 @@ import {
   PHASE_LABELS,
   typJdeZmenit,
 } from "@shared/types";
-import { czDate, items as czItems, money } from "@shared/format";
+import {
+  CASTKA_CHYBA,
+  castkaDoPole,
+  castkaHalere,
+  castkaProUlozeni,
+  czDate,
+  items as czItems,
+  jenCastka,
+  money,
+} from "@shared/format";
 import { missingForPdf } from "@shared/print";
 import { api, isConflict } from "../api/client";
 import { useInvalidateOrder, useOrder, useUsers } from "../api/hooks";
@@ -227,6 +236,7 @@ export default function ZakazkaDetailOfficePage() {
   const order = d?.order;
 
   const [price, setPrice] = useState("");
+  const [priceChyba, setPriceChyba] = useState(false);
   const [invoice, setInvoice] = useState("");
   const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -236,7 +246,8 @@ export default function ZakazkaDetailOfficePage() {
 
   useEffect(() => {
     if (!order || loaded) return;
-    setPrice((order.price_customer ?? "").replace(/[^\d]/g, ""));
+    setPrice(castkaDoPole(order.price_customer));
+    setPriceChyba(false);
     setInvoice(order.invoice_no);
     setLoaded(true);
   }, [order, loaded]);
@@ -425,10 +436,19 @@ export default function ZakazkaDetailOfficePage() {
                   kind="castka"
                   copy={false}
                   value={order.price_montage.trim() ? money(order.price_montage) : ""}
-                  editValue={order.price_montage}
+                  editValue={castkaDoPole(order.price_montage)}
                   placeholder="zadá technik"
                   onSave={(v) => patch({ price_montage: v })}
                 />
+                {/* Při nacenění se cena píše v panelu; potom tu zůstane vidět. */}
+                {order.phase !== "k_naceneni" && !!(order.price_customer ?? "").trim() && (
+                  <ValueRow
+                    label="Cena zakázky"
+                    row="cena-zakazky"
+                    copy={false}
+                    value={money(order.price_customer)}
+                  />
+                )}
                 {typJdeZmenit(order.phase) ? (
                   <ValueRow label="Typ" row="typ" value="">
                     <Chips
@@ -579,17 +599,35 @@ export default function ZakazkaDetailOfficePage() {
 
             {order.phase === "k_naceneni" && (
               <>
-                <Field label="Cena zakázky" htmlFor="p-cena" required>
+                <Field
+                  label="Cena zakázky"
+                  htmlFor="p-cena"
+                  required
+                  messages={priceChyba ? [{ level: "error", message: CASTKA_CHYBA }] : []}
+                >
                   <div className="input-unit">
                     <TextInput
                       id="p-cena"
-                      inputMode="numeric"
+                      inputMode="decimal"
+                      autoComplete="off"
                       value={price}
-                      onChange={(e) => setPrice(e.target.value.replace(/[^\d]/g, ""))}
-                      onBlur={() =>
-                        price !== (order.price_customer ?? "") &&
-                        void patch({ price_customer: price })
-                      }
+                      aria-invalid={priceChyba || undefined}
+                      onChange={(e) => {
+                        setPrice(jenCastka(e.target.value));
+                        setPriceChyba(false);
+                      }}
+                      onBlur={() => {
+                        // Uloží se jednotný tvar („30806.50"); server ho ověří znovu.
+                        const ulozit = castkaProUlozeni(price);
+                        if (ulozit === null) {
+                          setPriceChyba(true);
+                          return;
+                        }
+                        if (ulozit !== (order.price_customer ?? "")) {
+                          void patch({ price_customer: ulozit });
+                        }
+                        if (castkaHalere(price) !== null) setPrice(castkaDoPole(ulozit));
+                      }}
                     />
                     <span className="input-unit-label">Kč</span>
                   </div>
@@ -621,7 +659,8 @@ export default function ZakazkaDetailOfficePage() {
                 <Button
                   variant="primary"
                   className="btn-block"
-                  disabled={busy || d.blocking.length > 0}
+                  // Neplatná cena v poli se neuložila — objednat se starou nejde.
+                  disabled={busy || priceChyba || d.blocking.length > 0}
                   onClick={() => void movePhase("k_montazi")}
                 >
                   Objednáno
