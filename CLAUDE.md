@@ -93,7 +93,7 @@ uživatelem, port 5433, DB `anse` — connection string
   a fakturaci dělá kancelář — viz `ALLOWED_PHASE_TRANSITIONS` v `shared/types.ts`.
   Jediná cesta zpět je obnova zrušené zakázky kanceláří (`POST …/restore`,
   vrací do fáze z auditu). Tóny odznaků se počítají per role (`phaseTone`) —
-  každá role vidí svoje „na tahu".
+  každá role vidí, co čeká na ni.
 - Zakázka **vždy patří kontaktu**; kontakt je databáze čísel s příznakem
   `fresh` („ozvat se", rozsvícení vyžaduje poznámku proč) a přidělením
   `assignee_ids` — **klidně víc lidí** (jdou měřit spolu; technik vidí
@@ -180,7 +180,8 @@ uživatelem, port 5433, DB `anse` — connection string
   adresu a vlastní přepínače událostí v Nastavení → Notifikace. Odeslání nikdy
   neshodí požadavek — bez `RESEND_API_KEY` se přeskočí. Události jsou
   v `NOTIF_EVENTS`; zprovoznění e-mailů viz `docs/notifikace-resend.md`.
-- UI texty **výhradně česky**, chybové hlášky přímo u pole. Touch targety
+- UI texty **výhradně česky**, chybové hlášky přímo u pole. Kdo má jednat,
+  se píše **„Čeká na …"**, nikdy „na tahu". Touch targety
   min. 48 px (`--tap`), číselná pole `inputmode="numeric"/"decimal"`,
   fonty inputů min. 16 px (jinak iOS zoomuje).
 - Zelená `--c-green` (#0DC28B) se nepoužívá jako barva textu na bílé
