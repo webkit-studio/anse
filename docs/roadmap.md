@@ -18,6 +18,7 @@ notifikace in-app a e-mail, lišta „Je tu nová verze". Podrobně `README.md`.
 ### Na Lukášovi
 | Co | Proč | Od kdy |
 |---|---|---|
+| Projít návrh D01 (detail zakázky) a odpovědět na 8 otázek ano/ne – stačí „vše podle doporučení“ nebo výjimky | Bez schválení se nestaví S06–S08 (souhrn, kancelář za technika, dodání po položkách). Artifact je soukromý, sdílej ho přes Share, komu má být vidět (D01 #10) | 7. 12. 2026 |
 | Ráno zkontrolovat snímky S01–S04 | Úpravy panelu kanceláře bez samostatného návrhu | 10. 11. 2026 |
 | Rozhodnout: má „Kdo montuje“ být prázdné, dokud ho kancelář vědomě nevybere? (dnes předvyplněno tím, kdo měřil) | Jinak Jakub nemusí být přidělen; navíc přepnutí montážníka vezme měřiči zaměření z kalendáře (S02 #3, S04 #5) | 10. 11. 2026 |
 | Rozhodnout: zvednout chipy a ikonová tlačítka na 48 px v celé appce? | Dnes 44 px, pravidlo `--tap` je 48 px (S03 #4) | 10. 11. 2026 |
