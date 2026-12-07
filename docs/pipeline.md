@@ -129,7 +129,7 @@ S stavba · D návrh · H oprava · R revize · P výkon · L drobná úprava pr
 | L01 | Přihlášení: uložení do hesel, 90 dní, odvolání session | #6 | A | – | 018 | test + e2e | hotovo |
 | S05 | Vlastní přihlašovací kód v Nastavení | #7 | A | #6 | 019 | test + e2e | hotovo |
 
-| L02 | Odhlášení i pro technika | #8 | A | – | – | test + e2e | spuštěno |
+| L02 | Odhlášení i pro technika | #8 | A | – | – | test + e2e | hotovo |
 | H01 | Opravy z provozu (zrušené, podpis, kalendář, ceny, štítek) | #9 | A | #8 | – | test + e2e | čeká |
 | D01 | Návrh: přehlednější detail zakázky | #10 | – | – | – | – | spuštěno |
 
