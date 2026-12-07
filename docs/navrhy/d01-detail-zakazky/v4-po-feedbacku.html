@@ -1,0 +1,600 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Detail zakázky D01</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<!-- Styly appky Anse 1:1 (vite build src/styles/*), zúžené na .vp-desk (1440×900) a .vp-mob (390×844).
+     Vznik: nastroje/zuzit-css.py. Nic z toho není nový vizuální jazyk. -->
+<link rel="stylesheet" href="app.css">
+<style>
+/* VOICE work: návrh pro koordinátora a Lukáše, rozhodnutí ano/ne
+   IDEA skutečná obrazovka appky; stav po stavu, vedle snímku „před"
+   PICTURE živý náhled detailu zakázky (PC 1440 / telefon 390), klikatelný
+   COLOUR tokeny Anse: stránka #f2f6f5, inkoust #0e1513, zelená #0dc28b jen plochy, --c-green-deep na text
+   TYPE Space Grotesk 600 (nadpisy) + Inter (text), jako appka
+   LAYOUT nahoře závěr + přepínače, pod nimi náhled přes celou šířku, poznámky ke stavu vedle (pod ním na telefonu) */
+:root{color-scheme:light dark;--bg:light-dark(#f2f6f5,#0f1a17);--surface:light-dark(#ffffff,#16241f);--ink:light-dark(#0e1513,#f2f6f5);--muted:light-dark(#5b6663,#9fb3ac);--line:light-dark(#e4eae8,#24352f);--accent:#0dc28b;--accent-text:light-dark(#077a58,#7fd8bb);--accent-soft:light-dark(#e2f8f0,#123329);--warn:light-dark(#7a4800,#f2c27a);--warn-soft:light-dark(#fff3dd,#33270f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1480px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4vw,46px);font-weight:600}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;margin-bottom:14px}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+a{color:var(--accent-text)}
+.lead{font-size:18px;max-width:70ch;margin-top:12px}
+.head{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.headmeta{font-size:14px;color:var(--muted);text-align:right}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:16px;font-size:15px;font-weight:600}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-block:1px solid var(--line);padding-block:10px}
+.barin{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px}
+.seg button{white-space:nowrap;font:600 14px/1 Inter,sans-serif;color:var(--ink);background:none;border:0;border-radius:999px;padding:10px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.tgl:focus-within{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+.tgl{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.tgl input{width:20px;height:20px;accent-color:#0aa578}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+.stage .notes{position:static}
+.stage .notes ul{columns:2 340px;column-gap:32px;display:block}
+.stage .notes li{margin-bottom:8px;break-inside:avoid}
+.stage.mob{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stage.mob .notes{position:sticky}
+.stage.mob .notes ul{columns:auto;display:grid}
+.stage.oba{grid-template-columns:minmax(0,1fr)}
+.stage.oba .notes ul{columns:2 340px;display:block}
+.viewer{display:grid;gap:10px;justify-items:center}
+.cap{font-size:13.5px;color:var(--muted);justify-self:start}
+.frame{width:100%;max-width:1180px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#f2f6f5;box-shadow:0 1px 2px rgba(14,21,19,.06)}
+.phone{width:min(360px,100%);max-width:100%;border-radius:40px;padding:10px;background:#0f1a17;box-shadow:0 1px 2px rgba(14,21,19,.2)}
+.phonescreen{height:844px;max-height:78svh;overflow:auto;overflow-x:hidden;border-radius:30px;background:#f2f6f5;overscroll-behavior:contain}
+.pred{max-width:1180px;margin-inline:auto}.pred:has(img[src*="mobil"]){max-width:360px}
+.pred img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.pair{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;align-items:start}
+.notes{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px;position:sticky;top:80px}
+.notes ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.notes .tag{font-size:13px;font-weight:600;color:var(--accent-text)}
+.qs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:8px;align-content:start}
+.q h3{font-family:Inter,sans-serif;letter-spacing:0;font-size:16.5px;line-height:1.35}
+.q p{font-size:15px;color:var(--muted)}
+.rec{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.rec b{background:var(--accent-soft);color:var(--accent-text);border-radius:999px;padding:3px 12px}
+.issues{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.iss{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:10px;align-content:start}
+.iss .kod{font-family:"Space Grotesk",sans-serif;font-size:28px;font-weight:600}
+.iss ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:5px}
+.iss .m{font-size:14px;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;margin-bottom:16px}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.gal figure{margin:0;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.gal img{width:100%;height:260px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);background:#fff}
+.find{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:18px}
+.find div{background:var(--warn-soft);color:var(--warn);border-radius:14px;padding:12px 16px;font-size:15px}
+.small{font-size:13.5px;color:var(--muted)}
+@media(max-width:1100px){.stage,.stage.mob{grid-template-columns:minmax(0,1fr)}.notes{position:static}}
+@media(max-width:700px){.bar{position:static}.seg{border-radius:22px}.head{grid-template-columns:1fr}.headmeta{text-align:left}.pair{grid-template-columns:1fr}}
+
+/* ---- Mock: náhrady za viewport (sticky/fixed by v náhledu ujížděly) ---- */
+.vp-desk,.vp-mob{--font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--font-display:"Space Grotesk","Inter",sans-serif;font-family:var(--font);text-align:left}
+.vp-desk{width:1440px}
+.vp-desk .rail{position:static;height:auto}
+.vp-desk .office{min-height:900px}
+.vp-desk .panel{position:static}
+.vp-desk .office-head{position:static}
+.vp-mob{width:390px;min-height:100%}
+.vp-mob .tech{min-height:844px}
+.vp-mob .tech-footer{position:sticky;bottom:0}
+.vp-mob .tech-body-footer{padding-bottom:var(--sp-5)}
+
+/* ---- NOVÉ komponenty návrhu (jen tokeny appky) ---- */
+.nv-souhrn{padding:0;overflow:visible}
+.nv-souhrn-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--c-hairline)}
+.nv-meta{color:var(--c-text-muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.nv-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr)}
+.nv-tile{padding:14px 18px 16px;border-right:1px solid var(--c-hairline);display:grid;gap:3px;align-content:start}
+.nv-tile:last-child{border-right:0}
+.nv-tile-label{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--c-text-muted);display:flex;align-items:center;gap:6px}
+.nv-tile-value{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--c-ink);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nv-tile-sub{font-size:13px;color:var(--c-text-muted)}
+.nv-cena .nv-tile-value{font-family:var(--font-display);font-size:23px;letter-spacing:-.02em}
+.nv-empty{color:var(--c-text-muted);font-weight:500}
+.nv-warn{color:var(--c-warn)}
+.nv-link{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--c-green-deep);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.nv-ico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;color:var(--c-green-deep)}
+.nv-pozn{display:flex;gap:12px;align-items:flex-start;padding:14px 20px;border-top:1px solid var(--c-hairline);background:var(--c-sunken);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.nv-pozn-label{font-size:13.5px;font-weight:600;color:var(--c-text-muted);flex:none;width:140px;padding-top:1px}
+.nv-pozn-text{flex:1;font-size:15px;color:var(--c-text)}
+.nv-zrus{display:grid;gap:4px;padding:14px 20px;border-bottom:1px solid var(--c-tone-dead-br);background:var(--c-tone-dead-bg);color:var(--c-tone-dead-fg);font-size:15px}
+.nv-zrus b{color:var(--c-ink)}
+.nv-info{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:var(--radius);background:var(--c-info-soft);border:1px solid var(--c-info-br);color:var(--c-info);font-size:13.5px;font-weight:500}
+.nv-info strong{color:var(--c-info)}
+.nv-confirm{display:grid;gap:10px;padding:14px;border-radius:var(--radius);background:var(--c-info-soft);border:1px solid var(--c-info-br);color:var(--c-info);font-size:14px}
+.nv-confirm .btns{display:grid;grid-template-columns:1fr auto;gap:8px}
+.nv-sekce{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--c-hairline)}
+.nv-sekce-title{font-size:13.5px;font-weight:600;color:var(--c-text-muted);display:flex;justify-content:space-between;align-items:center}
+.nv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;min-height:40px}
+.nv-row .muted{font-size:13.5px}
+.nv-row>span:first-child{white-space:nowrap}
+.vp-desk span.chip,.vp-mob span.chip{display:inline-flex;align-items:center}
+.nv-dalsi{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--c-hairline);padding-top:12px}
+.nv-disc{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--tap);padding:0 2px;background:none;border:0;font:600 15px var(--font);color:var(--c-text);cursor:pointer;border-top:1px solid var(--c-hairline)}
+.nv-step-x .step-mark{background:var(--c-tone-dead-bg);color:var(--c-tone-dead-fg);border:1px solid var(--c-tone-dead-br)}
+.nv-step-x{color:var(--c-tone-dead-fg);font-weight:600}
+.nv-table td.nv-cb,.nv-table th.nv-cb{width:44px;padding-right:0}
+.nv-table input[type=checkbox]{width:20px;height:20px;accent-color:#0aa578;cursor:pointer;margin:0}
+.nv-room td{background:var(--c-sunken);font-weight:600;font-size:13.5px;color:var(--c-text)}
+.nv-room td .muted{font-weight:400}
+.nv-table tr.nv-sel td{background:var(--c-green-soft)}
+.nv-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.nv-bulk{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px 10px 18px;border-radius:var(--radius);margin-bottom:10px;font-size:15px;font-weight:600;position:relative}
+.nv-bulk-on{background:var(--c-shell);color:var(--c-shell-fg)}
+.nv-bulk-off{background:var(--c-bg);border:1px solid var(--c-border);color:var(--c-text-muted);font-weight:500}
+.nv-bulk .grow{flex:1}
+.nv-bulk-on .btn-secondary{min-height:40px}
+.nv-bulk-on .nv-link{color:var(--c-shell-accent)}
+.nv-pop{position:absolute;right:12px;top:calc(100% + 6px);z-index:40;background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop);padding:14px;display:grid;gap:8px;width:300px;color:var(--c-text)}
+.nv-pop .chips{flex-wrap:wrap}
+.nv-pop p{font-size:12.5px;color:var(--c-text-muted);font-weight:400}
+.nv-mode{display:grid;gap:8px}
+.nv-mode .chips{flex-wrap:wrap;gap:6px}
+.nv-progress{height:6px;border-radius:999px;background:var(--c-hairline);overflow:hidden}
+.nv-progress i{display:block;height:100%;background:var(--c-green)}
+.nv-hl .nv-n{outline:2px dashed #0aa578;outline-offset:3px;border-radius:var(--radius)}
+/* telefon */
+.nv-ms{padding:0;overflow:hidden}
+.nv-ms-grid{display:grid;grid-template-columns:1fr 1fr}
+.nv-ms-tile{padding:12px 14px;display:grid;gap:2px;border-bottom:1px solid var(--c-hairline);align-content:start}
+.nv-ms-tile:nth-child(odd){border-right:1px solid var(--c-hairline)}
+.nv-ms-tile .nv-tile-value{font-size:15.5px}
+.nv-ms-tile button.nv-tap{all:unset;display:grid;gap:2px;cursor:pointer}
+.nv-ms-typ{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid var(--c-hairline)}
+.vp-mob .nv-pozn{padding:12px 14px;display:grid;gap:2px;border-radius:0}
+.vp-mob .nv-pozn-label{width:auto;font-size:12.5px}
+.vp-mob .nv-zrus{padding:12px 14px}
+.nv-item-dod{color:var(--c-text-muted)}
+
+/* ---- v3: krok nahoře, souhrn bez podtextů ---- */
+.nv-col{display:grid;gap:18px;max-width:1120px;width:100%}
+.nv-alert{display:flex;gap:10px;align-items:center;padding:12px 16px;min-height:48px;border-radius:var(--radius);font-size:15px;font-weight:500;line-height:1.35}
+.nv-alert b{font-weight:700;color:inherit}
+.nv-alert.warn{background:var(--c-warn-soft);color:var(--c-warn)}
+.nv-alert.ok{background:var(--c-green-soft);color:var(--c-green-deep)}
+.nv-alert.info{background:var(--c-info-soft);color:var(--c-info);border:1px solid var(--c-info-br)}
+.nv-alert.dead{background:var(--c-tone-dead-bg);color:var(--c-tone-dead-fg);border:1px solid var(--c-tone-dead-br)}
+.nv-krok{padding:18px 20px;display:grid;gap:18px}
+.nv-steps{display:flex;align-items:center}
+.nv-st{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--c-text-muted);white-space:nowrap;flex:1}
+.nv-st:last-child{flex:none}
+.nv-st i{width:24px;height:24px;flex:none;border-radius:999px;display:grid;place-items:center;font-style:normal;font-size:12px;border:1.5px solid var(--c-border-strong);background:var(--c-bg)}
+.nv-st.done i{background:var(--c-green);border-color:var(--c-green);color:var(--c-green-on)}
+.nv-st.cur{color:var(--c-ink)}
+.nv-st.cur i{background:var(--c-shell);border-color:var(--c-shell);color:var(--c-shell-fg)}
+.nv-st.x{color:var(--c-tone-dead-fg)}
+.nv-st.x i{background:var(--c-tone-dead-bg);border-color:var(--c-tone-dead-br);color:var(--c-tone-dead-fg)}
+.nv-st:not(:last-child)::after{content:"";flex:1;min-width:16px;height:1.5px;background:var(--c-border);margin:0 12px}
+.nv-st.done::after{background:var(--c-green)}
+.nv-krok-row{display:flex;gap:16px 20px;align-items:flex-end;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--c-hairline)}
+.nv-krok-title{font-size:15px;color:var(--c-text-muted);align-self:center}
+.nv-krok-title b{color:var(--c-ink);font-weight:600}
+.nv-krok-acts{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nv-krok .field{display:grid;gap:6px;margin:0}
+.nv-krok .input-unit input,.nv-krok .chip{min-height:44px}
+.nv-krok .btn{min-height:44px}
+.nv-dl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.nv-dl>div{padding:14px 18px;border-right:1px solid var(--c-hairline);display:grid;gap:4px;align-content:start}
+.nv-dl>div:last-child{border-right:0}
+.nv-dl .nv-tile-value{font-size:15.5px;white-space:nowrap}
+.nv-head-badges{display:inline-flex;gap:8px;vertical-align:middle;margin-left:12px}
+.nv-foot{display:flex;gap:8px;justify-content:flex-end;max-width:1120px}
+</style>
+
+<header class="band">
+  <div class="wrap head">
+    <div>
+      <h1>Detail zakázky D01</h1>
+      <p class="lead"><strong>Verze 3 po feedbacku.</strong> Na PC jeden sloupec: nahoře upozornění, pod ním karta kroku (postup + akce), pak souhrn v jednom řádku a zbytek detailu. Pravý panel zmizel. Na telefonu jsou údaje zakázky zase pod sebou.</p>
+      <nav class="nav"><a href="#navrh">Návrh po stavech</a><a href="#otazky">8 otázek ano/ne</a><a href="#rez">Řez na 3 issue</a><a href="#pred">Snímky „před"</a></nav>
+    </div>
+    <p class="headmeta">Issue #10 · 7. 12. 2026<br>Data v náhledech jsou smyšlená.</p>
+  </div>
+</header>
+
+<div class="bar" id="navrh">
+  <div class="wrap band barin" style="padding-block:0">
+    <div class="seg" role="group" aria-label="Zařízení" id="dev"></div>
+    <div class="seg" role="group" aria-label="Stav zakázky" id="st"></div>
+    <div class="seg" role="group" aria-label="Před nebo po" id="pp"></div>
+    <label class="tgl"><input type="checkbox" id="hl"> Zvýraznit, co je nové</label>
+  </div>
+</div>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="stage" id="stage">
+      <div class="viewer" id="viewer"></div>
+      <aside class="notes" id="notes"></aside>
+    </div>
+  </div>
+</main>
+
+<section class="band" id="otazky">
+  <div class="wrap">
+    <h2>Rozhodni ano/ne</h2>
+    <p class="small" style="margin:-6px 0 16px">U každé otázky je moje doporučení. Stačí odpovědět „vše podle doporučení" nebo vypsat jen výjimky.</p>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+
+<section class="band" id="rez">
+  <div class="wrap">
+    <h2>Stavba ve třech issue</h2>
+    <div class="flow"><span>S06 Souhrn</span>→<span>S07 Kancelář za technika</span>→<span>S08 Dodání po položkách · migrace 020</span></div>
+    <div class="issues" id="iss"></div>
+  </div>
+</section>
+
+<section class="band" id="pred">
+  <div class="wrap">
+    <h2>Snímky „před" ze skutečné appky</h2>
+    <p class="small" style="margin:-6px 0 14px">Lokální běh 7. 12. 2026, větev main (37cb13a), smyšlená data. Co jsem při focení našel:</p>
+    <div class="find">
+      <div><strong>Cena zakázky</strong> je jen vstupní pole v K nacenění. Po objednání ji kancelář v detailu nikde neuvidí.</div>
+      <div><strong>Poznámka zakázky</strong> (orders.note) se nezobrazuje vůbec. Server ji posílá i přijímá.</div>
+      <div><strong>Zrušená zakázka</strong> má prázdný stepper. Důvod je malým písmem v panelu, poznámka chybí.</div>
+      <div><strong>Položky na PC</strong> nejsou seřazené po místnostech. U 14 položek se místnosti střídají.</div>
+      <div><strong>Telefon:</strong> řádek „Položek" opakuje podtitul. Zaměření má krátké datum bez roku, ostatní termíny dlouhé.</div>
+      <div><strong>Kancelář v K zaměření a K montáži</strong> má v panelu jen text „Zaměřuje / Montuje technik", žádnou akci.</div>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<script>
+{
+const I = {
+  copy:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M5.5 15.5h-1a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 4.5 3.5H14A1.5 1.5 0 0 1 15.5 5v1"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.2l4.3 4.3L8.3 20H4v-4.3z"/><path d="M12.6 7.1l4.3 4.3"/></svg>',
+  tel:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.8c.7 0 1.3.4 1.5 1l.9 2.4c.2.6 0 1.3-.5 1.7l-1 .8a11 11 0 0 0 4.9 4.9l.8-1c.4-.5 1.1-.7 1.7-.5l2.4.9c.6.2 1 .8 1 1.5v2.6c0 .9-.8 1.7-1.7 1.6C10.6 19.9 4.1 13.4 3.6 5.5c0-.9.7-1.7 1.6-1.7z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l7.3 5.2a1.5 1.5 0 0 0 1.8 0L20.2 7"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M8 3v3M16 3v3M3.5 9.5h17"/><path d="M12 12.5v5M9.5 15h5"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.2 1.5 5.2H5s1.5-1.2 1.5-5.2Z"/><path d="M10.2 18.5a2 2 0 0 0 3.6 0"/></svg>',
+  dot:'<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="4.4" fill="currentColor"/></svg>',
+  ring:'<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+  half:'<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/></svg>',
+  x:'<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5 5l6 6M11 5l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  oprava:'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2-4.9"/><path d="M17.5 3.5v4h-4"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+};
+const RAIL = `<aside class="rail"><span class="rail-logo" style="font-family:var(--font-display);font-weight:700;font-size:24px;letter-spacing:.02em">▪▪ANSE</span><nav class="rail-nav"><span class="rail-link"><span class="rail-label">Přehled</span></span><span class="rail-link"><span class="rail-label">Kontakty</span><span class="rail-badge">5</span></span><span class="rail-link active"><span class="rail-label">Zakázky</span></span><span class="rail-link"><span class="rail-label">Statistiky</span></span><span class="rail-link"><span class="rail-label">Nastavení</span></span></nav><div class="rail-user"><span>Marek Konderla</span><span class="link-btn">Odhlásit</span></div></aside>`;
+
+const PH = {k_zamereni:['K zaměření','tone-todo',I.dot],k_naceneni:['K nacenění','tone-todo',I.dot],k_montazi:['K montáži','tone-todo',I.dot],zruseno:['Zrušeno','tone-dead',I.x]};
+const PH_TECH = {k_zamereni:['K zaměření','tone-work',I.half],k_naceneni:['K nacenění','tone-wait',I.ring],k_montazi:['K montáži','tone-todo',I.dot],zruseno:['Zrušeno','tone-dead',I.x]};
+const FLOW = ['K zaměření','K nacenění','K montáži','K fakturaci','Hotovo'];
+const badge = (p, tech) => { const [l,c,g] = (tech?PH_TECH:PH)[p]; return `<span class="badge ${c}">${g}${l}</span>`; };
+const oprava = `<span class="badge badge-oprava">${I.oprava}Oprava</span>`;
+
+const sel = (w,h) => ({p:'Jack West · SEL 15 — rám do okna', r:`${w} × ${h}`, s:`${w} × ${h} mm · Bílá 9003`});
+const esd = (w,h) => ({p:'Jack West · ESD — horizontální 25 mm', r:`${w} × ${h}`, s:`${w} × ${h} mm · Bílá`});
+const pl = (w,h) => ({p:'Jack West · Plissé klasik', r:`${w} × ${h}`, s:`${w} × ${h} mm · Krémová`});
+
+const S = {
+  zam:{label:'K zaměření', phase:'k_zamereni', name:'Ukázka Vesecká', addr:'Smyšlená 12, 276 01 Mělník', tel:'+420 700 100 201', mail:'ukazka.vesecka@example.cz', kind:'nova', no:'', zam:'9. 12. 2026 v 9:30', zamShort:'9. 12. v 9:30', cenaPrace:'2 400 Kč', cenaZak:'', note:'Zákaznice chce sítě i do střešního okna, změřit obě. Zvonek nefunguje, volat.', tech:'Jakub Svoboda',
+    rooms:[['Obývák',[sel(1180,1420),sel(860,1420)]],['Ložnice',[{...sel(1000,1250),n:'Kliku má vysoko'}]]]},
+  nac:{label:'K nacenění', phase:'k_naceneni', name:'Ukázkový dům Lipová', addr:'Lipová 1, 280 02 Kolín', tel:'+420 700 100 302', mail:'sprava@example.cz', kind:'nova', no:'', zam:'2. 12. 2026 v 14:00', zamShort:'2. 12. v 14:00', cenaPrace:'9 800 Kč', cenaZak:'', note:'Fakturovat na SVJ. Montáž až po malování (zhruba od 15. 1.).', tech:'Jakub Svoboda',
+    rooms:[['Byt 1',[sel(940,1420),sel(980,1420),sel(1020,1420),sel(1060,1420),sel(1100,1420)]],['Byt 2',[esd(600,1200),esd(600,1200),esd(820,1350),esd(820,1350),esd(1210,1350)]],['Společné prostory',[pl(700,900),pl(700,900),pl(1400,1600),pl(1400,1600)]]]},
+  monBez:{label:'K montáži bez termínu', phase:'k_montazi', name:'Ukázka Horáček', addr:'Vzorová 7, 288 02 Nymburk', tel:'+420 700 100 403', mail:'horacek@example.cz', kind:'nova', no:'Z-2026-118', zam:'20. 11. 2026', zamShort:'20. 11.', cenaPrace:'3 600 Kč', cenaZak:'28 450', note:'', tech:'Jakub Svoboda', montaz:'',
+    rooms:[['Kuchyň',[{...sel(1180,1420),d:'11. 12. 2026'},{...esd(900,1300),d:'18. 12. 2026'}]]]},
+  monS:{label:'K montáži s termínem', phase:'k_montazi', name:'Ukázka Benešová', addr:'Fiktivní 3, 250 01 Brandýs', tel:'+420 700 100 504', mail:'benesova@example.cz', kind:'oprava', no:'Z-2026-121', zam:'18. 11. 2026', zamShort:'18. 11.', cenaPrace:'1 500 Kč', cenaZak:'6 900', note:'Pes na zahradě, zazvonit dvakrát.', tech:'Jakub Svoboda', montaz:'14. 12. 2026',
+    rooms:[['Terasa',[{...sel(1180,1420),d:'10. 12. 2026'}]]]},
+  zrus:{label:'Zrušeno', phase:'zruseno', name:'Ukázka Dvořák', addr:'Modelová 21, 272 01 Kladno', tel:'+420 700 100 605', mail:'', kind:'nova', no:'', zam:'25. 11. 2026', zamShort:'25. 11.', cenaPrace:'2 000 Kč', cenaZak:'14 300', note:'Ozvat se na jaře, chtěl by jen ložnici.', tech:'Jakub Svoboda', reason:'Zákazník si to rozmyslel, cena vysoká', zrusKdo:'28. 11. 2026 · Marek Konderla', zrusFaze:1,
+    rooms:[['Ložnice',[sel(1180,1420)]]]},
+};
+S.nep = {...S.zam, label:'Kancelář nepřidělená'};
+const ORDER = ['zam','nac','monBez','monS','zrus','nep'];
+
+/* stav náhledu */
+const st = {dev: window.innerWidth<700 ? 'mob' : 'desk', s:'zam', pp:'po', hl:false, mode:'po', sel:new Set(), pop:false, price:'', confirm:false, edit:false};
+/* termíny po položkách v K nacenění: Byt 1 už má, zbytek ne */
+const dates = {};
+S.nac.rooms.forEach(([r,its],ri)=>its.forEach((_,ii)=>{ dates[ri+'-'+ii] = ri===0 ? '18. 12. 2026' : ''; }));
+let same = '';
+
+const items = s => s.rooms.flatMap(([,its])=>its).length;
+const plural = n => n===1?'položka':(n>=2&&n<=4?'položky':'položek');
+const N = (html, on=true) => on ? html.replace(/^<(\w+)( class=")?/, (m,t,c)=> c ? `<${t} class="nv-n ` : `<${t} class="nv-n"`) : html;
+
+function vr(label, value, acts='', hint=''){
+  return `<div class="value-row"><span class="value-row-label">${label}</span><span class="value-row-value">${value||'<span class="muted">doplnit</span>'}${hint?`<span class="value-row-hint">${hint}</span>`:''}</span><span class="value-row-actions">${acts}</span></div>`;
+}
+const ib = (i,l) => `<span class="icon-btn" title="${l}" aria-label="${l}">${i}</span>`;
+const slot = '<span class="icon-slot"></span>';
+
+function zakaznikRows(s){
+  return vr('Jméno', s.name, slot+ib(I.copy,'Zkopírovat')+ib(I.edit,'Upravit'))
+   + vr('Telefon', s.tel, ib(I.tel,'Zavolat')+ib(I.copy,'Zkopírovat')+ib(I.edit,'Upravit'))
+   + vr('E-mail', s.mail, (s.mail?ib(I.mail,'Napsat')+ib(I.copy,'Zkopírovat'):slot+slot)+ib(I.edit,'Upravit'))
+   + vr('Adresa montáže', s.addr, ib(I.pin,'Mapa')+ib(I.copy,'Zkopírovat')+ib(I.edit,'Upravit'))
+   + vr('Fakturační adresa', s.addr, ib(I.pin,'Mapa')+ib(I.copy,'Zkopírovat')+ib(I.edit,'Upravit'), 'stejná jako montážní')
+   + vr('IČO / DIČ', '<span class="muted">jen u firem</span>', slot+slot+ib(I.edit,'Upravit'));
+}
+
+/* ------- odvozené údaje o dodání ------- */
+function dodani(s){
+  if (s.phase==='k_naceneni'){
+    const all = Object.values(dates); const set = all.filter(Boolean);
+    if (st.mode==='stejny') return same ? {v:same, sub:`všech ${all.length} položek`} : {v:'', sub:'nezadáno'};
+    if (!set.length) return {v:'', sub:'nezadáno'};
+    return {v: set.length===all.length ? last(set) : `${set.length} z ${all.length}`, sub: set.length===all.length ? `poslední ze ${all.length} položek` : `položek má termín`, warn: set.length<all.length};
+  }
+  const ds = s.rooms.flatMap(([,its])=>its.map(i=>i.d)).filter(Boolean);
+  if (!ds.length) return {v:'', sub: s.phase==='zruseno'?'':'doplní kancelář'};
+  const u = [...new Set(ds)];
+  return {v:last(ds), sub: u.length>1 ? `poslední ze ${ds.length} položek` : (ds.length>1?`všech ${ds.length} položek`:'')};
+}
+function last(ds){ const k = d => { const [a,b,c] = d.split('.').map(x=>parseInt(x)); return c*10000+b*100+a; }; return ds.slice().sort((a,b)=>k(a)-k(b)).pop(); }
+
+/* ------- PC: souhrn (jeden řádek údajů, žádné podtexty) ------- */
+const fmt = d => d ? d.replace(' v ', ', ') : '';
+const dash = '<span class="nv-empty">—</span>';
+function dodaniV(s){
+  if (s.phase==='k_naceneni'){
+    const all = Object.values(dates), set = all.filter(Boolean);
+    if (st.mode==='stejny') return same;
+    return set.length===all.length ? last(set) : '';
+  }
+  const ds = s.rooms.flatMap(([,its])=>its.map(i=>i.d)).filter(Boolean);
+  return ds.length ? last(ds) : '';
+}
+function chybiNac(){
+  const all = Object.values(dates), hotovo = all.filter(Boolean).length;
+  return [ !st.price && 'cena zakázky', (st.mode==='stejny' ? !same && 'termín dodání' : hotovo<all.length && `termín dodání u ${all.length-hotovo} ${plural(all.length-hotovo)}`) ].filter(Boolean);
+}
+function souhrnDesk(s){
+  const price = s.phase==='k_naceneni' ? st.price : s.cenaZak;
+  const col = (l,v,ico='') => `<div><span class="nv-tile-label">${l}</span><span class="nv-tile-value">${v?v+ico:dash}</span></div>`;
+  const cal = `<span class="nv-ico">${I.cal}</span>`;
+  const dl = `<div class="nv-dl">
+    ${col('Zaměření', fmt(s.zam))}
+    ${col('Dodání', dodaniV(s))}
+    ${col('Montáž', s.montaz||'')}
+    ${col('Technik', s.tech)}
+    ${col('Cena práce', s.cenaPrace)}
+    ${col('Cena zakázky', price ? price.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč' : '')}
+  </div>`;
+  const pozn = N(`<div class="nv-pozn"><span class="nv-pozn-label">Poznámka</span><span class="nv-pozn-text">${s.note||'<span class="muted">Bez poznámky</span>'}</span><span class="icon-btn" title="Upravit">${I.edit}</span></div>`);
+  return N(`<section class="card nv-souhrn">${dl}${pozn}</section>`);
+}
+
+/* ------- PC: položky po místnostech (+ výběr pro termíny) ------- */
+function polozkyDesk(s){
+  const picking = (s.phase==='k_naceneni' && st.mode==='po') || (s.phase==='k_montazi' && st.edit);
+  const showDod = ['k_naceneni','k_montazi'].includes(s.phase) && !(s.phase==='k_naceneni' && st.mode==='stejny');
+  const dOf = (ri,ii,it) => s.phase==='k_naceneni' ? dates[ri+'-'+ii] : (it.d||'');
+  let rows = '';
+  s.rooms.forEach(([room,its],ri)=>{
+    const keys = its.map((_,ii)=>ri+'-'+ii);
+    const allSel = keys.every(k=>st.sel.has(k));
+    rows += `<tr class="nv-room">${picking?`<td class="nv-cb"><input type="checkbox" data-room="${ri}" ${allSel?'checked':''} aria-label="Vybrat celou místnost ${room}"></td>`:''}<td colspan="${showDod?4:3}">${room} <span class="muted">· ${its.length} ${plural(its.length)}</span></td></tr>`;
+    its.forEach((it,ii)=>{
+      const k = ri+'-'+ii, dd = dOf(ri,ii,it);
+      rows += `<tr class="row-link ${st.sel.has(k)?'nv-sel':''}" ${picking?`data-k="${k}"`:''}>${picking?`<td class="nv-cb"><input type="checkbox" data-k="${k}" ${st.sel.has(k)?'checked':''} aria-label="Vybrat položku"></td>`:''}<td class="cell-strong"><span class="polozka-caret" aria-hidden="true">▸</span>${it.p}</td><td class="num">${it.r}</td>${showDod?`<td class="nv-date ${dd?'':'nv-warn'}">${dd||'chybí'}</td>`:''}<td class="cell-muted">${it.n||'—'}</td></tr>`;
+    });
+  });
+  const bez = Object.entries(dates).filter(([,v])=>!v).map(([k])=>k);
+  let bar = '';
+  if (picking){
+    bar = st.sel.size ? `<div class="nv-bulk nv-bulk-on"><span>Vybráno ${st.sel.size} ${plural(st.sel.size)}</span><span class="grow"></span><button class="btn btn-secondary" data-a="pop">Nastavit termín dodání</button><button class="nv-link" data-a="clear">Zrušit výběr</button>${st.pop?pop():''}</div>`
+      : `<div class="nv-bulk nv-bulk-off"><span class="grow">Zaškrtni položky nebo celou místnost a nastav jim termín dodání.</span>${s.phase==='k_naceneni'&&bez.length?`<button class="btn btn-secondary" data-a="zbyle" style="min-height:40px">Vybrat zbylé bez termínu (${bez.length})</button>`:''}</div>`;
+  }
+  return `<section><div class="section-head"><h2 class="card-section-title">Položky</h2>${s.phase==='k_zamereni'?'<span class="btn btn-secondary">＋ Přidat položku</span>':''}</div>
+    ${N(bar, !!bar)}
+    ${N(`<div class="table-wrap"><table class="table nv-table"><thead><tr>${picking?`<th class="nv-cb"><input type="checkbox" data-a="all" ${st.sel.size===items(s)?'checked':''} aria-label="Vybrat vše"></th>`:''}<th>Produkt</th><th>Rozměry</th>${showDod?'<th>Dodání</th>':''}<th>Poznámka</th></tr></thead><tbody>${rows}</tbody></table></div>`)}</section>`;
+}
+function pop(){
+  return `<div class="nv-pop" role="dialog" aria-label="Termín dodání"><strong>Termín dodání pro ${st.sel.size} ${plural(st.sel.size)}</strong><div class="chips">${['18. 12. 2026','8. 1. 2027','15. 1. 2027'].map(d=>`<button class="chip" data-d="${d}">${d}</button>`).join('')}</div><p>V appce se otevře stejný kalendář jako dnes (MiniCalendar). Tady jsou pro ukázku tři data.</p></div>`;
+}
+
+/* ------- PC: krok nahoře (stav = stepper, akce u obsahu) ------- */
+function steps(s){
+  const cur = s.phase==='zruseno' ? s.zrusFaze : ['k_zamereni','k_naceneni','k_montazi'].indexOf(s.phase);
+  return `<div class="nv-steps">${FLOW.map((f,i)=>{
+    if (s.phase==='zruseno' && i===cur) return `<span class="nv-st x"><i>${I.x}</i>Zrušeno v kroku ${f}</span>`;
+    const c = i<cur ? 'done' : (i===cur ? 'cur' : '');
+    return `<span class="nv-st ${c}"><i>${i<cur?'✓':i+1}</i>${f}</span>`;
+  }).join('')}</div>`;
+}
+function alertDesk(s){
+  if (s.phase==='zruseno') return `<div class="nv-alert dead"><span>${I.x}</span><span><b>Zrušeno:</b> ${s.reason} · ${s.zrusKdo}</span></div>`;
+  if (s.phase==='k_naceneni'){ const ch = chybiNac(); return ch.length ? `<div class="nv-alert warn"><span>●</span><span><b>Na Objednáno chybí:</b> ${ch.join(', ')}.</span></div>` : `<div class="nv-alert ok"><span>✓</span><span>Vše vyplněno, můžeš dát Objednáno.</span></div>`; }
+  if (s.phase==='k_montazi' && !s.montaz) return `<div class="nv-alert warn"><span>●</span><span><b>Chybí termín montáže.</b> Bez něj nejde podpis zákazníka.</span></div>`;
+  if (s===S.nep) return `<div class="nv-alert info"><span>●</span><span><b>Nejsi technik této zakázky</b> (má ji ${s.tech}). Akce za technika se zapíšou pod tvým jménem a ${s.tech.split(' ')[0]} dostane zprávu.</span></div>`;
+  return '';
+}
+const nejsi = s => N(`<div class="nv-alert info"><span>●</span><span><b>Nejsi technik této zakázky</b> (má ji ${s.tech}). Akce za technika se zapíšou pod tvým jménem a ${s.tech.split(' ')[0]} dostane zprávu.</span></div>`);
+function krokDesk(s){
+  const tah = k => `<span class="nv-krok-title">Čeká na technika: <b>${k}</b></span>`;
+  let row = '';
+  if (s.phase==='k_zamereni'){
+    const acts = st.confirm
+      ? `<span class="t-body-s" style="color:var(--c-info);font-weight:600">Odeslat za technika?</span><button class="btn btn-primary" data-a="ok">Odeslat za technika</button><button class="btn btn-secondary" data-a="zpet">Zpět</button>`
+      : `<span class="btn btn-secondary">Změnit termín zaměření</span>${N(`<button class="btn btn-secondary" data-a="odeslat">Odeslat k nacenění za technika</button>`)}`;
+    row = `${tah(s.tech)}<div class="nv-krok-acts">${acts}</div>`;
+  }
+  if (s.phase==='k_naceneni'){
+    const all = Object.values(dates), hotovo = all.filter(Boolean).length;
+    const dod = st.mode==='stejny'
+      ? `<button class="select-sheet-trigger" data-a="same" style="min-height:44px;width:200px"><span class="${same?'select-sheet-value':''}">${same||'Vyber datum'}</span><span class="select-sheet-caret">▾</span></button>${st.pop==='same'?`<div style="position:relative">${pop().replace('pro '+st.sel.size+' '+plural(st.sel.size),'pro všechny položky')}</div>`:''}`
+      : `<span class="t-body-s" style="min-height:44px;display:flex;align-items:center">má ${hotovo} z ${all.length}</span>`;
+    row = `<div class="field"><label class="field-label" for="p-cena">Cena zakázky</label><div class="input-unit" style="width:190px"><input type="text" id="p-cena" inputmode="numeric" value="${st.price}" placeholder="0"><span class="input-unit-label">Kč</span></div></div>
+      ${N(`<div class="field"><span class="field-label">Termín dodání</span><div style="display:flex;gap:10px;align-items:center"><div class="chips" style="gap:6px;flex-wrap:nowrap"><button class="chip ${st.mode==='stejny'?'chip-active':''}" data-mode="stejny">Stejný pro všechny</button><button class="chip ${st.mode==='po'?'chip-active':''}" data-mode="po">Po položkách</button></div>${dod}</div></div>`)}
+      <div class="field"><span class="field-label">Kdo montuje</span><span class="select-sheet-trigger" style="min-height:44px;width:190px"><span class="select-sheet-value">${s.tech}</span><span class="select-sheet-caret">▾</span></span></div>
+      <div class="nv-krok-acts"><button class="btn btn-primary" ${chybiNac().length?'disabled':''}>Objednáno</button></div>`;
+  }
+  if (s.phase==='k_montazi'){
+    row = `${tah(s.tech)}
+      <div class="field"><span class="field-label">Termín montáže</span>${s.montaz?`<span class="nv-date" style="min-height:44px;display:flex;align-items:center;gap:4px">${s.montaz} ${ib(I.edit,'Změnit')}</span>`:`<button class="btn btn-secondary" data-a="montaz">Zadat termín</button>`}</div>
+      <div class="field"><span class="field-label">Termíny dodání</span><button class="btn btn-secondary" data-a="edit">${st.edit?'Hotovo':'Změnit po položkách'}</button></div>
+      <div class="nv-krok-acts">${N(`<button class="btn btn-secondary" ${s.montaz?'':'disabled'}>Podpis a namontováno za technika</button>`)}</div>`;
+  }
+  if (s.phase==='zruseno'){
+    row = `<span class="nv-krok-title">Obnovením se zakázka vrátí do kroku <b>${FLOW[s.zrusFaze]}</b>.</span><div class="nv-krok-acts"><button class="btn btn-secondary">Obnovit zakázku</button></div>`;
+  }
+  return N(`<section class="card nv-krok">${steps(s)}<div class="nv-krok-row">${row}</div></section>`);
+}
+
+function desk(s){
+  const sub = s.addr + (s.no ? ' · ' + s.no : '');
+  return `<div class="vp-desk ${st.hl?'nv-hl':''}"><div class="office">${RAIL}<div class="office-main"><header class="office-head"><div class="office-head-titles"><h1 class="office-title">${s.name}${s.kind==='oprava'?`<span class="nv-head-badges">${oprava}</span>`:''}</h1><p class="office-subtitle">${sub}</p></div><span class="bell">${I.bell}</span>${N(`<button class="btn btn-secondary" data-a="pohled">${I.ext} Pohled technika</button>`)}<span class="btn btn-secondary">← Zpět na seznam</span></header>
+  <div class="office-body"><div class="nv-col">
+  ${N(alertDesk(s), !!alertDesk(s))}
+  ${krokDesk(s)}
+  ${souhrnDesk(s)}
+  <section class="card card-pad"><h2 class="card-section-title" style="margin-bottom:6px">Zákazník</h2><div class="value-rows">${zakaznikRows(s)}</div></section>
+  ${polozkyDesk(s)}
+  <section><h2 class="card-section-title">Fotky</h2><div class="card card-pad galerie"><div><span class="field-label">Od zákazníka</span><div class="photo-grid" style="margin-top:8px"><span class="photo-add"><span style="font-size:20px">＋</span>Přidat</span></div></div></div></section>
+  <div class="nv-foot">${s.phase!=='zruseno'?'<span class="btn btn-ghost order-delete">Zrušit zakázku</span>':''}<span class="btn btn-ghost" style="color:var(--c-text-muted)">Smazat…</span></div>
+  </div></div></div></div></div>`;
+}
+
+/* ------- telefon (technik; u „nepřidělená" kancelář na telefonu / Pohled technika) ------- */
+function mob(s){
+  const kanc = s===S.nep;
+  const d = dodani(s);
+  const em = '<span class="muted">—</span>';
+  const calB = v => v ? ib(I.cal,'Do kalendáře') : '';
+  const typ = s.phase==='zruseno' ? (s.kind==='oprava'?'Oprava':'Nová') : `<span class="chips" style="gap:6px;flex-wrap:nowrap"><span class="chip ${s.kind==='nova'?'chip-active':''}">Nová</span><span class="chip ${s.kind==='oprava'?'chip-active':''}">Oprava</span></span>`;
+  const montazV = s.montaz || (s.phase==='k_montazi' ? '<span class="nv-warn">nezadáno</span>' : em);
+  const souhrn = N(`<section class="card card-pad"><h2 class="card-section-title card-section-title-inline">Zakázka</h2><div class="value-rows">
+    ${vr('Zaměření', fmt(s.zam), calB(1))}
+    ${vr('Dodání', d.v || em)}
+    ${vr('Montáž', montazV, s.montaz ? calB(1) : (s.phase==='k_montazi' ? ib(I.edit,'Zadat') : ''))}
+    ${kanc ? vr('Cena zakázky', s.cenaZak ? s.cenaZak+' Kč' : em) : ''}
+    ${vr('Cena práce', s.cenaPrace, s.phase==='k_zamereni' ? ib(I.edit,'Upravit') : '')}
+    ${vr('Typ', typ)}
+    ${vr('Poznámka', s.note || '<span class="muted">Bez poznámky</span>', ib(I.edit,'Upravit'))}
+  </div></section>`);
+  const blok = s.phase==='k_montazi' ? `<div class="warn-bar"><span>●</span><span>Než pošleš dál, chybí:<ul class="blocking-list"><li><span class="blocking-go">${s.montaz?'Podpis zákazníka':'Termín montáže'}</span></li></ul></span></div>` : '';
+  const rooms = s.rooms.map(([room,its])=>`<div class="card"><div class="card-pad" style="padding-bottom:6px"><span class="queue-title">${room}</span></div><div style="padding:0 6px 6px">${its.map(it=>{
+      const dd = it.d && new Set(s.rooms.flatMap(([,x])=>x.map(i=>i.d)).filter(Boolean)).size>1 ? N(`<span class="nv-item-dod"> · dodání ${it.d.replace(' 2026','').replace(' 2027','')}</span>`) : '';
+      return `<div class="item-row"><span class="card-link" style="border-radius:var(--radius)"><span style="flex:none;color:var(--c-text-muted)">${I.grid}</span><span class="card-main"><span class="card-title" style="font-size:15px">${it.p}</span><span class="card-sub">${it.s}${dd}</span></span><span class="card-chevron">›</span></span></div>`;}).join('')}</div>${s.phase==='k_zamereni'?'<span class="disclosure" style="color:var(--c-green-deep)">＋ Položka do místnosti</span>':''}</div>`).join('');
+  let footer = '';
+  if (s.phase==='k_zamereni') footer = kanc ? `<span class="btn btn-secondary btn-narrow">＋ Položka</span><span class="btn btn-primary" style="flex:1">Odeslat za technika</span>` : `<span class="btn btn-secondary btn-narrow">＋ Položka</span><span class="btn btn-primary" style="flex:1">Odeslat k nacenění</span>`;
+  if (s.phase==='k_naceneni') footer = `<span class="btn btn-secondary" style="flex:1">Čeká na kancelář</span>`;
+  if (s.phase==='k_montazi') footer = s.montaz ? `<span class="btn btn-system" style="flex:1">Podepsat</span>` : `<span class="btn btn-secondary" style="flex:1" aria-disabled="true">Zadej termín montáže</span>`;
+  return `<div class="vp-mob ${st.hl?'nv-hl':''}"><div class="tech"><div class="tech-bar"><span class="back-btn">← Zakázky</span>${badge(s.phase, !kanc)}</div>
+   <div class="tech-body ${footer?'tech-body-footer':''}">
+    <div>${s.kind==='oprava'?`<div class="badges-row" style="margin:4px 0 6px">${oprava}</div>`:''}<h1 class="t-title" style="margin:4px 0 2px">${s.name}</h1><p class="muted t-body-s" style="margin:0">${s.addr} · ${items(s)} ${plural(items(s))}</p></div>
+    ${s.phase==='zruseno'?`<div class="nv-alert dead"><span>${I.x}</span><span><b>Zrušeno:</b> ${s.reason} · ${s.zrusKdo}</span></div>`:''}
+    ${kanc?nejsi(s):''}
+    ${blok}
+    ${souhrn}
+    <section class="card card-pad"><h2 class="card-section-title card-section-title-inline">Zákazník</h2><div class="value-rows">${zakaznikRows(s)}</div></section>
+    <section><h2 class="card-section-title">Místnosti</h2><div style="display:grid;gap:12px">${rooms}</div></section>
+    <section><h2 class="card-section-title">Fotky</h2><div class="card card-pad galerie"><div><span class="field-label">Od zákazníka</span><div class="photo-grid" style="margin-top:8px"><span class="photo-add"><span style="font-size:20px">＋</span>Přidat</span></div></div></div></section>
+    ${['k_zamereni','k_naceneni'].includes(s.phase)?'<span class="btn btn-ghost order-delete">Zrušit zakázku</span>':''}
+   </div>${footer?`<div class="tech-footer">${footer}</div>`:''}</div></div>`;
+}
+
+/* ------- poznámky ke stavu ------- */
+const NOTES = {
+  zam:{d:['Stav je jen jednou: postup v kartě kroku nahoře. Odznak v hlavičce zmizel.','Čeká se na technika, takže žádné velké zelené tlačítko. Akce za technika jsou sekundární.','Souhrn v jednom řádku bez podtextů: datum a čas zaměření stejně, „9. 12. 2026, 9:30".','Pryč „bez čísla · N položek". Číslo zakázky je v podtitulu, jen když existuje.','Poznámka k zakázce je vidět a jde upravit.'],
+       m:['Údaje zakázky zase pod sebou (řádky jako u zákazníka), žádné dlaždice.','Zaměření s rokem i časem, stejný formát jako ostatní termíny.']},
+  nac:{d:['Upozornění „Na Objednáno chybí…" je nad kartou, ne v ní. Když je vše vyplněné, na stejném místě je potvrzení, takže nic neposkočí.','Cena, termín dodání a kdo montuje jsou vedle sebe v kartě kroku, Objednáno vpravo na stejném řádku.','Po položkách: zaškrtni položky nebo místnost v seznamu a nastav termín.','Cena se při psaní propisuje do souhrnu.'],
+       m:['Technik vidí „Čeká na kancelář", dodání je prázdné, dokud ho kancelář nezadá.']},
+  monBez:{d:['Chybějící termín montáže hlásí pruh nahoře.','Termín montáže zadá kancelář přímo v kartě kroku.','Termíny dodání: „Změnit po položkách" zapne výběr v seznamu.'],
+       m:['Montáž svítí „nezadáno", tužka vedle otevře výběr data.','Položky s různým termínem mají dodání v podtitulu.']},
+  monS:{d:['Termín montáže v kartě kroku i v souhrnu, stejný formát data.','Podpis a namontováno za technika je sekundární, čeká se na technika.','Oprava má odznak u názvu zakázky.'],
+       m:['Podepsat zůstává dole.']},
+  zrus:{d:['Pruh Zrušeno nahoře: důvod, kdo a kdy.','Postup ukazuje, v jakém kroku se zakázka zastavila.','Obnovit říká, kam se zakázka vrátí.'],
+       m:['Pruh Zrušeno nahoře, údaje pod sebou.']},
+  nep:{d:['Nepřidělená kancelář: informační pruh nahoře, ne uvnitř akcí.','Klikni na Odeslat k nacenění za technika: potvrzení se ukáže na místě tlačítek.','Pohled technika je v hlavičce.'],
+       m:['Pohled technika: upozornění nahoře, navíc cena zakázky.']},
+};
+
+/* ------- render ------- */
+const $ = id => document.getElementById(id);
+const PRED = {zam:'k-zamereni',nac:'k-naceneni',monBez:'k-montazi-bez-terminu',monS:'k-montazi-s-terminem',zrus:'zruseno',nep:'k-zamereni'};
+function segs(){
+  $('dev').innerHTML = [['desk','PC · kancelář 1440'],['mob','Telefon · technik 390']].map(([k,l])=>`<button aria-pressed="${st.dev===k}" data-dev="${k}">${l}</button>`).join('');
+  $('st').innerHTML = ORDER.map(k=>`<button aria-pressed="${st.s===k}" data-s="${k}">${S[k].label}</button>`).join('');
+  $('pp').innerHTML = [['po','Návrh'],['oba','Před a návrh'],['pred','Před']].map(([k,l])=>`<button aria-pressed="${st.pp===k}" data-pp="${k}">${l}</button>`).join('');
+}
+function fit(){
+  document.querySelectorAll('.frame').forEach(f=>{ const m = f.firstElementChild; if (m) m.style.zoom = Math.min(1, f.clientWidth/1440); });
+  document.querySelectorAll('.phonescreen').forEach(p=>{ const m = p.firstElementChild; if (!m) return; const z = Math.min(1, p.clientWidth/390); m.style.zoom = z; p.style.height = Math.round(844*z)+'px'; });
+}
+function render(){
+  segs();
+  const s = S[st.s];
+  const predImg = `<div class="pred" style="width:100%"><img src="pred/${st.dev==='desk'?'desktop':'mobil'}-${PRED[st.s]}.png" alt="Dnešní stav: ${s.label}" loading="lazy"></div>`;
+  const mock = st.dev==='desk' ? `<div class="frame">${desk(s)}</div>` : `<div class="phone"><div class="phonescreen">${mob(s)}</div></div>`;
+  let html = '';
+  if (st.pp==='po') html = `<span class="cap">Návrh · ${s.label}${st.dev==='desk'?' · kancelář (Marek)':(s===S.nep?' · kancelář na telefonu = Pohled technika':' · technik (Jakub)')}</span>${mock}`;
+  if (st.pp==='pred') html = `<span class="cap">Dnes · ${s.label}${st.s==='nep'?' (dnes se nepřidělení nijak nerozlišuje)':''}</span>${predImg}`;
+  if (st.pp==='oba') html = `<div class="pair"><div class="viewer"><span class="cap">Dnes</span>${predImg}</div><div class="viewer"><span class="cap">Návrh</span>${mock}</div></div>`;
+  $('viewer').innerHTML = html;
+  $('stage').className = 'stage' + (st.pp==='oba' ? (st.dev==='mob'?' oba':' oba') : st.dev==='mob' ? ' mob' : '');
+  const n = NOTES[st.s];
+  $('notes').innerHTML = `<span class="tag">Co se mění · ${s.label}</span><h3>${st.dev==='desk'?'PC kanceláře':'Telefon technika'}</h3><ul>${(st.dev==='desk'?n.d:n.m).map(x=>`<li>${x}</li>`).join('')}</ul><p class="small">Čárkovaně = nové nebo přesunuté (přepínač nahoře).</p>`;
+  fit();
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button,[data-k],input[type=checkbox]'); if (!b) return;
+  const ds = b.dataset;
+  if (ds.dev){ st.dev = ds.dev; st.pop=false; return render(); }
+  if (ds.s){ st.s = ds.s; st.confirm=false; st.pop=false; st.edit=false; st.sel.clear(); return render(); }
+  if (ds.pp){ st.pp = ds.pp; return render(); }
+  if (ds.mode){ st.mode = ds.mode; st.sel.clear(); st.pop=false; return render(); }
+  if (ds.d){ if (st.pop==='same'){ same = ds.d; } else { st.sel.forEach(k=>{ if (k in dates) dates[k]=ds.d; }); st.sel.clear(); } st.pop=false; return render(); }
+  if (ds.room!==undefined && b.type==='checkbox'){ const ri = ds.room, its = S[st.s].rooms[ri][1].map((_,ii)=>ri+'-'+ii); const on = b.checked; its.forEach(k=> on?st.sel.add(k):st.sel.delete(k)); st.pop=false; return render(); }
+  if (ds.k){ const k = ds.k; st.sel.has(k)?st.sel.delete(k):st.sel.add(k); st.pop=false; if (b.type==='checkbox') e.stopPropagation(); return render(); }
+  const a = ds.a;
+  if (a==='all'){ const s = S[st.s]; if (st.sel.size===items(s)) st.sel.clear(); else s.rooms.forEach(([,its],ri)=>its.forEach((_,ii)=>st.sel.add(ri+'-'+ii))); return render(); }
+  if (a==='pop'){ st.pop = st.pop===true ? false : true; return render(); }
+  if (a==='same'){ st.pop = st.pop==='same' ? false : 'same'; return render(); }
+  if (a==='clear'){ st.sel.clear(); st.pop=false; return render(); }
+  if (a==='zbyle'){ Object.entries(dates).forEach(([k,v])=>{ if(!v) st.sel.add(k); }); return render(); }
+  if (a==='edit'){ st.edit=!st.edit; st.sel.clear(); return render(); }
+  if (a==='odeslat'){ if (st.s==='nep') { st.confirm = true; return render(); } }
+  if (a==='zpet'){ st.confirm=false; return render(); }
+  if (a==='pohled'){ st.dev='mob'; st.s='nep'; return render(); }
+});
+document.addEventListener('input', e=>{ if (e.target.id==='p-cena'){ st.price = e.target.value.replace(/[^\d]/g,''); const pos = e.target.selectionStart; render(); const i = $('p-cena'); if (i){ i.focus(); i.setSelectionRange(pos,pos); } } });
+$('hl').addEventListener('change', e=>{ st.hl = e.target.checked; render(); });
+new ResizeObserver(fit).observe(document.body);
+
+/* ------- otázky, issue, galerie ------- */
+const Q = [
+  ['Na telefonu dát souhrn (termíny, cena práce, typ, poznámka) nad kartu Zákazník?','Dnes je zákazník první, protože ho technik vyplňuje po příchodu. Souhrn je nízký (asi 200 px) a v K montáži je termín důležitější než adresa.','ano'],
+  ['Upozornění „Nejsi technik této zakázky" jen jako informační pruh nad kartou kroku a potvrzení u akce za technika (ne trvalý červený pruh)?','Kancelář většinou přidělená není. Trvalý pruh by svítil skoro na každé zakázce a přestal by se číst.','ano'],
+  ['Přidat na PC tlačítko „Pohled technika" (stejná obrazovka jako telefon, v úzkém sloupci)?','Nejčastější akce budou přímo v kartě kroku. Pohled technika pokryje zbytek (duplikace položky, místnosti, podpis na tabletu) bez dvojí práce: je to stejná komponenta.','ano'],
+  ['Termíny po dodavatelích (order_dodani) úplně nahradit termíny po položkách a stávající data převést?','Dvě úrovně termínů by se hádaly. Převod je jednoduchý: termín dodavatele dostanou všechny jeho položky.','ano'],
+  ['Technik uvidí termín dodání u položky jen tehdy, když se položky liší?','Když mají všechny stejný termín, stačí jedno datum v souhrnu. U rozdílných termínů pozná, co dorazí dřív.','ano'],
+  ['Poznámku k zakázce vidí i upravuje technik i kancelář (jedno společné pole)?','Server ji už dnes posílá oběma rolím. Interní poznámka jen pro kancelář by byla nové pole a nová migrace, to bych nechal na později.','ano'],
+  ['Cenu zakázky půjde v souhrnu opravit i po objednání (do fáze Hotovo)?','Dnes se po objednání nedá ani zobrazit, natož opravit. Server cenu přijímá ve všech fázích, technikovi ji dál neposílá.','ano'],
+  ['„Smazat zakázku" schovat pod méně nápadné „Smazat…" s potvrzením a položky na PC seskupit po místnostech?','Smazání je nevratné a dnes je stejně výrazné jako Zrušit. Po místnostech řadí položky už telefon.','ano'],
+];
+$('qs').innerHTML = Q.map(([q,p,r],i)=>`<div class="q"><h3>${i+1}. ${q}</h3><p>${p}</p><span class="rec">Doporučuji <b>${r}</b></span></div>`).join('');
+const ISS = [
+  ['S06','Souhrn detailu zakázky','Bez migrace · lane A · test + e2e',['PC: jeden sloupec, upozornění nad kartou kroku (postup + akce), souhrn v jednom řádku bez podtextů. Telefon: údaje zakázky pod sebou.','Poznámka k zakázce: zobrazení a úprava (PATCH note už existuje).','Zrušená: pruh s důvodem, kdo a kdy, stepper ukáže krok zrušení (z auditu, jako restore).','PC: položky po místnostech, Podklady pro dodavatele sbalené, „Smazat…" méně výrazně.','Telefon: karta Zakázka se mění na souhrn, řádek Položek pryč.','e2e: technik cenu zakázky nedostane ani v souhrnu (orderCols beze změny).']],
+  ['S07','Kancelář za technika','Bez migrace · lane A · závisí na S06 · test + e2e',['Karta kroku: Odeslat k nacenění, termín zaměření, termín montáže, Podpis a namontováno.','Nepřidělená kancelář: tichý řádek + potvrzení „za technika"; notifikace dostane přidělený technik.','Pohled technika: ZakazkaDetail v úzkém sloupci uvnitř OfficeShell (stejná komponenta).','Server už to dovoluje (ALLOWED_PHASE_TRANSITIONS, assertOwnOrder omezuje jen technika). Ověřit jen audit a notifikace.']],
+  ['S08','Termín dodání po položkách','Migrace 020 · lane A · závisí na S06 · test + e2e',['Migrace 020 (aditivní): items.term_dodani date null + převod z order_dodani na položky. order_dodani zůstává, smaže ji až další migrace.','API: hromadné nastavení {item_ids[], term} a „stejný pro všechny"; orders.term_dodani = nejpozdější z položek, přepočítává server.','blockingFor: Objednáno chce termín u každé položky; hláška s počtem.','UI: výběr položek a místností, Vybrat zbylé bez termínu, změna v K montáži (zmena_dodani notifikace).','Exporty: CSV pro Jack West bere nejpozdější termín položek daného výrobku, montážní list beze změny.']],
+];
+$('iss').innerHTML = ISS.map(([k,t,m,li])=>`<div class="iss"><span class="kod">${k}</span><h3>${t}</h3><span class="m">${m}</span><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const G = [['desktop-k-zamereni','PC · K zaměření'],['desktop-k-naceneni','PC · K nacenění'],['desktop-k-montazi-bez-terminu','PC · K montáži bez termínu'],['desktop-k-montazi-s-terminem','PC · K montáži s termínem'],['desktop-zruseno','PC · Zrušeno'],['mobil-k-zamereni','Telefon · K zaměření'],['mobil-k-naceneni','Telefon · K nacenění'],['mobil-k-montazi-bez-terminu','Telefon · K montáži bez termínu'],['mobil-k-montazi-s-terminem','Telefon · K montáži s termínem'],['mobil-zruseno','Telefon · Zrušeno']];
+$('gal').innerHTML = G.map(([f,l])=>`<figure><a href="pred/${f}.png"><img src="pred/${f}.png" alt="${l}" loading="lazy"></a><figcaption>${l}</figcaption></figure>`).join('');
+
+render();
+}
+</script>
+
+</body></html>
