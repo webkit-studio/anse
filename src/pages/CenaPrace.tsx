@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { HOURLY_RATE } from "@shared/types";
-import { money } from "@shared/format";
+import { castkaDoPole, castkaHalere, jenCastka, money } from "@shared/format";
 import { api, isConflict } from "../api/client";
 import { useInvalidateOrder, useOrder } from "../api/hooks";
 import { TechDetailFramed } from "../components/Shell";
@@ -27,19 +27,27 @@ export default function CenaPracePage() {
   const [value, setValue] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [chyba, setChyba] = useState("");
 
   useEffect(() => {
     if (!order || loaded) return;
-    setValue(order.price_montage.replace(/[^\d]/g, ""));
+    setValue(castkaDoPole(order.price_montage));
     setLoaded(true);
   }, [order, loaded]);
 
-  const amount = Number(value || 0);
+  // Stejné parsování jako server (čárka i tečka, nejvýš 2 desetinná místa).
+  const halere = castkaHalere(value);
+  const amount = halere === null ? 0 : halere / 100;
 
   async function save(andSend: boolean) {
     if (!order || busy) return;
-    if (!value.trim()) {
-      toast("Zadej cenu své práce.");
+    // Hláška u pole, ne toast — „0" ani nesmysl k nacenění neprojde.
+    if (!value.trim() || halere === 0) {
+      setChyba("Zadej cenu své práce — víc než 0 Kč.");
+      return;
+    }
+    if (halere === null) {
+      setChyba("Zadej částku, např. 3400 nebo 3400,50 (nejvýš 2 desetinná místa).");
       return;
     }
     setBusy(true);
@@ -109,16 +117,28 @@ export default function CenaPracePage() {
           <div className="card card-pad">
             <input
               className="amount-input"
-              inputMode="numeric"
+              inputMode="decimal"
+              autoComplete="off"
               value={value}
               autoFocus
               aria-label="Cena práce v korunách"
+              aria-invalid={chyba ? true : undefined}
+              aria-describedby={chyba ? "cena-prace-chyba" : undefined}
               placeholder="0"
-              onChange={(e) => setValue(e.target.value.replace(/[^\d]/g, ""))}
+              onChange={(e) => {
+                setValue(jenCastka(e.target.value));
+                setChyba("");
+              }}
             />
-            <p className="muted t-body-s" style={{ textAlign: "center", margin: 0 }}>
-              {amount > 0 ? money(value) : `sazba ${HOURLY_RATE} Kč/h`}
-            </p>
+            {chyba ? (
+              <p id="cena-prace-chyba" className="field-msg field-msg-error" role="alert" style={{ textAlign: "center" }}>
+                {chyba}
+              </p>
+            ) : (
+              <p className="muted t-body-s" style={{ textAlign: "center", margin: 0 }}>
+                {amount > 0 ? money(value) : `sazba ${HOURLY_RATE} Kč/h`}
+              </p>
+            )}
           </div>
 
           <div className="preset-grid">
@@ -129,7 +149,10 @@ export default function CenaPracePage() {
                   key={p.label}
                   type="button"
                   className={`preset ${value === total ? "preset-active" : ""}`}
-                  onClick={() => setValue(total)}
+                  onClick={() => {
+                    setValue(total);
+                    setChyba("");
+                  }}
                 >
                   <span className="preset-label">{p.label}</span>
                   <span className="preset-value">{money(total)}</span>

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { maTvarKodu, normalizujKod } from "./codes";
+import { CASTKA_CHYBA, castkaProUlozeni } from "./format";
 import { ORDER_KINDS, ORDER_PHASES, NOTIF_EVENTS } from "./types";
 
 // Zod kontrakty request bodies — parsují se na serveru (nikdy nevěříme
@@ -15,6 +16,19 @@ const dateString = z
   .nullable()
   .optional()
   .or(z.literal("").transform(() => null));
+
+/** Částka v Kč (čárka i tečka, nejvýš 2 desetinná místa) → jednotný tvar
+ *  pro uložení („30806.50"). Prázdno smaže. Server nevěří klientovi. */
+function castka(pole: string) {
+  return z.string().transform((v, ctx) => {
+    const ulozit = castkaProUlozeni(v);
+    if (ulozit === null) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: `${pole}: ${CASTKA_CHYBA}` });
+      return z.NEVER;
+    }
+    return ulozit;
+  });
+}
 
 /** HH:MM nebo prázdno (→ null). */
 const timeString = z
@@ -111,11 +125,11 @@ export const orderUpdateBody = z.object({
   kind: orderKind.optional(),
 
   /** Cena práce technika — smí měnit technik i kancelář. */
-  price_montage: trimmed.optional(),
+  price_montage: castka("Cena práce").optional(),
   term_montaz: dateString,
 
   /** Jen kancelář. */
-  price_customer: trimmed.optional(),
+  price_customer: castka("Cena zakázky").optional(),
   term_dodani: dateString,
   invoice_no: trimmed.optional(),
   order_no: trimmed.optional(),

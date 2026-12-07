@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import type { ContactRow, OrderListRow } from "@shared/types";
+import type { ContactRow, OrderListRow, TodayOrderRow } from "@shared/types";
 import { czDateShort } from "@shared/format";
 import { osloveni } from "@shared/vocative";
 import { useMe, useToday } from "../api/hooks";
@@ -13,6 +13,13 @@ function czToday(now: Date): string {
     "července", "srpna", "září", "října", "listopadu", "prosince",
   ];
   return `${days[now.getDay()]} ${now.getDate()}. ${months[now.getMonth()]} ${now.getFullYear()}`;
+}
+
+/** „Zaměření 27. 11. · 14:00" — stejný štítek jako „Montáž 27. 11." u montáží. */
+function stitekZamereni(o: TodayOrderRow): string | undefined {
+  // Během nasazení může odpovídat starší API bez termínu zaměření.
+  if (!o.measured_at) return undefined;
+  return `Zaměření ${czDateShort(o.measured_at)}${o.measured_time ? ` · ${o.measured_time}` : ""}`;
 }
 
 function OrderCard({ order, urgent }: { order: OrderListRow; urgent?: string }) {
@@ -106,7 +113,7 @@ export default function DnesPage() {
 
       <Queue title="Dokončit zaměření" count={data?.dokoncit.length ?? 0}>
         {data?.dokoncit.map((o) => (
-          <OrderCard key={o.id} order={o} />
+          <OrderCard key={o.id} order={o} urgent={stitekZamereni(o)} />
         ))}
       </Queue>
 

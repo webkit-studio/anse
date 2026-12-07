@@ -39,6 +39,23 @@ describe("blokující kroky", () => {
     ]);
   });
 
+  it("cena práce musí být číslo > 0 — nula ani text k nacenění neprojde", () => {
+    for (const cena of ["0", "0,00", "zadarmo", "12,345"]) {
+      expect(blockingFor("k_zamereni", { ...full, price_montage: cena }, 1, false)).toEqual([
+        "Cena práce",
+      ]);
+    }
+    expect(blockingFor("k_zamereni", { ...full, price_montage: "3400.50" }, 1, false)).toEqual([]);
+    expect(blockingFor("k_zamereni", { ...full, price_montage: "0.50" }, 1, false)).toEqual([]);
+  });
+
+  it("cena zakázky: desetinná projde, ručně psaný text ne", () => {
+    expect(blockingFor("k_naceneni", { ...full, price_customer: "30806.50" }, 1, false)).toEqual([]);
+    expect(blockingFor("k_naceneni", { ...full, price_customer: "dohodou" }, 1, false)).toEqual([
+      "Cena zakázky",
+    ]);
+  });
+
   it("nacenění: cena zakázky a termín dodání", () => {
     expect(blockingFor("k_naceneni", { ...full, price_customer: "", term_dodani: null }, 1, false)).toEqual(
       ["Cena zakázky", "Termín dodání"],
@@ -79,11 +96,15 @@ describe("blokující kroky", () => {
     expect(blockingFor("k_naceneni", bezCeny, 1, false)).toEqual([]);
   });
 
-  it("montáž: termín montáže a podpis", () => {
+  it("montáž: bez termínu chybí jen termín, podpis přibude až po něm", () => {
     expect(blockingFor("k_montazi", { ...full, term_montaz: null }, 1, false)).toEqual([
       "Termín montáže",
-      "Podpis zákazníka",
     ]);
+    // Podpis pořizený dřív než termín (stará data) posun nepustí — chybí termín.
+    expect(blockingFor("k_montazi", { ...full, term_montaz: null }, 1, true)).toEqual([
+      "Termín montáže",
+    ]);
+    expect(blockingFor("k_montazi", full, 1, false)).toEqual(["Podpis zákazníka"]);
     expect(blockingFor("k_montazi", full, 1, true)).toEqual([]);
   });
 
@@ -112,19 +133,22 @@ describe("blokace mají všechny určeného vlastníka", () => {
       invoice_no: "",
     };
     const vsechny = new Set<string>();
-    for (const faze of ORDER_PHASES) {
-      for (const podpis of [false, true]) {
-        for (const pocet of [0, 1]) {
-          for (const b of blockingFor(faze, prazdna, pocet, podpis)) vsechny.add(b);
-          const dvaDodavatele = dodaniRows(
-            [{ subcategory_manufacturer: "jackwest" }, { subcategory_manufacturer: null }],
-            [],
-          );
-          for (const b of blockingFor(faze, prazdna, pocet, podpis, dvaDodavatele)) vsechny.add(b);
+    // Podpis se hlásí až s termínem montáže — proto obě varianty termínu.
+    for (const zakazka of [prazdna, { ...prazdna, term_montaz: "2026-09-25" }]) {
+      for (const faze of ORDER_PHASES) {
+        for (const podpis of [false, true]) {
+          for (const pocet of [0, 1]) {
+            for (const b of blockingFor(faze, zakazka, pocet, podpis)) vsechny.add(b);
+            const dvaDodavatele = dodaniRows(
+              [{ subcategory_manufacturer: "jackwest" }, { subcategory_manufacturer: null }],
+              [],
+            );
+            for (const b of blockingFor(faze, zakazka, pocet, podpis, dvaDodavatele)) vsechny.add(b);
+          }
         }
       }
     }
-    expect(vsechny.size).toBeGreaterThan(0);
+    expect(vsechny).toContain("Podpis zákazníka");
     for (const b of vsechny) {
       expect(BLOKACE_PATRI[blokaceKlic(b)], `blokace „${b}" nemá vlastníka`).toBeDefined();
     }

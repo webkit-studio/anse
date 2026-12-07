@@ -545,9 +545,16 @@ export interface NotifPref {
 export type PhaseCounts = Record<OrderPhase, number>;
 
 /** Dnešek technika — server posílá rovnou rozdělené sekce. */
+/** Řádek Dnes nese i termín zaměření — karta K zaměření ho ukáže štítkem. */
+export interface TodayOrderRow extends OrderListRow {
+  measured_at: string | null;
+  /** Nepovinný čas zaměření (HH:MM). */
+  measured_time: string | null;
+}
+
 export interface TodayData {
-  namontovat: OrderListRow[];
-  dokoncit: OrderListRow[];
+  namontovat: TodayOrderRow[];
+  dokoncit: TodayOrderRow[];
   ozvat: ContactRow[];
   /** Kolik zakázek leží u kanceláře (šedý info blok). */
   v_kancelari: number;

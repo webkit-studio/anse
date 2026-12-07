@@ -3029,6 +3029,11 @@ input[type="date"] {
 
 .calendar-day {
   aspect-ratio: 1;
+  /* Velikost dne určuje šířka sloupce. Globální min-height tlačítek (48 px)
+     by přes aspect-ratio nafoukla i šířku a sloupec „ne" by vypadl z bubliny
+     v panelu kanceláře (H01 #9) i ze sheetu na úzkém telefonu. */
+  min-height: 0;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3073,8 +3078,13 @@ input[type="date"] {
   border: 1px solid var(--c-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-pop);
-  padding: var(--sp-3);
-  width: 300px;
+  /* 7 dní × 40 px + mezery + okraj — dny pod 40 px se na myš trefují špatně. */
+  padding: var(--sp-2);
+  width: 312px;
+}
+
+.calendar-mini .calendar-grid {
+  gap: 2px;
 }
 
 .calendar-mini .calendar-day {
@@ -4148,8 +4158,9 @@ input[type="date"] {
   color: var(--c-ink);
 }
 
-/* Kalendář pod řádkem, zarovnaný k pravé hraně (výběr data je vpravo). */
-.dodani-row .calendar {
+/* Kalendář pod řádkem, zarovnaný k pravé hraně (výběr data je vpravo) —
+   i u jediného dodavatele, jinak by bublina z úzkého panelu vyjela doprava. */
+.dodani .calendar {
   top: 100%;
   right: 0;
 }

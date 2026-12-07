@@ -1,6 +1,7 @@
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { formDefinitionSchema, type FormDefinition } from "../../shared/form-schema";
+import { money } from "../../shared/format";
 import { konfigPrintValues } from "../../shared/konfigurator";
 import { aggregateForList, missingForPdf, oznaceniTypuProPdf, totalPieces } from "../../shared/print";
 import type { OrderKind } from "../../shared/types";
@@ -523,9 +524,10 @@ export async function buildMontazniListPdf(
   // Hodnoty z aplikace (gating zaručuje vyplnění); prázdné pole → tečkovaná
   // linka k ručnímu doplnění (obrana pro historická data).
   ensure(ctx, 42);
+  // Česky jako v aplikaci („30 806,50 Kč"); prázdné zůstane prázdné.
   const priceLabels: Array<[string, string]> = [
-    ["cena zakázky", order.price_customer],
-    ["z toho montáž", order.price_montage],
+    ["cena zakázky", money(order.price_customer, "")],
+    ["z toho montáž", money(order.price_montage, "")],
   ];
   const priceTop = ctx.y;
   const priceColW = CONTENT_W / 3;

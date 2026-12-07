@@ -1,6 +1,6 @@
 import { dodaniBody, orderCreateBody, orderUpdateBody, phaseBody } from "../../shared/api-contracts";
 import { chybejiciDodani, dodavatelNazev, type DodaniRow } from "../../shared/dodani";
-import { czDate, items as czItems } from "../../shared/format";
+import { castkaHalere, czDate, items as czItems } from "../../shared/format";
 import { paramyZDefinice, paramyZKonfiguratoru } from "../../shared/item-view";
 import { konfigSummary } from "../../shared/konfigurator";
 import {
@@ -100,10 +100,14 @@ export function blockingFor(
       missing.push("Údaje zákazníka");
     }
     if (itemCount === 0) missing.push("Aspoň jedna položka");
-    if (!o.price_montage.trim()) missing.push("Cena práce");
+    // Číslo > 0 (stejné parsování jako při uložení) — „0" ani text neprojde.
+    if (!((castkaHalere(o.price_montage) ?? 0) > 0)) missing.push("Cena práce");
   }
   if (phase === "k_naceneni") {
-    if (o.price_customer !== undefined && !o.price_customer.trim()) missing.push("Cena zakázky");
+    // Nula projde (oprava v záruce), prázdno ani ručně psaný text ne.
+    if (o.price_customer !== undefined && castkaHalere(o.price_customer) === null) {
+      missing.push("Cena zakázky");
+    }
     if (dodani && dodani.length > 0) missing.push(...chybejiciDodani(dodani));
     else if (!o.term_dodani) missing.push("Termín dodání");
     // Měřit a montovat můžou různí lidé. Po „Objednáno" jde zpráva o dodání
@@ -111,8 +115,10 @@ export function blockingFor(
     if (o.assignee_ids.length === 0) missing.push("Kdo montuje");
   }
   if (phase === "k_montazi") {
+    // Podpis se sbírá na montáži — bez termínu montáže chybí jen termín.
+    // Posun dál bez podpisu stejně neprojde: bez termínu blokuje termín.
     if (!o.term_montaz) missing.push("Termín montáže");
-    if (!hasSignature) missing.push("Podpis zákazníka");
+    else if (!hasSignature) missing.push("Podpis zákazníka");
   }
   if (phase === "k_fakturaci" && !o.invoice_no.trim()) missing.push("Číslo faktury");
   return missing;
@@ -180,6 +186,8 @@ export const orderRoutes: Route[] = [
              c.name as contact_name, o.customer_name,
              to_char(o.term_dodani, 'YYYY-MM-DD') as term_dodani,
              to_char(o.term_montaz, 'YYYY-MM-DD') as term_montaz,
+             to_char(o.measured_at, 'YYYY-MM-DD') as measured_at,
+             to_char(o.measured_time, 'HH24:MI') as measured_time,
              o.updated_at,
              (select count(*)::int from items i where i.order_id = o.id) as item_count,
              (select s.signed_at from signatures s where s.order_id = o.id) as signed_at
@@ -187,7 +195,7 @@ export const orderRoutes: Route[] = [
       join contacts c on c.id = o.contact_id
       where o.phase in ('k_zamereni', 'k_montazi')
         and (${!mine} or ${ctx.user.id} = any(o.assignee_ids))
-      order by coalesce(o.term_montaz, o.measured_at, current_date), o.created_at
+      order by coalesce(o.term_montaz, o.measured_at, current_date), o.measured_time nulls last, o.created_at
     `;
     const contacts = await db`
       select c.id, c.name, c.phone, c.place, c.fresh, c.assignee_ids, c.cancelled,
@@ -196,9 +204,11 @@ export const orderRoutes: Route[] = [
       where c.fresh and not c.cancelled and (${!mine} or ${ctx.user.id} = any(c.assignee_ids))
       order by c.created_at desc limit 20
     `;
+    // „Čeká na kancelář" = jen to, co se k technikovi vrátí (K nacenění).
+    // K fakturaci, hotové a zrušené jsou archiv — stejně jako v Zakázkách.
     const [waiting] = await db`
       select count(*)::int as n from orders
-      where phase in ('k_naceneni', 'k_fakturaci')
+      where phase = 'k_naceneni'
         and (${!mine} or ${ctx.user.id} = any(assignee_ids))
     `;
 
@@ -219,6 +229,7 @@ export const orderRoutes: Route[] = [
 
     if (
       filter !== "vse" &&
+      filter !== "aktivni" &&
       filter !== "archiv" &&
       filter !== "opravy" &&
       !ORDER_PHASES.includes(filter as OrderPhase)
@@ -227,12 +238,17 @@ export const orderRoutes: Route[] = [
     }
     // „Opravy" jdou napříč fázemi — kancelář si je vytáhne jedním chipem.
     const kind = filter === "opravy" ? "oprava" : null;
+    // „Aktivní" = vše mimo archiv (pohled technika „Vše": Moje + Čeká).
+    // Filtruje se tady, ne až v klientu — archiv by časem vytlačil živé
+    // zakázky z limitu 200 řádků.
     const phases =
       filter === "vse" || filter === "opravy"
         ? null
         : filter === "archiv"
           ? ARCHIVE_PHASES
-          : [filter as OrderPhase];
+          : filter === "aktivni"
+            ? ORDER_PHASES.filter((p) => !ARCHIVE_PHASES.includes(p))
+            : [filter as OrderPhase];
 
     const rows = await db`
       select o.id, o.contact_id, o.phase, o.kind, o.addr_montaz, o.assignee_ids, ${assigneeNamesCol(db, "o")},

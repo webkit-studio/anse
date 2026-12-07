@@ -64,7 +64,8 @@ export default function ZakazkyPage() {
   const [params, setParams] = useSearchParams();
   const [search, setSearch] = useState("");
   const filter = (params.get("faze") as Filter | null) ?? "vse";
-  const orders = useOrders(search, filter);
+  // Technikovo „Vše" = Moje + Čeká; hotové a zrušené jsou jen v Archivu.
+  const orders = useOrders(search, !office && filter === "vse" ? "aktivni" : filter);
   const navigate = useNavigate();
   const me = useMe();
   const showSkeleton = useDelayed(orders.isPending);
@@ -145,16 +146,18 @@ export default function ZakazkyPage() {
     );
   }
 
-  // Technik: „Moje" (na tahu on) a „Čeká" (leží u kanceláře) — archiv zvlášť.
-  const onMe = rows.filter((o) => ["k_zamereni", "k_montazi"].includes(o.phase));
-  const rest = rows.filter((o) => !["k_zamereni", "k_montazi"].includes(o.phase));
+  // Technik: „Moje" (na tahu on) a „Čeká" (leží u kanceláře a vrátí se
+  // k němu — K nacenění). K fakturaci, hotové a zrušené jsou jen v Archivu.
+  const onMe = rows.filter((o) => o.phase === "k_zamereni" || o.phase === "k_montazi");
+  const waiting = rows.filter((o) => o.phase === "k_naceneni");
   const groups =
     filter === "archiv"
       ? [{ title: "Archiv", rows }]
       : [
           { title: "Moje", rows: onMe },
-          { title: "Čeká", rows: rest },
+          { title: "Čeká", rows: waiting },
         ];
+  const shown = groups.reduce((n, g) => n + g.rows.length, 0);
 
   return (
     <TechScreen title="Zakázky">
@@ -185,11 +188,11 @@ export default function ZakazkyPage() {
           </section>
         ))}
 
-      {rows.length === 0 && !orders.isPending && (
+      {shown === 0 && !orders.isPending && (
         <EmptyState title="Žádné zakázky">
           <p>
             {filter === "vse"
-              ? `Zakázky vznikají z kontaktů${me.data?.role === "technik" ? " a přidělují se ti" : ""}.`
+              ? `Zakázky vznikají z kontaktů${me.data?.role === "technik" ? " a přidělují se ti" : ""}. Hotové a zrušené najdeš v Archivu.`
               : `Ve fázi „${filter === "archiv" ? "Archiv" : PHASE_LABELS[filter as OrderPhase]}“ nic není.`}
           </p>
         </EmptyState>

@@ -777,7 +777,7 @@ const KIND_INPUT: Record<ValueKind, { mode: InputHTMLAttributes<HTMLInputElement
   tel: { mode: "tel", type: "tel" },
   email: { mode: "email", type: "email" },
   adresa: { mode: "text", type: "text" },
-  castka: { mode: "numeric", type: "text" },
+  castka: { mode: "decimal", type: "text" },
   datum: { mode: "text", type: "text" },
 };
 

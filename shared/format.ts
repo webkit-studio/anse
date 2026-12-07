@@ -45,13 +45,72 @@ export function days(n: number): string {
   return czPlural(n, "den", "dny", "dní");
 }
 
-/** Částka: „18 400 Kč"; prázdná hodnota → pomlčka. Nechává i ručně psané tvary. */
+// === částky ================================================================
+// Ceny se v DB drží jako text (historicky ručně psané). Nové hodnoty se ukládají
+// jednotně — „30806" nebo „30806.50" — a zobrazují česky („30 806,50 Kč").
+
+/** Celé koruny (nejvýš stovky milionů) a nejvýš 2 desetinná místa, čárka i tečka. */
+const CASTKA = /^(\d{1,9})(?:[.,](\d{1,2}))?$/;
+
+/**
+ * Částka z pole nebo z DB → haléře (celé číslo, bez chyb plovoucí čárky).
+ * Bere desetinnou čárku i tečku, mezery a „Kč" na konci. Prázdno nebo
+ * nesmysl („dohodou", tři desetinná místa) → null.
+ */
+export function castkaHalere(value: string | null | undefined): number | null {
+  const s = (value ?? "")
+    .replace(/\s+/g, "")
+    .replace(/kč$/i, "")
+    .replace(/[.,]-$/, "");
+  const m = CASTKA.exec(s);
+  if (!m) return null;
+  return Number(m[1]) * 100 + Number((m[2] ?? "0").padEnd(2, "0"));
+}
+
+/** Jednotný tvar pro uložení: „30806" / „30806.50". Prázdno → "", nesmysl → null. */
+export function castkaProUlozeni(value: string): string | null {
+  if (!value.trim()) return "";
+  const h = castkaHalere(value);
+  if (h === null) return null;
+  const halere = h % 100;
+  return halere ? `${Math.floor(h / 100)}.${String(halere).padStart(2, "0")}` : String(h / 100);
+}
+
+/** Hodnota do editačního pole — česky s čárkou („30806,50"). */
+export function castkaDoPole(value: string | null | undefined): string {
+  const h = castkaHalere(value);
+  // Historický ručně psaný tvar: pole dřív bralo jen číslice, nechá si je.
+  if (h === null) return (value ?? "").replace(/[^\d]/g, "");
+  const halere = h % 100;
+  return halere ? `${Math.floor(h / 100)},${String(halere).padStart(2, "0")}` : String(h / 100);
+}
+
+/** Co jde do pole s částkou napsat: číslice a desetinná čárka / tečka. */
+export function jenCastka(input: string): string {
+  return input.replace(/[^\d.,]/g, "");
+}
+
+/** Hláška u pole, když částka nedává smysl (stejná na klientu i na serveru). */
+export const CASTKA_CHYBA = "Zadej částku, např. 30806 nebo 30806,50 (nejvýš 2 desetinná místa).";
+
+function halereKc(h: number): string {
+  const koruny = String(Math.floor(h / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const halere = h % 100;
+  return `${koruny}${halere ? `,${String(halere).padStart(2, "0")}` : ""} Kč`;
+}
+
+/**
+ * Částka: „18 400 Kč", „30 806,50 Kč"; prázdná hodnota → pomlčka.
+ * Historické ručně psané tvary: „18.400" → „18 400 Kč", text se nechá.
+ */
 export function money(value: string | null | undefined, fallback = "—"): string {
   const raw = (value ?? "").trim();
   if (!raw) return fallback;
+  const h = castkaHalere(raw);
+  if (h !== null) return halereKc(h);
   const digits = raw.replace(/[^\d]/g, "");
   if (!digits || /[a-zA-Z]/.test(raw)) return raw;
-  return `${Number(digits).toLocaleString("cs-CZ").replace(/ /g, " ")} Kč`;
+  return halereKc(Number(digits) * 100);
 }
 
 /** „před 3 dny" pro sloupec Změněno. */

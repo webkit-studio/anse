@@ -62,8 +62,13 @@ export const statsRoutes: Route[] = [
           count(*) filter (where e.to_phase = 'k_naceneni')::int as zamereno,
           count(*) filter (where e.to_phase = 'k_fakturaci')::int as namontovano,
           coalesce(sum(
-            case when e.to_phase = 'k_fakturaci'
-              then nullif(regexp_replace(o.price_montage, '[^0-9]', '', 'g'), '')::numeric
+            case when e.to_phase = 'k_fakturaci' then
+              -- Stejné čtení jako castkaHalere (shared/format.ts): desetinná
+              -- čárka i tečka. Historické ručně psané tvary jen jako číslice.
+              case when regexp_replace(o.price_montage, '\\s|Kč$|[.,]-$', '', 'gi') ~ '^\\d{1,9}([.,]\\d{1,2})?$'
+                then replace(regexp_replace(o.price_montage, '\\s|Kč$|[.,]-$', '', 'gi'), ',', '.')::numeric
+                else nullif(regexp_replace(o.price_montage, '[^0-9]', '', 'g'), '')::numeric
+              end
             end
           ), 0)::text as price_montage_sum
         from order_events e

@@ -4,7 +4,7 @@ import type { FormDefinition } from "@shared/form-schema";
 import type { ItemRow, OrderDetail, OrderKind } from "@shared/types";
 import { ORDER_KIND_LABELS, ORDER_KIND_OPTIONS, blokaceProRoli, typJdeZmenit } from "@shared/types";
 import { dodaniPoMontazi } from "@shared/dodani";
-import { czDate, czDateShort, items as czItems, money } from "@shared/format";
+import { castkaDoPole, czDate, czDateShort, items as czItems, money } from "@shared/format";
 import { api } from "../api/client";
 import { useInvalidateOrder, useMe, useOrder } from "../api/hooks";
 import { DateSheet } from "../components/DateSheet";
@@ -283,9 +283,14 @@ export default function ZakazkaDetailPage() {
         </Button>
       );
     } else if (order.phase === "k_montazi") {
+      // Podpis až po termínu montáže — do té doby CTA vede rovnou k termínu.
       footer = order.term_montaz ? (
         <Button variant="system" onClick={() => navigate(`/zakazky/${orderId}/montaz`)}>
           Podepsat
+        </Button>
+      ) : order.term_dodani ? (
+        <Button variant="primary" onClick={() => setMontazOpen(true)}>
+          Zadat termín montáže
         </Button>
       ) : (
         <Button variant="secondary" disabled>
@@ -492,7 +497,7 @@ export default function ZakazkaDetailPage() {
                 kind="castka"
                 copy={false}
                 value={order.price_montage.trim() ? money(order.price_montage) : ""}
-                editValue={order.price_montage}
+                editValue={castkaDoPole(order.price_montage)}
                 placeholder="doplnit cenu"
                 // Vysvětlení je nápověda k vyplnění, ne trvalý popisek —
                 // jakmile je cena zadaná, řádek se uklidní.
