@@ -90,4 +90,3 @@ připisuj sem:
 |---|---|
 | S05 #7 dostal „Migrace: žádná", ale `users.code` byl `char(6)` s kontrolou na 6 číslic – session si musela vzít 019 sama | Před „Migrace: žádná" koordinátor grepne `db/migrations` na typy a constrainty sloupců, kterých se issue dotýká |
 | L02 #8 nesměla v kroku 8 spustit H01 – `create_session` z child session zamítla kontrola oprávnění v auto režimu | Další session v lane spouští koordinátor; session v kroku 8 jen ověří podmínky a napíše do issue „připraveno ke spuštění“ |
-| Náhledy návrhu D01 byly neadekvátně velké, telefon širší než obrazovka (Lukáš) | Brána návrhu v `docs/pipeline.md`: náhledy ve skutečné velikosti, ověřené snímkem na 1440 i 390 px |
