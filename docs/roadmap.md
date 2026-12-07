@@ -5,13 +5,13 @@ jde štafetou (`docs/pipeline.md`), koordinuje ji chat podle
 `docs/koordinator.md`.
 
 ## Stav
-_Aktualizováno: 20. 11. 2026 · S05 po nasazení_
+_Aktualizováno: 7. 12. 2026 · L02 po nasazení_
 
 **Hotovo:** kontakty s přidělením víc lidem, zakázky v pěti fázích,
 formuláře podle výrobce, konfigurátor (Jack West, SUYS, Neva), návody,
 galerie fotek, podpis a montážní list PDF, XML a CSV export pro Jack West,
 notifikace in-app a e-mail, lišta „Je tu nová verze". Podrobně `README.md`.
-**Rozpracováno:** nic. Noční běh S01–S04 (#2–#5) hotový a v produkci 9. 11. 23:17–00:27: termíny dodání po dodavatelích, kancelář zadává položky + Kdo montuje, typ Nová / Oprava, kalendář (ICS). L01 #6 v produkci 20. 11.: kód se ukládá do Klíčenky / Google hesel (Face ID), přihlášení 90 dní, reset kódu nebo vypnutí účtu odhlásí ze všech zařízení. S05 #7 v produkci 20. 11.: vlastní přihlašovací kód v Nastavení (8+ znaků, změna odhlásí ostatní zařízení, kancelář vlastní kód nevidí, reset ho nahradí 6místným).
+**Rozpracováno:** nic. Noční běh S01–S04 (#2–#5) hotový a v produkci 9. 11. 23:17–00:27: termíny dodání po dodavatelích, kancelář zadává položky + Kdo montuje, typ Nová / Oprava, kalendář (ICS). L01 #6 v produkci 20. 11.: kód se ukládá do Klíčenky / Google hesel (Face ID), přihlášení 90 dní, reset kódu nebo vypnutí účtu odhlásí ze všech zařízení. S05 #7 v produkci 20. 11.: vlastní přihlašovací kód v Nastavení (8+ znaků, změna odhlásí ostatní zařízení, kancelář vlastní kód nevidí, reset ho nahradí 6místným). L02 #8 v produkci 7. 12.: Odhlásit i pro technika a kancelář na telefonu (Zprávy → ⚙ Nastavení, dole), po odhlášení „Zpět" neukáže zakázky.
 **Další krok:** Lukáš projde snímky a rozhodne otevřené body níže.
 **Blokery:** žádné.
 
@@ -30,6 +30,8 @@ notifikace in-app a e-mail, lišta „Je tu nová verze". Podrobně `README.md`.
 | Vyzkoušet na iPhonu a Androidu: Nastavení → Přihlašovací kód → změnit kód → telefon nabídne aktualizovat uložené heslo, druhé zařízení se odhlásí | Automatické testy Klíčenku ani Google hesla neověří (S05 #7) | 20. 11. 2026 |
 | Říct technikům: vlastní kód si nastaví ve Zprávy → ⚙ Nastavení → Přihlašovací kód (aspoň 8 znaků, mezi prvními šesti písmeno). Kancelář ho nevidí; kdo ho zapomene, dostane v Účtech nový | Kancelář dřív viděla každý kód, teď u vlastního jen „vlastní" (S05 #7) | 20. 11. 2026 |
 | Rozhodnout: šifrovat vlastní kódy v DB (otisk s tajným klíčem)? | Dnes jsou plaintext jako ostatní kódy. Kdo má DB nebo zálohu, je vidí, a uživatel si může zvolit heslo, které má i jinde. Otisk by stál jednu proměnnou v Netlify a pár řádků (S05 #7) | 20. 11. 2026 |
+| Vyzkoušet na iPhonu (Safari i appka na ploše) a Androidu: Zprávy → ⚙ Nastavení → Odhlásit → přihlášení nabídne kód z Klíčenky / Google hesel; pak „Zpět" neukáže zakázky | Automatické testy neověří klíčenku ani back-forward cache telefonu (L02 #8) | 7. 12. 2026 |
+| Rozhodnout: má odhlášení mazat rozepsané položky uložené v telefonu? | Neodeslaný formulář položky (rozměry, poznámka) se drží v telefonu i po odhlášení. Kdo se přihlásí na stejném telefonu a otevře stejnou položku, uvidí ho. Smazání = 4 řádky, ale technik o rozepsané přijde (L02 #8, platilo i dřív) | 7. 12. 2026 |
 
 ## Dluh, který stojí za session
 - ~~Smazat zastaralé sloupce~~ → přibaleno do S02 #3 (migrace 015).
