@@ -13,6 +13,7 @@ import {
 } from "../api/hooks";
 import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
+import { useToast } from "./Toast";
 import { Button, Spinner, Switch } from "./ui";
 
 /** Kancelář má vlastní rozvržení od tabletu výš; na telefonu vidí totéž co
@@ -38,6 +39,63 @@ export function useOfficeView(): boolean {
   const me = useMe();
   const wide = useIsWide();
   return me.data?.role === "kancelar" && wide;
+}
+
+// --- odhlášení ----------------------------------------------------------------
+
+/**
+ * Odhlášení (L02 #8) — sdílí ho Zprávy → ⚙ Nastavení (technik a kancelář na
+ * telefonu) i levá navigace kanceláře.
+ *
+ * Po smazání cookie jde skutečná navigace na /login, ne jen změna routy: nové
+ * načtení zahodí z paměti celou cache dotazů a správce hesel dostane čistý
+ * přihlašovací formulář. Předtím se přihlášení synchronně vykreslí i ve staré
+ * stránce — prohlížeč ji umí po „Zpět" vrátit z back-forward cache tak, jak
+ * ji opustil, a bez toho by ukázal zakázky z doby před odhlášením.
+ */
+function useOdhlasit(naChybu: (zprava: string) => void) {
+  const logout = useLogout();
+  const navigate = useNavigate();
+
+  function odhlasit() {
+    if (logout.isPending) return;
+    logout.mutateAsync().then(
+      () => {
+        navigate("/login", { replace: true, flushSync: true });
+        window.location.replace("/login");
+      },
+      (err: unknown) => naChybu(err instanceof Error ? err.message : "Odhlášení se nepodařilo."),
+    );
+  }
+
+  return { odhlasit, pending: logout.isPending };
+}
+
+/** Konec panelu Nastavení ve Zprávách: odhlášení a kdo je přihlášený. */
+function OdhlasitRadek() {
+  const me = useMe();
+  const [chyba, setChyba] = useState<string | null>(null);
+  const { odhlasit, pending } = useOdhlasit(setChyba);
+  return (
+    <div className="sheet-odhlasit">
+      <Button
+        className="btn-block"
+        disabled={pending}
+        onClick={() => {
+          setChyba(null);
+          odhlasit();
+        }}
+      >
+        {pending ? "Odhlašuji…" : "Odhlásit"}
+      </Button>
+      {chyba && (
+        <p className="field-msg field-msg-error" role="alert">
+          {chyba}
+        </p>
+      )}
+      {me.data && <p className="sheet-ucet">Přihlášený účet: {me.data.name}</p>}
+    </div>
+  );
 }
 
 // --- notifikace ---------------------------------------------------------------
@@ -213,6 +271,8 @@ export function NotifBell({ variant = "sheet" }: { variant?: "sheet" | "popover"
                 </Link>
                 <h3 className="card-section-title card-section-title-inline sheet-subtitle">E-maily</h3>
                 <NotifPrefsPanel />
+                {/* Technik (a kancelář na telefonu) jinou cestu k odhlášení nemá. */}
+                <OdhlasitRadek />
               </>
             ) : (
               <NotifList onOpen={openTarget} />
@@ -367,8 +427,8 @@ const RAIL: { to: string; label: string; icon: IconName; end: boolean }[] = [
  *  formulář položky) — kancelář uprostřed práce nesmí přijít o navigaci. */
 export function Rail() {
   const me = useMe();
-  const logout = useLogout();
-  const navigate = useNavigate();
+  const toast = useToast();
+  const { odhlasit, pending } = useOdhlasit(toast);
   const fresh = useFreshCount();
   const freshCount = fresh.data?.count ?? 0;
 
@@ -392,11 +452,7 @@ export function Rail() {
       </nav>
       <div className="rail-user">
         <span>{me.data?.name}</span>
-        <button
-          type="button"
-          className="link-btn"
-          onClick={() => logout.mutate(undefined, { onSuccess: () => navigate("/login") })}
-        >
+        <button type="button" className="link-btn" disabled={pending} onClick={odhlasit}>
           Odhlásit
         </button>
       </div>
