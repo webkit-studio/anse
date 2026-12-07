@@ -1,0 +1,354 @@
+/* === D02 · detail zakázky ===================================================
+   Jen nové a změněné styly. Psané jako pro appku (@media, tokeny z
+   src/styles/tokens.css) — stavba je může vzít do src/styles/ui.css skoro 1:1.
+   Do náhledu je převádí nastroje/css-pro-nahled.py.
+   Všechny nové třídy mají prefix nv-.
+   ========================================================================== */
+
+/* --- 1. Řádek s hodnotou: počet slotů akcí určuje karta --------------------
+   Dnes má každý řádek tři sloty (kontextová · kopírovat · tužka), i když karta
+   Zakázka potřebuje nejvýš dva. Na telefonu to bere 132 px: hodnotě zbude
+   180 px, text se láme a osamocená ikona visí uprostřed řádku.
+   Nově: karta řekne, kolik slotů potřebuje. Tužka je vždy v posledním. */
+.value-rows {
+  --akce: 3;
+}
+
+.value-rows-2 {
+  --akce: 2;
+}
+
+/* Karta Zákazník má tři sloty od 560 px. Na telefonu dva (kontextová, tužka):
+   kopírování tam odpadá, hodnota má 224 px místo 180 a e-mail se nezlomí.
+   V appce: slot „kopírovat" se pod 560 px nevykreslí. */
+
+.value-row-actions {
+  grid-template-columns: repeat(var(--akce), 44px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .value-row-actions {
+    grid-template-columns: repeat(var(--akce), 36px);
+  }
+}
+
+/* Hodnota, která chybí a brání posunu („nezadáno"). Jinde je prázdno „—". */
+.nv-chybi {
+  color: var(--c-warn);
+}
+
+/* Datum a čas se nikdy nelámou uprostřed. */
+.nv-nb {
+  white-space: nowrap;
+}
+
+/* Poznámka se píše do víc řádků. */
+.value-row-input.nv-textarea {
+  min-height: 96px;
+  padding: 8px 10px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+/* Poznámka je jediný dlouhý text v kartě: popisek a tužka na prvním řádku,
+   text pod nimi přes celou šířku karty (nejvýš --measure). Vedle popisku by
+   měl na text 200 px a tři věty by zabraly deset řádků. */
+.value-rows .value-row.nv-radek-dlouhy {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label actions"
+    "value value";
+  row-gap: 0;
+}
+
+.nv-radek-dlouhy .value-row-value {
+  max-width: var(--measure);
+  padding-bottom: 10px;
+  white-space: pre-line;
+}
+
+/* --- 2. Upozornění: jeden systém nad obsahem -------------------------------
+   Jedna hláška na druh, stejná výška řádku, pořadí podle důležitosti:
+   co brání posunu → na koho se čeká → informace. */
+.nv-hlasky {
+  display: grid;
+  gap: 6px;
+}
+
+.nv-hlaska {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* 48 = čip 44 px (dotykový cíl) + 2× 1 px odsazení + 2× 1 px linka. Řádek bez
+     čipu má stejnou výšku, takže se hlášky skládají do stejného rytmu. */
+  min-height: 48px;
+  padding: 1px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.nv-hlaska > svg {
+  flex: none;
+}
+
+.nv-hlaska-telo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+/* co brání posunu */
+.nv-hlaska-chybi {
+  background: var(--c-warn-soft);
+  border-color: var(--c-tone-wait-br);
+  color: var(--c-warn);
+}
+
+/* na koho se čeká, informace — šedivě, bez důrazu */
+.nv-hlaska-klid {
+  background: var(--c-tone-idle-bg);
+  border-color: var(--c-tone-idle-br);
+  color: var(--c-tone-idle-fg);
+}
+
+.nv-hlaska-zruseno {
+  background: var(--c-tone-dead-bg);
+  border-color: var(--c-tone-dead-br);
+  color: var(--c-tone-dead-fg);
+}
+
+.nv-hlaska .blocking-go {
+  flex: none;
+}
+
+/* --- 3. Osa stavu (jen PC) --------------------------------------------------
+   Stav je na obrazovce jednou. Na telefonu ho nese odznak v horní liště. */
+.nv-osa {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.nv-osa .step {
+  flex: none;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.nv-osa .step-active {
+  font-weight: 600;
+}
+
+.nv-osa-cara {
+  flex: 1 1 12px;
+  min-width: 12px;
+  height: 1.5px;
+  margin: 0 12px;
+  background: var(--c-border-strong);
+}
+
+.nv-osa-cara-hotova {
+  background: var(--c-green);
+}
+
+.nv-osa .step-zruseno {
+  color: var(--c-tone-dead-fg);
+  font-weight: 600;
+}
+
+.nv-osa .step-zruseno .step-mark {
+  background: var(--c-tone-dead-bg);
+  border-color: var(--c-tone-dead-br);
+  color: var(--c-tone-dead-fg);
+}
+
+@media (max-width: 899px) {
+  .nv-osa-cara {
+    margin: 0 8px;
+  }
+  .nv-osa .step {
+    gap: 7px;
+    font-size: 13.5px;
+  }
+}
+
+/* --- 4. Dvě karty vedle sebe (PC od 1280 px) --------------------------------
+   Užší okno je skládá pod sebe; řádky by jinak neměly místo na hodnotu. */
+.nv-dve {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+
+@media (min-width: 1280px) {
+  .nv-dve {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .nv-dve .value-row {
+    grid-template-columns: minmax(88px, 116px) minmax(0, 1fr) auto;
+  }
+}
+
+/* --- 5. Akční lišta dole (PC) -----------------------------------------------
+   Stejný vzor jako patka na telefonu: hlavní krok je pořád vidět, i u 40
+   položek, a je pod hlavním obsahem. Nahrazuje pravý panel. */
+.nv-akce {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: var(--sp-3) var(--gutter);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-top: 1px solid var(--c-hairline);
+}
+
+.nv-akce .btn {
+  min-height: var(--tap);
+  min-width: 220px;
+}
+
+.nv-akce .btn-ghost,
+.nv-akce .btn-narrow {
+  min-width: 0;
+}
+
+.nv-akce-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.office-main {
+  min-height: 100dvh;
+}
+
+/* --- 6. Položky: místnosti, výběr, termín dodání ---------------------------- */
+.nv-pocet {
+  margin-left: 8px;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.nv-tab tr.nv-mistnost td {
+  height: 38px;
+  background: var(--c-sunken);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.nv-tab th.nv-cb,
+.nv-tab td.nv-cb {
+  width: 44px;
+  padding: 0;
+}
+
+.nv-cb label {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.nv-tab tr.nv-mistnost td.nv-cb label {
+  height: 38px;
+}
+
+.nv-cb input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border-radius: 5px;
+  accent-color: var(--c-green-dark);
+  cursor: pointer;
+}
+
+.nv-tab tr.nv-vybrano td {
+  background: var(--c-green-soft);
+}
+
+.nv-tab td.nv-datum {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sloupce drží u sebe: rozměr hned za produktem, zbytek šířky bere poznámka. */
+.nv-tab td.nv-produkt {
+  min-width: 220px;
+  width: 34%;
+}
+
+.nv-tab .nv-c-rozmery {
+  width: 150px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nv-tab th.nv-datum,
+.nv-tab td.nv-datum {
+  width: 170px;
+  padding-left: 28px;
+}
+
+/* --- 7. Servisní akce na konci stránky (PC) --------------------------------- */
+.nv-servis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.nv-servis .field-revealed {
+  width: min(100%, 440px);
+}
+
+/* --- 8. Sheet se soubory pro dodavatele ------------------------------------- */
+.nv-soubor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--c-hairline);
+  border-radius: 0;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.nv-soubor:last-child {
+  border-bottom: none;
+}
+
+.nv-soubor small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--c-text-muted);
+}
+
+.nv-sheet-pozn {
+  font-size: 13.5px;
+  color: var(--c-text-muted);
+  margin: 0 0 var(--sp-3);
+}

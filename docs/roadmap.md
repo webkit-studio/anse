@@ -5,20 +5,20 @@ jde štafetou (`docs/pipeline.md`), koordinuje ji chat podle
 `docs/koordinator.md`.
 
 ## Stav
-_Aktualizováno: 7. 12. 2026 · H01 po nasazení_
+_Aktualizováno: 8. 12. 2026 · D02 odevzdán_
 
 **Hotovo:** kontakty s přidělením víc lidem, zakázky v pěti fázích,
 formuláře podle výrobce, konfigurátor (Jack West, SUYS, Neva), návody,
 galerie fotek, podpis a montážní list PDF, XML a CSV export pro Jack West,
 notifikace in-app a e-mail, lišta „Je tu nová verze". Podrobně `README.md`.
 **Rozpracováno:** nic. Noční běh S01–S04 (#2–#5) hotový a v produkci 9. 11. 23:17–00:27: termíny dodání po dodavatelích, kancelář zadává položky + Kdo montuje, typ Nová / Oprava, kalendář (ICS). L01 #6 v produkci 20. 11.: kód se ukládá do Klíčenky / Google hesel (Face ID), přihlášení 90 dní, reset kódu nebo vypnutí účtu odhlásí ze všech zařízení. S05 #7 v produkci 20. 11.: vlastní přihlašovací kód v Nastavení (8+ znaků, změna odhlásí ostatní zařízení, kancelář vlastní kód nevidí, reset ho nahradí 6místným). L02 #8 v produkci 7. 12.: Odhlásit i pro technika a kancelář na telefonu (Zprávy → ⚙ Nastavení, dole), po odhlášení „Zpět" neukáže zakázky. H01 #9 v produkci 7. 12.: zrušené a hotové jen v Archivu (Čeká = K nacenění), podpis až po termínu montáže, kalendář dodání se vejde do panelu, ceny s desetinnou čárkou („30 806,50 Kč" všude), cena práce musí být > 0, štítek „Zaměření 9. 12. · 14:00" na Dnes, odhlášení s potvrzením smaže rozepsané položky.
-**Další krok:** Lukáš projde snímky a rozhodne otevřené body níže.
+**Další krok:** Lukáš schválí nebo vrátí návrh D02 (#14, detail zakázky) a rozhodne otevřené body níže.
 **Blokery:** žádné.
 
 ### Na Lukášovi
 | Co | Proč | Od kdy |
 |---|---|---|
-| Projít návrh D01 (detail zakázky) a odpovědět na 8 otázek ano/ne – stačí „vše podle doporučení“ nebo výjimky | Bez schválení se nestaví S06–S08 (souhrn, kancelář za technika, dodání po položkách). Artifact je soukromý, sdílej ho přes Share, komu má být vidět (D01 #10) | 7. 12. 2026 |
+| Projít návrh D02 (detail zakázky): schválit, nebo dát feedback, a odpovědět na 5 otázek ano/ne – stačí „vše podle doporučení“ nebo výjimky | Bez schválení se nestaví S06–S08 (rozvržení detailu, kancelář za technika i z telefonu, dodání po položkách). Artifact je soukromý, sdílej ho přes Share, komu má být vidět. D01 #10 neprošel, D02 #14 ho nahrazuje | 8. 12. 2026 |
 | Ráno zkontrolovat snímky S01–S04 | Úpravy panelu kanceláře bez samostatného návrhu | 10. 11. 2026 |
 | Rozhodnout: má „Kdo montuje“ být prázdné, dokud ho kancelář vědomě nevybere? (dnes předvyplněno tím, kdo měřil) | Jinak Jakub nemusí být přidělen; navíc přepnutí montážníka vezme měřiči zaměření z kalendáře (S02 #3, S04 #5) | 10. 11. 2026 |
 | Rozhodnout: zvednout chipy a ikonová tlačítka na 48 px v celé appce? | Dnes 44 px, pravidlo `--tap` je 48 px (S03 #4) | 10. 11. 2026 |
