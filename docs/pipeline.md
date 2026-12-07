@@ -96,12 +96,14 @@ v `docs/`, nesahá na `src/`), schválení Lukášem, teprve potom stavba.
 Schválení = komentář koordinátora v issue návrhu
 `schváleno · datum · odkaz na návrh`. Issue stavby na něj odkazuje.
 
+**Brána návrhu (od 7. 12. 2026, Lukáš):** náhledy v návrhu musí mít skutečnou velikost zařízení a vejít se na obrazovku, na které se návrh prohlíží – telefon 390 px nesmí být širší než okno, PC náhled se zmenší celý. Session D to ověří snímkem návrhu na 1440 i 390 px a přiloží do issue.
+
 **Rovnou stavba:** oprava chyby bez změny vzhledu, data, API, definice
 formulářů a konfigurátor, exporty, rutiny, drobná změna ve schváleném vzoru.
 
 | Návrh | Issue | Stav | Schváleno |
 |---|---|---|---|
-| D01 detail zakázky | #10 | návrh hotový, čeká na schválení · [artifact](https://claude.ai/artifact/1yKxHQBUWrVKXwAaYrsoR6) · `docs/navrhy/d01-detail-zakazky/` | – |
+| D01 detail zakázky | #10 | schváleno 7. 12. 2026 · [artifact](https://claude.ai/artifact/1yKxHQBUWrVKXwAaYrsoR6) · `docs/navrhy/d01-detail-zakazky/` | – |
 
 ## Lane
 
@@ -113,7 +115,7 @@ formulářů a konfigurátor, exporty, rutiny, drobná změna ve schváleném vz
 - Nejvýš dvě běžící session, v každé lane jedna. Hotfix H se počítá do limitu.
 - Řez jde napříč vrstvami (DB → server → UI) a funguje sám, proto lane A
   drží celou aplikaci. Lane B jde souběžně, jen když issue A nesahá na její soubory.
-- Migrace jen v lane A. Další volné číslo: **020** (018 použila L01, 019 S05 — v issue #7 bez rezervace, viz komentář tam).
+- Migrace jen v lane A. Další volné číslo: **021** (020 rezervováno pro S08).
 
 ## Kódy session
 S stavba · D návrh · H oprava · R revize · P výkon · L drobná úprava pro provoz.
@@ -131,6 +133,9 @@ S stavba · D návrh · H oprava · R revize · P výkon · L drobná úprava pr
 
 | L02 | Odhlášení i pro technika | #8 | A | – | – | test + e2e | hotovo |
 | H01 | Opravy z provozu (zrušené, podpis, kalendář, ceny, štítek) | #9 | A | #8 | – | test + e2e | hotovo |
-| D01 | Návrh: přehlednější detail zakázky | #10 | – | – | – | – | hotovo, čeká na schválení |
+| D01 | Návrh: přehlednější detail zakázky | #10 | – | – | – | – | schváleno 7. 12. |
+| S06 | Souhrn detailu zakázky | #11 | A | D01 | – | test + e2e | spuštěno |
+| S07 | Kancelář za technika | #12 | A | #11 | – | test + e2e | čeká |
+| S08 | Termín dodání po položkách | #13 | A | #12 | 020 | test + e2e | čeká |
 
 Tabulka je jen snímek. Pravdu drží issue.
