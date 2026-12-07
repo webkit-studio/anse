@@ -130,7 +130,7 @@ S stavba · D návrh · H oprava · R revize · P výkon · L drobná úprava pr
 | S05 | Vlastní přihlašovací kód v Nastavení | #7 | A | #6 | 019 | test + e2e | hotovo |
 
 | L02 | Odhlášení i pro technika | #8 | A | – | – | test + e2e | hotovo |
-| H01 | Opravy z provozu (zrušené, podpis, kalendář, ceny, štítek) | #9 | A | #8 | – | test + e2e | spuštěno |
+| H01 | Opravy z provozu (zrušené, podpis, kalendář, ceny, štítek) | #9 | A | #8 | – | test + e2e | hotovo |
 | D01 | Návrh: přehlednější detail zakázky | #10 | – | – | – | – | spuštěno |
 
 Tabulka je jen snímek. Pravdu drží issue.
