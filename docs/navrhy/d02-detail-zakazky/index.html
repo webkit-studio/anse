@@ -1,0 +1,2953 @@
+<title>Detail zakázky D02</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Space+Grotesk:wght@500..700&display=swap">
+<style>
+/* Stránka návrhu D02. Rozvržení: jeden sloupec textu (max 74 znaků), náhled přes
+   celou šířku. Barvy a písma z design systému Anse (src/styles/tokens.css).
+   Záměrně jen světlý vzhled: appka tmavý režim nemá a náhledy by na tmavé
+   stránce vypadaly jinak než ve skutečnosti. */
+:root {
+  --st-page: #f2f6f5;
+  --st-bg: #ffffff;
+  --st-ink: #0e1513;
+  --st-text: #1b201f;
+  --st-muted: #5b6663;
+  --st-linka: #e4eae8;
+  --st-linka-silna: #c9d4d1;
+  --st-sunken: #f8fbfa;
+  --st-scena: #e3eae7;
+  --st-green: #0dc28b;
+  --st-green-deep: #077a58;
+  --st-green-soft: #e2f8f0;
+  --st-green-on: #06231a;
+  --st-warn: #9a5b00;
+  --st-warn-soft: #fff3dd;
+  --st-shell: #0f1a17;
+  --st-font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --st-display: "Space Grotesk", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --st-radius: 14px;
+  color-scheme: light;
+}
+
+body {
+  background: var(--st-page);
+  color: var(--st-text);
+  font-family: var(--st-font);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.st-obal {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+  display: grid;
+  gap: 40px;
+}
+
+.st-text {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.st-text > p,
+.st-text > ul,
+.st-text > ol {
+  max-width: 74ch;
+  margin: 0;
+}
+
+.st-text ul,
+.st-text ol {
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+}
+
+.st-nad {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--st-muted);
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--st-display);
+  color: var(--st-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(28px, 4.4vw, 40px);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 12px;
+}
+
+.st-uvod {
+  font-size: 17px;
+}
+
+.st-skok {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+a {
+  color: var(--st-green-deep);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid rgba(13, 194, 139, 0.55);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.st-muted {
+  color: var(--st-muted);
+}
+
+.st-maly {
+  font-size: 14px;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: 6px;
+  padding: 1px 5px;
+  overflow-wrap: anywhere;
+}
+
+/* --- ovládání náhledu ------------------------------------------------------ */
+.st-nahled {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ov,
+.st-popisek {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.ov {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding: 12px 14px;
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+  min-width: 0;
+}
+
+.ov-skupina {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ov-nazev {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--st-muted);
+}
+
+.ov-volby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ov-chip {
+  font: 600 13.5px/1 var(--st-font);
+  color: var(--st-text);
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka-silna);
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 0 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ov-chip:hover {
+  background: var(--st-sunken);
+}
+
+.ov-chip[aria-pressed="true"] {
+  background: var(--st-shell);
+  border-color: var(--st-shell);
+  color: #f2f6f5;
+}
+
+.st-popisek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--st-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-popisek button {
+  font: 600 13.5px/1 var(--st-font);
+  color: var(--st-green-deep);
+  background: none;
+  border: 1px solid var(--st-linka-silna);
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+/* --- scéna a rámeček náhledu ------------------------------------------------ */
+#nv-scena {
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-width: 0;
+  padding-bottom: 2px;
+}
+
+#nv-ram-obal {
+  margin-inline: auto;
+  background: var(--st-bg);
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px var(--st-linka-silna),
+    0 14px 40px rgba(14, 21, 19, 0.12);
+  overflow: hidden;
+}
+
+.vp {
+  container: vp / inline-size;
+  contain: layout;
+  position: relative;
+  overflow: hidden;
+  transform-origin: 0 0;
+  text-align: left;
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Space Grotesk", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.vp-scroll {
+  height: 100%;
+  overflow: auto;
+}
+
+/* „Celá stránka": bez vnitřního posuvu, lepivé prvky stojí na místě. */
+.vp-cela,
+.vp-cela .vp-scroll {
+  overflow: visible;
+  height: auto;
+}
+
+.vp-cela .office-head,
+.vp-cela .tech-bar,
+.vp-cela .rail,
+.vp-cela .nv-akce {
+  position: static;
+}
+
+.vp-cela .rail {
+  height: auto;
+}
+
+/* --- tabulky v textu -------------------------------------------------------- */
+.st-tab-obal {
+  overflow-x: auto;
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+}
+
+.st-tab {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.st-tab th,
+.st-tab td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--st-linka);
+}
+
+.st-tab tr:last-child td {
+  border-bottom: none;
+}
+
+.st-tab th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--st-muted);
+  background: var(--st-sunken);
+  white-space: nowrap;
+}
+
+.st-tab td.st-cislo {
+  font-family: var(--st-display);
+  font-weight: 600;
+  color: var(--st-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.st-tab q {
+  quotes: "„" "“";
+  color: var(--st-muted);
+}
+
+.st-tab-siroka {
+  min-width: 760px;
+}
+
+/* Na telefonu se tabulky s dlouhým textem skládají do bloků pod sebe. */
+@media (max-width: 720px) {
+  .st-tab-sklad thead {
+    display: none;
+  }
+  .st-tab-sklad,
+  .st-tab-sklad tbody,
+  .st-tab-sklad td {
+    display: block;
+  }
+  .st-tab-sklad tr {
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--st-linka);
+  }
+  .st-tab-sklad tr:last-child {
+    border-bottom: none;
+  }
+  .st-tab-sklad td {
+    padding: 0;
+    border: none;
+  }
+  .st-tab-sklad td:empty {
+    display: none;
+  }
+  .st-tab-sklad td[data-l]::before {
+    content: attr(data-l) ": ";
+    font-weight: 600;
+    color: var(--st-muted);
+  }
+  .st-tab-sklad .st-ukaz {
+    margin-top: 2px;
+  }
+}
+
+/* Ovládání na telefonu: každá skupina na jeden řádek, čipy se posouvají do strany. */
+@media (max-width: 640px) {
+  .ov {
+    gap: 10px;
+    padding: 12px 0 12px 14px;
+  }
+  .ov-skupina {
+    width: 100%;
+  }
+  .ov-volby {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-right: 14px;
+    scrollbar-width: none;
+  }
+  .ov-volby::-webkit-scrollbar {
+    display: none;
+  }
+  .ov-chip {
+    flex: none;
+  }
+}
+
+.st-ukaz {
+  font: 600 13px/1 var(--st-font);
+  color: var(--st-green-deep);
+  background: var(--st-green-soft);
+  border: 0;
+  border-radius: 999px;
+  min-height: 32px;
+  padding: 0 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.st-ano {
+  color: var(--st-green-deep);
+  font-weight: 700;
+}
+
+.st-ne {
+  color: var(--st-warn);
+  font-weight: 700;
+}
+
+/* --- skici směrů ------------------------------------------------------------ */
+.st-smery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.st-smer {
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+
+.st-smer svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: var(--st-page);
+}
+
+.st-smer h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.st-smer p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.st-smer-vybrany {
+  border-color: var(--st-green);
+  box-shadow: 0 0 0 1px var(--st-green);
+}
+
+.st-stitek {
+  justify-self: start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--st-green-on);
+  background: var(--st-green);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.st-stitek-ne {
+  color: var(--st-muted);
+  background: var(--st-page);
+}
+
+/* --- otázky ----------------------------------------------------------------- */
+.st-otazky {
+  display: grid;
+  gap: 10px;
+  counter-reset: otazka;
+}
+
+.st-otazka {
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.st-otazka h3 {
+  margin: 0;
+  font-family: var(--st-font);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.st-otazka p {
+  margin: 0;
+  font-size: 14.5px;
+  max-width: 74ch;
+}
+
+.st-doporuceni {
+  justify-self: start;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--st-green-deep);
+  background: var(--st-green-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* --- snímky dnešní appky ---------------------------------------------------- */
+details.st-rozbal {
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+  padding: 4px 16px;
+}
+
+details.st-rozbal > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 10px 0;
+}
+
+.st-snimky {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 6px 0 14px;
+}
+
+.st-snimky figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--st-muted);
+}
+
+.st-snimky button {
+  display: block;
+  width: 100%;
+  height: 190px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--st-linka);
+  border-radius: 8px;
+  background: var(--st-page);
+  cursor: zoom-in;
+}
+
+/* Klik snímek rozbalí přes celou šířku seznamu. */
+.st-snimky figure.st-velky {
+  grid-column: 1 / -1;
+}
+
+.st-snimky figure.st-velky button {
+  height: auto;
+  cursor: zoom-out;
+}
+
+.st-snimky img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.st-dukaz {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 220px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+  padding: 16px;
+}
+
+.st-dukaz figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--st-muted);
+}
+
+.st-dukaz img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--st-linka);
+  border-radius: 8px;
+}
+
+.st-dukaz p {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .st-dukaz {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .st-dukaz > div {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .st-obal {
+    gap: 32px;
+  }
+}
+
+/* Na telefonu jde náhled od kraje ke kraji: rámeček 390 px je na 390px
+   obrazovce opravdu 390 px. Text a ovládání si okraj 16 px drží. */
+@media (max-width: 480px) {
+  #nv-scena {
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+  #nv-ram-obal {
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* --- styly appky (vite build), převedené pro náhled --- */
+.vp{--c-green: #0dc28b;--c-green-dark: #0aa578;--c-green-deep: #077a58;--c-green-soft: #e2f8f0;--c-green-on: #06231a;--c-ink: #0e1513;--c-text: #1b201f;--c-text-muted: #5b6663;--c-page: #f2f6f5;--c-bg: #ffffff;--c-hairline: #eef3f1;--c-sunken: #f8fbfa;--c-border: #e4eae8;--c-border-strong: #c9d4d1;--c-shell: #0f1a17;--c-shell-fg: #f2f6f5;--c-shell-muted: #9fb3ac;--c-shell-accent: #7fd8bb;--c-error: #c62828;--c-error-soft: #fdeaea;--c-warn: #9a5b00;--c-warn-soft: #fff3dd;--c-info: #135ba1;--c-info-soft: #e8f1fb;--c-info-br: #cfe0f4;--c-tone-todo-bg: #d6f6ea;--c-tone-todo-fg: #06553d;--c-tone-todo-br: #b6ecda;--c-tone-work-bg: #eef3f1;--c-tone-work-fg: #1b201f;--c-tone-work-br: #d7e2de;--c-tone-wait-bg: #fff3dd;--c-tone-wait-fg: #7a4800;--c-tone-wait-br: #f2e0bd;--c-tone-done-bg: #eef3f1;--c-tone-done-fg: #077a58;--c-tone-done-br: #dbe7e3;--c-tone-dead-bg: #f7f2f2;--c-tone-dead-fg: #8a5b5b;--c-tone-dead-br: #ecdede;--c-tone-idle-bg: #eef3f1;--c-tone-idle-fg: #3f4a47;--c-tone-idle-br: #e0e8e5;--font: "Inter Variable", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;--font-display: "Space Grotesk Variable", var(--font);--tap: 48px;--field-h-mobile: 52px;--field-h-desktop: 46px;--row-h-desktop: 44px;--radius: 14px;--radius-lg: 20px;--radius-xl: 26px;--radius-pill: 999px;--shadow-card: 0 1px 2px rgba(14, 21, 19, .04), 0 8px 20px rgba(14, 21, 19, .04);--shadow-raised: 0 1px 3px rgba(14, 21, 19, .12);--shadow-green: 0 6px 16px rgba(13, 194, 139, .28);--shadow-pop: 0 18px 40px rgba(14, 21, 19, .28);--focus-ring: 0 0 0 3px rgba(13, 194, 139, .45);--glass-bg: rgba(248, 251, 250, .82);--glass-blur: saturate(1.5) blur(14px);--t-fast: .14s cubic-bezier(.2, .7, .3, 1);--t-med: .22s cubic-bezier(.2, .7, .3, 1);--sp-1: 4px;--sp-2: 8px;--sp-3: 12px;--sp-4: 16px;--sp-5: 24px;--sp-6: 32px;--sp-7: 48px;--nav-h: 64px;--footer-h: 78px;--rail-w: 236px;--gutter: clamp(16px, 2.2cqw, 34px);--measure: 74ch;--col: 340px;--tech-bar-h: 56px}
+.vp .t-display-l{font-family:var(--font-display);font-size:30px;font-weight:600;letter-spacing:-.02em}
+.vp .t-display-m{font-family:var(--font-display);font-size:26px;font-weight:600;letter-spacing:-.02em}
+.vp .t-title{font-family:var(--font-display);font-size:23px;font-weight:600;letter-spacing:-.02em}
+.vp .t-section{font-size:18px;font-weight:600}
+.vp .t-body-l{font-size:16px;font-weight:400}
+.vp .t-body{font-size:15px;font-weight:500}
+.vp .t-body-s{font-size:13.5px;font-weight:400}
+.vp .t-caption{font-size:12.5px;font-weight:400}
+.vp .t-overline{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.vp .t-num{font-variant-numeric:tabular-nums}
+.vp *,.vp *:before,.vp *:after{box-sizing:border-box}
+.vp{-webkit-text-size-adjust:100%}
+.vp{margin:0;font-family:var(--font);color:var(--c-text);background:var(--c-page);line-height:1.45;font-size:15.5px;-webkit-font-smoothing:antialiased}
+.vp h1,.vp h2,.vp h3,.vp p{margin:0}
+.vp h1,.vp h2{font-family:var(--font-display);letter-spacing:-.01em}
+.vp input,.vp select,.vp textarea,.vp button{font:inherit;font-size:16px;color:inherit}
+.vp input,.vp select{height:50px}
+.vp input,.vp select,.vp textarea{width:100%;padding:0 var(--sp-4);border:1.5px solid var(--c-border-strong);border-radius:var(--radius);background:var(--c-bg);transition:border-color var(--t-fast),box-shadow var(--t-fast)}
+.vp textarea{padding:var(--sp-3) var(--sp-4);min-height:88px;resize:vertical}
+.vp input:focus-visible,.vp select:focus-visible,.vp textarea:focus-visible,.vp button:focus-visible,.vp a:focus-visible,.vp [tabindex]:focus-visible{outline:none;box-shadow:var(--focus-ring);border-color:var(--c-green-dark)}
+.vp button{cursor:pointer;border:none;background:none;padding:0;min-height:var(--tap);border-radius:var(--radius)}
+.vp button:disabled{cursor:not-allowed;opacity:.55}
+.vp a{color:inherit}
+@media(prefers-reduced-motion:reduce){.vp *,.vp *:before,.vp *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.vp .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.vp .app{min-height:var(--vp-h);display:flex;flex-direction:column}
+.vp .app-header{display:flex;align-items:center;justify-content:space-between;padding:var(--sp-2) var(--sp-4);border-bottom:1px solid rgba(14,21,19,.06);background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);position:sticky;top:0;z-index:10}
+.vp .app-logo{display:inline-flex;align-items:center;color:var(--c-ink);text-decoration:none;padding:var(--sp-2) 0;min-height:var(--tap)}
+.vp .app-header-right{display:flex;gap:var(--sp-2);align-items:center}
+.vp .app-header-link{color:var(--c-text-muted);font-size:14.5px;font-weight:500;text-decoration:none;padding:0 var(--sp-3);min-height:40px;display:inline-flex;align-items:center;border-radius:999px;background:#0e15130d;transition:background var(--t-fast),color var(--t-fast)}
+.vp .app-header-link:active{background:#0e15131a;color:var(--c-ink)}
+.vp .app-main{flex:1;width:100%}
+.vp .page{width:100%;max-width:640px;margin:0 auto;padding:var(--sp-4) var(--sp-4) var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-4)}
+.vp .page h1{font-size:24px;line-height:1.2;font-weight:700}
+.vp .page-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+.vp .page-center{display:grid;place-items:center;min-height:calc(var(--vp-h) * 0.6)}
+.vp .muted{color:var(--c-text-muted)}
+.vp .link-btn{background:none;border:none;color:var(--c-green-deep);text-decoration:underline;min-height:auto;padding:0;font-size:inherit}
+.vp .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--radius);font-weight:600;font-size:16px;text-decoration:none;text-align:center;border:1.5px solid transparent;transition:background var(--t-fast),box-shadow var(--t-fast),transform var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.vp .btn:active:not(:disabled){transform:translateY(1px) scale(.995)}
+.vp .btn-primary{background:var(--c-green);color:var(--c-green-on);box-shadow:inset 0 1px #ffffff47,var(--shadow-green);letter-spacing:.01em;font-weight:700}
+.vp .btn-primary:active{background:var(--c-green-dark);box-shadow:inset 0 1px #ffffff26,0 3px 8px #0dc28b40}
+.vp .btn-secondary{background:var(--c-bg);border-color:var(--c-border);color:var(--c-text);box-shadow:var(--shadow-raised)}
+.vp .btn-secondary:active{background:var(--c-sunken)}
+.vp .btn-system{background:var(--c-shell);color:var(--c-shell-fg);box-shadow:var(--shadow-raised)}
+.vp .btn-system:active{background:#16241f}
+.vp .btn:disabled{background:var(--c-border);color:#8a9491;box-shadow:none;border-color:transparent;cursor:not-allowed}
+.vp .btn-ghost{background:none;color:var(--c-green-deep);padding:0 var(--sp-3)}
+.vp .btn-ghost:active{background:var(--c-green-soft)}
+.vp .btn-danger{background:var(--c-error);color:#fff;box-shadow:0 6px 16px #c628284d}
+.vp .btn-block{width:100%}
+.vp .btn-xl{min-height:58px;font-size:17px;border-radius:16px}
+.vp .field{display:flex;flex-direction:column;gap:var(--sp-1);margin-bottom:var(--sp-4)}
+.vp .field-num{display:inline-block;min-width:22px;margin-right:6px;font:600 10.5px/1.6 ui-monospace,SF Mono,Menlo,monospace;color:var(--c-text-muted);background:var(--c-hairline);border-radius:5px;text-align:center;vertical-align:1px}
+.vp .field-label{font-weight:600;font-size:13.5px;color:var(--c-ink)}
+.vp .field-required{color:var(--c-error)}
+.vp .field-help{font-size:13.5px;color:var(--c-text-muted);margin:0}
+.vp .field-msg{font-size:14px;margin:0;padding:2px 0}
+.vp .field-msg-error{color:var(--c-error);font-weight:600}
+.vp .field-msg-warning{color:var(--c-warn);background:var(--c-warn-soft);padding:var(--sp-2) var(--sp-3);border-radius:var(--radius)}
+.vp .field-msg-info{color:var(--c-info);background:var(--c-info-soft);padding:var(--sp-2) var(--sp-3);border-radius:var(--radius)}
+.vp .field-invalid input,.vp .field-invalid select,.vp .field-invalid textarea,.vp .field-invalid .select-sheet-trigger{border-color:var(--c-error)}
+.vp .input-error{border-color:var(--c-error)!important}
+.vp .input-unit{display:flex;align-items:center;gap:var(--sp-2)}
+.vp .input-unit input{flex:1}
+.vp .input-unit-label{color:var(--c-text-muted);min-width:44px;font-size:15px}
+.vp .field-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.vp .form-group{background:var(--c-bg);border-radius:var(--radius-lg);padding:var(--sp-4);box-shadow:var(--shadow-card)}
+.vp .form-group-title{font-size:16px;margin-bottom:var(--sp-4);color:var(--c-ink);font-weight:700}
+.vp .form-group .field:last-child{margin-bottom:0}
+.vp .form-actions{padding-bottom:var(--sp-6)}
+.vp .form-issues{display:flex;flex-direction:column;gap:var(--sp-2)}
+.vp select,.vp .select{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235b6663' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.vp .select-empty{color:var(--c-text-muted)}
+.vp input[type=date]{min-height:var(--field-h-mobile)}
+.vp .select-sheet-trigger{width:100%;min-height:var(--field-h-mobile);display:flex;align-items:center;justify-content:space-between;padding:0 var(--sp-4);border:1.5px solid var(--c-border-strong);border-radius:var(--radius);background:var(--c-bg);font-size:16px;text-align:left;transition:border-color var(--t-fast),box-shadow var(--t-fast)}
+.vp .select-sheet-caret{color:var(--c-text-muted)}
+.vp .sheet-backdrop{position:fixed;top:0;right:0;bottom:0;left:0;background:#0a100e66;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:flex-end;animation:fade-in var(--t-med) both}
+.vp .sheet{background:var(--c-bg);width:100%;max-height:calc(var(--vp-h) * 0.85);overflow:hidden;border-radius:var(--radius-xl) var(--radius-xl) 0 0;display:flex;flex-direction:column;padding:var(--sp-3) var(--sp-4) var(--sp-4);gap:var(--sp-3);box-shadow:var(--shadow-pop);animation:sheet-in var(--t-med) both;overscroll-behavior:contain}
+.vp .sheet:before{content:"";width:40px;height:4px;border-radius:999px;background:var(--c-border-strong);margin:0 auto}
+@keyframes sheet-in{0%{transform:translateY(32px)}to{transform:translateY(0)}}
+@keyframes fade-in{0%{opacity:0}to{opacity:1}}
+.vp .sheet-head{display:flex;align-items:center;justify-content:space-between}
+.vp .sheet-title{font-weight:700;font-family:var(--font-display);font-size:17px}
+.vp .sheet-close{min-width:var(--tap);min-height:var(--tap);font-size:16px;border-radius:999px;background:var(--c-sunken);color:var(--c-text-muted);transition:background var(--t-fast),color var(--t-fast)}
+.vp .sheet-close:active{background:var(--c-border);color:var(--c-ink)}
+.vp .sheet-search{background:var(--c-sunken);border-color:transparent}
+.vp .sheet-options{overflow-y:auto;min-height:0;display:flex;flex-direction:column;overscroll-behavior:contain}
+.vp .sheet-option{min-height:var(--field-h-mobile);text-align:left;padding:var(--sp-3);font-size:16px;border-bottom:1px solid var(--c-border);border-radius:0;transition:background var(--t-fast)}
+.vp .sheet-option:last-child{border-bottom:none}
+.vp .sheet-option:active{background:var(--c-sunken)}
+.vp .sheet-option-selected{background:var(--c-green-soft);font-weight:700;border-radius:var(--radius);border-bottom-color:transparent}
+.vp .sheet-check{flex:none;width:24px;font-weight:700;color:var(--c-green-deep)}
+.vp .sheet-empty{padding:var(--sp-4);color:var(--c-text-muted)}
+.vp .chips{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.vp .chips-scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:var(--sp-1);-webkit-overflow-scrolling:touch}
+.vp .chip{min-height:44px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--c-border-strong);background:var(--c-bg);font-size:13.5px;font-weight:600;white-space:nowrap;flex-shrink:0;transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.vp .chip-active{background:var(--c-shell);border-color:var(--c-shell);color:var(--c-shell-fg)}
+.vp .toast-stack{position:fixed;bottom:calc(96px + 0px);left:50%;transform:translate(-50%);display:flex;flex-direction:column;gap:var(--sp-2);z-index:100;width:min(92cqw,480px)}
+.vp .toast{background:#101715eb;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-radius:16px;padding:var(--sp-3) var(--sp-4);display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);box-shadow:var(--shadow-pop);animation:toast-in var(--t-med) both}
+@keyframes toast-in{0%{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+@container vp (min-width:1024px){.vp .toast-stack{bottom:var(--sp-5)}}
+.vp .toast-action{color:var(--c-green);font-weight:700;min-height:auto;padding:var(--sp-1) var(--sp-2)}
+.vp .swatch{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid rgba(16,20,19,.25);margin-right:var(--sp-2);vertical-align:-3px;flex-shrink:0}
+.vp .swatch-img{width:26px;height:26px;background-size:cover;background-position:center;vertical-align:-8px}
+.vp .select-sheet-value{display:flex;align-items:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vp .sheet-option{display:flex;align-items:center}
+.vp .phone-input{display:flex;gap:var(--sp-2)}
+.vp .phone-prefix{width:128px;flex-shrink:0}
+.vp .signature-overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;flex-direction:column;background:var(--c-page);padding:max(10px,0px) max(12px,0px) max(12px,0px) max(12px,0px);gap:8px;animation:fade-in var(--t-med) both}
+.vp .signature-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vp .signature-title{font-weight:700;font-size:15px;font-family:var(--font-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vp .signature-hint{margin:0;padding:6px 12px;border-radius:999px;background:#0e15130f;color:var(--c-text-muted);font-size:13.5px;text-align:center}
+.vp .signature-canvas-wrap{position:relative;flex:1;min-height:0;border:1.5px dashed var(--c-border-strong);border-radius:var(--radius-lg);background:#fff;overflow:hidden;box-shadow:var(--shadow-card)}
+.vp .signature-canvas{position:absolute;top:0;right:0;bottom:0;left:0;touch-action:none;cursor:crosshair}
+.vp .signature-placeholder{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;color:var(--c-text-muted);font-size:15px;pointer-events:none}
+.vp .signature-actions{display:flex;gap:10px}
+.vp .signature-actions .btn{flex:1;min-height:var(--tap)}
+.vp .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:var(--radius-pill);font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.vp .badge-glyph{font-size:11px;line-height:1}
+.vp .tone-todo{background:var(--c-tone-todo-bg);color:var(--c-tone-todo-fg);border-color:var(--c-tone-todo-br)}
+.vp .tone-work{background:var(--c-tone-work-bg);color:var(--c-tone-work-fg);border-color:var(--c-tone-work-br)}
+.vp .tone-wait{background:var(--c-tone-wait-bg);color:var(--c-tone-wait-fg);border-color:var(--c-tone-wait-br)}
+.vp .tone-done{background:var(--c-tone-done-bg);color:var(--c-tone-done-fg);border-color:var(--c-tone-done-br)}
+.vp .tone-dead{background:var(--c-tone-dead-bg);color:var(--c-tone-dead-fg);border-color:var(--c-tone-dead-br)}
+.vp .tone-idle{background:var(--c-tone-idle-bg);color:var(--c-tone-idle-fg);border-color:var(--c-tone-idle-br)}
+.vp .badge-warn{background:var(--c-warn-soft);color:var(--c-warn);border-color:#f2e0bd}
+.vp .badge-oprava{background:var(--c-info-soft);color:var(--c-info);border-color:var(--c-info-br)}
+.vp .skeleton{background:linear-gradient(90deg,var(--c-hairline) 25%,#f7faf9 37%,var(--c-hairline) 63%);background-size:400% 100%;animation:shimmer 1.3s ease infinite;border-radius:var(--radius);height:14px}
+.vp .skeleton-card{background:var(--c-bg);border:1px solid var(--c-hairline);border-radius:var(--radius-lg);padding:var(--sp-4);display:grid;gap:10px;box-shadow:var(--shadow-card)}
+@keyframes shimmer{0%{background-position:100% 50%}to{background-position:0 50%}}
+.vp .empty-state{display:grid;justify-items:center;gap:6px;text-align:center;padding:var(--sp-6) var(--sp-4)}
+.vp .empty-icon{width:52px;height:52px;border-radius:17px;background:var(--c-hairline);display:grid;place-items:center;font-size:22px;color:var(--c-text-muted);margin-bottom:var(--sp-2)}
+.vp .empty-state-title{font-size:15.5px;font-weight:600;margin:0}
+.vp .empty-state p{margin:0;color:var(--c-text-muted);font-size:13.5px;max-width:34ch}
+.vp .tech{min-height:var(--vp-h);display:flex;flex-direction:column;background:var(--c-page)}
+.vp .tech-head{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) 20px var(--sp-3);padding-top:max(var(--sp-3),0px);min-height:72px}
+.vp .tech-head-sticky{position:sticky;top:0;z-index:20;background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.vp .tech-greeting{font-family:var(--font-display);font-size:23px;font-weight:600;letter-spacing:-.02em;margin:0}
+.vp .tech-date{font-size:13.5px;color:var(--c-text-muted);margin:3px 0 0}
+.vp .tech-body{flex:1;padding:0 var(--sp-4) var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-4)}
+.vp .tech-body-nav{padding-bottom:calc(var(--nav-h) + 0px + var(--sp-5))}
+.vp .tech-body-footer{padding-bottom:calc(var(--footer-h) + 0px + var(--sp-5))}
+.vp .tech-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4);padding-top:max(var(--sp-2),0px);position:sticky;top:0;z-index:20;background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.vp .back-btn{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 var(--sp-2);color:var(--c-text-muted);font-size:14px;font-weight:600;background:none}
+.vp .bell{position:relative;flex:none;width:44px;height:44px;border-radius:var(--radius-pill);background:var(--c-bg);border:1px solid var(--c-hairline);display:grid;place-items:center;font-size:18px;box-shadow:0 1px 2px #0e15130a}
+.vp .bell-count{position:absolute;top:-1px;right:-1px;min-width:20px;height:20px;padding:0 6px;border-radius:var(--radius-pill);background:var(--c-green);color:var(--c-green-on);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;display:grid;place-items:center;border:2px solid var(--c-page)}
+.vp .tech-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--nav-h) + 0px);padding-bottom:0px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-top:1px solid var(--c-hairline)}
+.vp .tech-nav a{display:grid;place-items:center;gap:2px;text-decoration:none;color:var(--c-text-muted);font-size:11.5px;font-weight:600;position:relative}
+.vp .tech-nav a[aria-current=page]{color:var(--c-ink)}
+.vp .tech-nav-icon{display:grid;place-items:center;height:22px}
+.vp .tech-nav-badge{position:absolute;top:4px;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 5px;border-radius:var(--radius-pill);background:var(--c-green);color:var(--c-green-on);font-size:11px;font-weight:700;display:grid;place-items:center}
+.vp .tech-footer{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:var(--sp-3) var(--sp-4);padding-bottom:calc(var(--sp-3) + 0px);background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-top:1px solid var(--c-hairline)}
+.vp .tech-footer .btn{flex:1;min-height:54px;font-size:16px;border-radius:16px}
+.vp .tech-footer .btn-narrow{flex:0 0 auto;padding:0 var(--sp-4)}
+.vp .queue{display:flex;flex-direction:column;gap:10px}
+.vp .queue-head{display:flex;align-items:baseline;gap:var(--sp-2);padding:0 4px}
+.vp .queue-title{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#7c8785}
+.vp .queue-count{font-size:11px;font-weight:600;color:#a7b2af;font-variant-numeric:tabular-nums}
+.vp .card{background:var(--c-bg);border:1px solid var(--c-hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden}
+.vp .card-pad{padding:var(--sp-4)}
+.vp .card-link{display:flex;align-items:center;gap:var(--sp-3);width:100%;padding:15px 16px 14px;text-align:left;background:none;text-decoration:none;color:inherit;transition:background var(--t-fast)}
+.vp .card-link:active{background:var(--c-sunken)}
+.vp .card-main{flex:1;min-width:0}
+.vp .card-main>*{display:block}
+.vp .card-title{font-size:17px;font-weight:600;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vp .card-sub{font-size:13.5px;color:var(--c-text-muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vp .cell-badges{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px}
+.vp .card-badges{display:flex!important;align-items:center;gap:var(--sp-2);margin-bottom:7px;flex-wrap:wrap}
+.vp .card-chevron{color:var(--c-border-strong);font-size:20px;flex:none}
+.vp .card-section-title{font-size:18px;font-weight:600;margin:0 0 var(--sp-3)}
+.vp .section-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-3)}
+.vp .section-head .card-section-title{margin:0}
+.vp .card-section-title-inline{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-text-muted);margin:0 0 var(--sp-2)}
+.vp .info-row{display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:var(--radius-lg);background:var(--c-hairline);color:var(--c-text-muted);font-size:13.5px}
+.vp .dark-card{background:var(--c-shell);color:var(--c-shell-fg);border-radius:var(--radius-lg);padding:var(--sp-4)}
+.vp .dark-card-label{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--c-shell-accent)}
+.vp .dark-card-value{font-family:var(--font-display);font-size:26px;font-weight:600;margin-top:4px}
+.vp .dark-card-sub{font-size:12.5px;color:var(--c-shell-muted);margin-top:4px}
+.vp .meta-row{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);align-items:center;gap:var(--sp-3);padding:11px 0;border-bottom:1px solid var(--c-hairline);font-size:15px}
+.vp .meta-row:last-child{border-bottom:none}
+.vp .meta-label{color:var(--c-text-muted);font-size:13.5px;flex:none}
+.vp .meta-value{font-weight:500;min-width:0;max-width:46ch;text-align:left;overflow-wrap:anywhere}
+.vp .item-row{display:flex;align-items:center}
+.vp .item-row>.card-link{flex:1;min-width:0}
+.vp .item-dup{flex:none;margin-right:4px;opacity:.42;transition:opacity var(--t-fast)}
+.vp .item-row:hover .item-dup,.vp .item-dup:focus-visible{opacity:1}
+.vp-touch .item-dup{opacity:1}
+.vp .notif-head-akce{display:flex;align-items:center;gap:2px;flex:none}
+.vp .notif-head-akce .icon-btn{color:var(--c-text-muted)}
+.vp .notif-head-akce .icon-btn:hover{color:var(--c-green-deep);background:var(--c-green-soft)}
+.vp .polozka-caret{display:inline-block;width:14px;color:var(--c-text-muted);font-size:11px}
+.vp .polozka-detail-row>td{background:var(--c-sunken);padding:0}
+.vp .polozka-detail{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-3)}
+.vp .polozka-detail-head{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.vp .polozka-detail-nazev{font-weight:700;font-size:15px}
+.vp .polozka-detail-head .btn:first-of-type{margin-left:auto}
+.vp .param-skupiny{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--sp-3) var(--sp-5);align-items:start}
+.vp .param-skupina-nazev{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-text-muted)}
+.vp .param-list{margin:0;background:var(--c-bg);border:1px solid var(--c-hairline);border-radius:var(--radius);overflow:hidden}
+.vp .param-radek{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-2);padding:7px 10px;border-bottom:1px solid var(--c-hairline);font-size:13.5px}
+.vp .param-radek:last-child{border-bottom:none}
+.vp .param-radek dt{color:var(--c-text-muted);overflow-wrap:anywhere}
+.vp .param-radek dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.vp .param-kod{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;font-weight:400;color:var(--c-text-muted)}
+.vp .polozka-poznamka,.vp .polozka-defekt{margin:0;padding:10px 12px;background:var(--c-bg);border:1px solid var(--c-hairline);border-radius:var(--radius);font-size:14px}
+.vp .polozka-fotky{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:var(--sp-2);max-width:520px}
+.vp .btn-ok{color:var(--c-green-deep)}
+.vp .navod-img-btn{display:block;width:100%;padding:0;background:none;border:none;position:relative;cursor:zoom-in}
+.vp .navod-img-lupa{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:var(--radius-pill);color:var(--c-ink);background:#ffffffeb;box-shadow:var(--shadow-raised);pointer-events:none}
+.vp .navod-zoom{position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;background:#0a100ef0;display:flex;flex-direction:column}
+.vp .navod-zoom-close{align-self:flex-end;margin:var(--sp-3) var(--gutter);flex:none}
+.vp .navod-zoom-plocha{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:manipulation;padding:0 var(--sp-3) var(--sp-4);background:#fff}
+.vp .navod-zoom-plocha img{display:block;min-width:100%;width:auto;max-width:none;height:auto}
+.vp .lightbox{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;background:#0a100eeb;display:flex;flex-direction:column;animation:fade-in var(--t-med) both}
+.vp .lightbox-head{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--gutter);color:var(--c-shell-fg);flex:none}
+.vp .lightbox-title{font-weight:600;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.vp .lightbox-count{color:var(--c-shell-muted);font-size:13px;font-variant-numeric:tabular-nums;margin-left:auto;flex:none}
+.vp .lightbox-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border-radius:var(--radius);color:var(--c-shell-fg);background:#ffffff1f;font-size:14px;font-weight:600;flex:none}
+.vp .lightbox-btn:hover{background:#ffffff38}
+.vp .lightbox-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:var(--sp-2);padding:0 var(--sp-2) var(--sp-4)}
+.vp .lightbox-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--radius)}
+.vp .lightbox-nav{flex:none;width:48px;height:64px;border-radius:var(--radius);color:var(--c-shell-fg);background:#ffffff1f;font-size:26px;line-height:1}
+.vp .lightbox-nav:disabled{opacity:.25;cursor:not-allowed}
+.vp .value-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label label" "value actions";align-items:center;gap:1px var(--sp-3);padding:7px 0;border-bottom:1px solid var(--c-hairline);font-size:15px;scroll-margin-top:calc(var(--tech-bar-h) + 16px);scroll-margin-bottom:calc(var(--footer-h) + 16px)}
+.vp .value-row .icon-btn svg{pointer-events:none}
+.vp .value-row:last-child{border-bottom:none}
+.vp .value-row-label{grid-area:label;color:var(--c-text-muted);font-size:13.5px}
+.vp .value-row-value{grid-area:value;cursor:default;display:flex;flex-direction:column;gap:1px;min-width:0;font-weight:500;text-align:left;overflow-wrap:anywhere}
+.vp .value-row-hint{font-size:12.5px;font-weight:400;color:var(--c-text-muted)}
+.vp .value-row-actions{grid-area:actions;display:grid;grid-template-columns:repeat(3,44px);align-items:center;justify-items:center;flex:none}
+.vp-mouse .value-row-actions{grid-template-columns:repeat(3,36px)}.vp-mouse .value-row-actions .icon-slot,.vp-mouse .value-row-actions .icon-btn{width:36px;min-width:36px;height:36px;min-height:36px}
+.vp .icon-slot{display:block;width:44px;height:44px}
+.vp .value-row-control{padding:var(--sp-2) 0}
+.vp .value-row-control .select-sheet-trigger{min-height:0;padding:2px 0;border:none;background:none;border-radius:0;font-size:15px;font-weight:500;justify-content:flex-start;gap:var(--sp-2);cursor:pointer}
+.vp .value-row-control .select-sheet-trigger:hover .select-sheet-value{text-decoration:underline;text-decoration-color:var(--c-border-strong);text-underline-offset:3px}
+.vp .value-row-control .select-sheet-trigger .select-sheet-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vp .value-row-control .select-sheet-caret{color:var(--c-text-muted);flex:none}
+.vp .value-row-control .value-row-value>select,.vp .value-row-control .value-row-value>input,.vp .value-row-control .value-row-value>textarea,.vp .value-row-control .value-row-value>.select-sheet-trigger{width:100%;margin:0}
+.vp .value-row-input{width:100%;min-height:40px;padding:6px 10px;font-size:16px;font-weight:500;border:1px solid var(--c-green);border-radius:10px;background:var(--c-bg);box-shadow:var(--focus-ring)}
+.vp .value-row .icon-btn{opacity:.42;transition:opacity var(--t-fast)}
+.vp .value-row:hover .icon-btn,.vp .value-row:focus-within .icon-btn,.vp .value-row .icon-btn:focus-visible,.vp .value-row .icon-btn-done{opacity:1}
+.vp-touch .value-row .icon-btn{opacity:1}
+.vp .value-rows{display:grid;grid-template-columns:minmax(0,1fr)}
+@container vp (min-width:560px){.vp .value-row{grid-template-columns:minmax(88px,132px) minmax(0,1fr) auto;grid-template-areas:"label value actions";gap:var(--sp-3);padding:3px 0;min-height:46px}.vp .value-rows .value-row:last-child{border-bottom:1px solid var(--c-hairline)}.vp .value-rows .value-row:last-child:only-child{border-bottom:none}}
+.vp .disclosure{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:13px var(--sp-4);background:none;font-size:15px;font-weight:600;min-height:var(--tap)}
+.vp .disclosure-badge{font-size:12px;font-weight:600;color:var(--c-warn);background:var(--c-warn-soft);border-radius:var(--radius-pill);padding:3px 9px}
+.vp .warn-bar{display:flex;align-items:flex-start;gap:var(--sp-2);padding:11px 14px;border-radius:var(--radius);background:var(--c-warn-soft);color:var(--c-warn);font-size:13.5px;font-weight:500}
+.vp .blocking-list{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.vp .blocking-go{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:4px 11px;font-size:13px;font-weight:600;color:var(--c-warn);background:var(--c-bg);border:1px solid var(--c-tone-wait-br);border-radius:var(--radius-pill)}
+.vp .blocking-go:hover{background:var(--c-tone-wait-bg)}
+.vp .blocking-go:after{content:"›";font-size:15px;line-height:1}
+.vp-touch .blocking-go{min-height:44px;padding:4px 14px}
+.vp .notif{display:flex;gap:10px;padding:13px 14px;border-radius:var(--radius-lg);border:1px solid var(--c-hairline);background:var(--c-bg);text-align:left;width:100%}
+.vp .notif-unread{border-color:var(--c-green)}
+.vp .notif-dot{width:8px;height:8px;border-radius:var(--radius-pill);background:var(--c-green);margin-top:6px;flex:none}
+.vp .notif-body{flex:1;min-width:0}
+.vp .notif-event{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#7c8785}
+.vp .notif-text{font-size:14.5px;margin:3px 0 0}
+.vp .notif-time{font-size:12.5px;color:var(--c-text-muted);margin-top:4px}
+.vp .switch{--switch-w: 46px;--switch-h: 27px;--switch-pad: 3px;box-sizing:border-box;display:inline-flex;align-items:center;flex:none;width:var(--switch-w);min-width:var(--switch-w);max-width:var(--switch-w);height:var(--switch-h);min-height:var(--switch-h);padding:var(--switch-pad);border:none;border-radius:var(--radius-pill);background-color:#d4dedb;position:relative;cursor:pointer;transition:background-color var(--t-fast)}
+.vp .switch:before{content:"";position:absolute;inset:calc((44px - var(--switch-h)) / -2) calc((44px - var(--switch-w)) / -2)}
+.vp .switch-knob{width:calc(var(--switch-h) - 2 * var(--switch-pad));height:calc(var(--switch-h) - 2 * var(--switch-pad));border-radius:var(--radius-pill);background-color:#fff;box-shadow:var(--shadow-raised);transition:transform var(--t-fast);pointer-events:none}
+.vp .switch[aria-checked=true]{background-color:var(--c-green)}
+.vp .switch[aria-checked=true] .switch-knob{transform:translate(calc(var(--switch-w) - var(--switch-h)))}
+.vp .switch:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.vp .switch:disabled{opacity:.45;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.vp .switch,.vp .switch-knob{transition:none}}
+.vp .form-head{position:sticky;top:0;z-index:15;background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);padding:var(--sp-2) var(--sp-4) 10px;border-bottom:1px solid var(--c-hairline);display:grid;gap:var(--sp-2)}
+.vp .form-head-row{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3)}
+.vp .form-title{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.vp .form-progress-label{font-size:12.5px;color:var(--c-text-muted);font-variant-numeric:tabular-nums;flex:none}
+.vp .progress-track{height:4px;border-radius:var(--radius-pill);background:var(--c-hairline);overflow:hidden}
+.vp .progress-bar{height:100%;border-radius:var(--radius-pill);background:var(--c-green);transition:width var(--t-med)}
+.vp .group-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.vp .group-chip{flex:none;height:32px;padding:0 12px;border-radius:var(--radius-pill);font-size:12.5px;font-weight:600;white-space:nowrap;background:var(--c-bg);color:var(--c-text);border:1px solid var(--c-border-strong)}
+.vp .group-chip-done{background:var(--c-hairline);color:var(--c-text-muted);border-color:var(--c-border)}
+.vp .form-foot{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px var(--sp-4);padding-bottom:calc(10px + 0px);background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-top:1px solid var(--c-hairline);display:grid;gap:var(--sp-2)}
+.vp .form-foot-note{font-size:12.5px;color:var(--c-text-muted)}
+.vp .form-foot-note-offline{color:var(--c-warn)}
+.vp .error-chips{display:flex;gap:6px;overflow-x:auto}
+.vp .error-chip{flex:none;height:30px;padding:0 11px;border-radius:var(--radius-pill);background:var(--c-error-soft);color:var(--c-error);font-size:12.5px;font-weight:600;border:1px solid #f4d3d3;white-space:nowrap}
+.vp .field-revealed{border-left:2px solid var(--c-green);padding-left:var(--sp-3);animation:reveal .18s cubic-bezier(.2,.7,.3,1) both}
+@keyframes reveal{0%{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.vp .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:10px;align-items:stretch}
+.vp .product-tile{display:grid;gap:6px;padding:var(--sp-4);border-radius:var(--radius-lg);border:1px solid var(--c-hairline);background:var(--c-bg);box-shadow:var(--shadow-card);text-align:left;min-height:104px;align-content:start}
+.vp .product-tile-off{border-style:dashed;border-color:var(--c-border-strong);background:var(--c-sunken);color:var(--c-text-muted);box-shadow:none}
+.vp .product-name{font-size:15px;font-weight:600}
+.vp .product-note{font-size:12.5px;color:var(--c-warn)}
+.vp .repair-card{border:1.5px dashed #e3d5b8;background:#fffaf0;border-radius:var(--radius-lg);padding:var(--sp-4)}
+.vp .overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;background:var(--c-page);display:flex;flex-direction:column;animation:fade-in var(--t-med) both}
+.vp .overlay-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);padding-top:max(var(--sp-3),0px);border-bottom:1px solid var(--c-hairline);background:var(--c-bg)}
+.vp .overlay-body{flex:1;overflow:auto;padding:var(--sp-4);display:grid;gap:var(--sp-4);align-content:start}
+.vp .overlay-hint{font-size:12.5px;color:var(--c-text-muted)}
+.vp .navod-note{line-height:1.55;border-left:3px solid var(--c-green)}
+.vp .navod-h1{font-family:var(--font-display);font-size:17px;margin:var(--sp-2) 0 calc(-1 * var(--sp-2))}
+.vp .navod-sekce{padding:var(--sp-3);display:grid;gap:var(--sp-2)}
+.vp .navod-sekce-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.vp .navod-sekce-title{font-size:14.5px;font-weight:600;margin:0}
+.vp .navod-img{width:100%;height:auto;background:#fff;border:1px solid var(--c-hairline);border-radius:var(--radius-md)}
+.vp .navod-hits{display:grid;gap:var(--sp-2)}
+.vp .navod-hit{display:grid;gap:2px;text-align:left;padding:var(--sp-3);min-height:var(--tap);background:var(--c-bg);border:1px solid var(--c-hairline);border-radius:var(--radius-md);cursor:pointer}
+.vp .navod-hit-title{font-weight:600;font-size:14px}
+.vp .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
+.vp .photo-slot{position:relative;padding:0;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;background:var(--c-sunken);border:1px solid var(--c-hairline)}
+.vp .photo-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.vp .photo-open{display:block;width:100%;height:100%;padding:0;border:0;background:none}
+.vp .galerie{display:grid;gap:var(--sp-4)}
+.vp .galerie .photo-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.vp .photo-add{display:grid;place-items:center;aspect-ratio:1;border-radius:var(--radius);border:1.5px dashed var(--c-border-strong);background:var(--c-bg);color:var(--c-text-muted);font-size:13px;gap:2px}
+.vp .photo-del{position:absolute;top:4px;right:4px;width:26px;height:26px;min-height:26px;border-radius:var(--radius-pill);background:#0f1a17b8;color:#fff;font-size:13px;display:grid;place-items:center;padding:0}
+.vp .amount-input{font-family:var(--font-display);font-size:38px;font-weight:600;text-align:center;border:none;background:none;width:100%;padding:var(--sp-3) 0;font-variant-numeric:tabular-nums}
+.vp .preset-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
+.vp .preset{display:grid;gap:2px;padding:12px;border-radius:var(--radius);border:1px solid var(--c-border);background:var(--c-bg);text-align:left}
+.vp .preset-active{border-color:var(--c-green);background:var(--c-green-soft)}
+.vp .preset-label{font-size:13.5px;font-weight:600}
+.vp .preset-value{font-size:12.5px;color:var(--c-text-muted);font-variant-numeric:tabular-nums}
+.vp .checklist{display:grid;gap:2px}
+.vp .check-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--c-hairline);font-size:15px}
+.vp .check-row:last-child{border-bottom:none}
+.vp .check-mark{width:22px;height:22px;border-radius:var(--radius-pill);display:grid;place-items:center;font-size:12px;flex:none}
+.vp .check-done{background:var(--c-green);color:var(--c-green-on)}
+.vp .check-todo{border:1.5px solid var(--c-border-strong);color:var(--c-text-muted)}
+.vp .office{min-height:var(--vp-h);display:grid;grid-template-columns:var(--rail-w) 1fr;background:var(--c-page)}
+.vp .rail{position:sticky;top:0;height:var(--vp-h);display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-5) var(--sp-3) var(--sp-4);background:var(--c-bg);border-right:1px solid var(--c-hairline)}
+.vp .rail-logo{padding:0 var(--sp-3) var(--sp-5);display:flex;align-items:center;color:var(--c-ink);text-decoration:none}
+.vp .rail-nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.vp .rail-icon{display:grid;place-items:center;flex:none}
+.vp .rail-link{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 var(--sp-3);border-radius:var(--radius);color:var(--c-text-muted);text-decoration:none;font-size:14.5px;font-weight:500;transition:background var(--t-fast),color var(--t-fast)}
+.vp .rail-link:hover{background:var(--c-sunken);color:var(--c-text)}
+.vp .rail-link[aria-current=page]{background:var(--c-hairline);color:var(--c-ink);font-weight:600}
+.vp .rail-badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:var(--radius-pill);background:var(--c-green);color:var(--c-green-on);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.vp .rail-user{display:flex;align-items:center;gap:10px;padding:10px var(--sp-3);border-top:1px solid var(--c-hairline);font-size:13.5px;color:var(--c-text-muted)}
+.vp .office-main{min-width:0;display:flex;flex-direction:column}
+.vp .office-head{display:flex;align-items:center;gap:var(--sp-4);min-height:78px;padding:var(--sp-3) var(--gutter);border-bottom:1px solid var(--c-hairline);background:var(--c-bg);position:sticky;top:0;z-index:20}
+.vp .office-head-titles{flex:1;min-width:0}
+.vp .office-title{font-family:var(--font-display);font-size:23px;font-weight:600;letter-spacing:-.02em;margin:0}
+.vp .office-subtitle{font-size:13.5px;color:var(--c-text-muted);margin:2px 0 0}
+.vp .office-search{width:280px;flex:none}
+.vp .office-search input{min-height:var(--field-h-desktop);background:var(--c-sunken);border-color:transparent}
+.vp .office-body{padding:22px var(--gutter) 48px;width:100%;display:flex;flex-direction:column;gap:22px}
+.vp .office-body .btn{min-height:var(--field-h-desktop)}
+.vp .banner{display:flex;align-items:center;gap:var(--sp-3);padding:14px 18px;border-radius:var(--radius-lg);background:var(--c-green-soft);border:1px solid #bfeedd;font-size:14.5px;font-weight:500;color:var(--c-ink)}
+.vp .banner a{margin-left:auto;color:var(--c-green-deep);font-weight:600}
+.vp .nova-verze{position:fixed;top:max(var(--sp-2),0px);left:50%;transform:translate(-50%);z-index:90;width:min(calc(100% - 2 * var(--sp-4)),480px);display:flex;align-items:center;gap:var(--sp-3);padding:10px 10px 10px 18px;border-radius:var(--radius-lg);background:var(--c-ink);color:#fff;font-size:15px;font-weight:600;box-shadow:0 8px 24px #0000002e}
+.vp .nova-verze .btn{margin-left:auto;flex:none}
+.vp .queues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--sp-4);align-items:start}
+.vp .queue-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.vp .queue-col-head{display:flex;align-items:center;gap:var(--sp-2);padding:0 2px}
+.vp .queue-col-head .queue-title{flex:1}
+.vp .queue-more{font-size:12.5px;font-weight:600;color:var(--c-green-deep);text-decoration:none}
+.vp .queue-card{display:block;padding:12px 14px;border-radius:var(--radius);border:1px solid var(--c-hairline);background:var(--c-bg);text-decoration:none;color:inherit;box-shadow:var(--shadow-card);transition:border-color var(--t-fast),transform var(--t-fast)}
+.vp .queue-card:hover{border-color:var(--c-border-strong);transform:translateY(-1px)}
+.vp .queue-card-title{font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vp .queue-card-sub{font-size:12.5px;color:var(--c-text-muted);margin-top:3px;display:flex;gap:6px;justify-content:space-between}
+.vp .queue-card-old{color:var(--c-warn);font-weight:600}
+.vp .badges-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.vp .queue-card .badges-row{margin-bottom:6px}
+.vp .phase-strip{display:flex;gap:1px;border-radius:var(--radius);overflow:hidden;background:var(--c-hairline);border:1px solid var(--c-hairline)}
+.vp .phase-strip-cell{flex:1;padding:12px 14px;background:var(--c-bg);display:grid;gap:3px;text-decoration:none;color:inherit}
+.vp .phase-strip-cell:hover{background:var(--c-sunken)}
+.vp .phase-strip-n{font-family:var(--font-display);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.vp .phase-strip-label{font-size:12.5px;color:var(--c-text-muted)}
+.vp .table{width:100%;border-collapse:collapse;background:var(--c-bg);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);border:1px solid var(--c-hairline)}
+.vp .table th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#7c8785;background:var(--c-sunken);padding:10px 14px;border-bottom:1px solid var(--c-hairline);white-space:nowrap}
+.vp .table td{padding:0 14px;height:var(--row-h-desktop);border-bottom:1px solid var(--c-hairline);font-size:14px;vertical-align:middle}
+.vp .table tbody tr:last-child td{border-bottom:none}
+.vp .table tbody tr.row-link{cursor:pointer;transition:background var(--t-fast)}
+.vp .table tbody tr.row-link:hover{background:var(--c-sunken)}
+.vp .table .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.vp .table .cell-strong{font-weight:600}
+.vp .table .cell-muted{color:var(--c-text-muted)}
+.vp .table-wrap{overflow-x:auto}
+.vp .inline-edit{border:none;background:none;border-bottom:1px dashed var(--c-border-strong);padding:2px 0;font:inherit;min-height:28px;width:100%;border-radius:0}
+.vp .inline-edit:hover{border-bottom-color:var(--c-green)}
+.vp .inline-edit:focus{outline:none;border-bottom-color:var(--c-green);box-shadow:none}
+.vp .detail-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,24cqw,400px);gap:22px;align-items:start}
+.vp .panel{background:var(--c-bg);border:1px solid var(--c-hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:var(--sp-5);position:sticky;top:100px;display:grid;gap:var(--sp-4)}
+.vp .panel .btn{width:100%}
+.vp .panel .field-revealed .btn{width:auto}
+.vp .panel-phase{display:flex;align-items:center;gap:var(--sp-2)}
+.vp .stepper{display:grid;gap:2px}
+.vp .step{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px}
+.vp .step-locked{opacity:.55}
+.vp .step-mark{width:24px;height:24px;border-radius:var(--radius-pill);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;border:1.5px solid var(--c-border-strong);color:var(--c-text-muted)}
+.vp .step-active .step-mark{background:var(--c-shell);border-color:var(--c-shell);color:var(--c-shell-fg)}
+.vp .step-done .step-mark{background:var(--c-green);border-color:var(--c-green);color:var(--c-green-on)}
+.vp .panel .field{margin-bottom:var(--sp-3)}
+.vp .panel input,.vp .panel .select-sheet-trigger{min-height:var(--field-h-desktop)}
+.vp .calendar-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-2)}
+.vp .calendar-month{font-weight:600;font-size:15px;text-transform:capitalize}
+.vp .calendar-nav{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;font-size:20px;line-height:1;color:var(--c-text);background:var(--c-sunken)}
+.vp .calendar-nav:hover:not(:disabled){background:var(--c-border)}
+.vp .calendar-nav:disabled{color:var(--c-border-strong);background:none;cursor:not-allowed}
+.vp .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.vp .calendar-dow{font-size:11px;color:var(--c-text-muted);text-align:center;padding-bottom:4px}
+.vp .calendar-day{aspect-ratio:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;border-radius:11px;font-size:15px;font-variant-numeric:tabular-nums;background:none;padding:0;transition:background var(--t-fast)}
+.vp .calendar-day:hover:not(:disabled){background:var(--c-hairline)}
+.vp .calendar-day-today{box-shadow:inset 0 0 0 1.5px var(--c-border-strong);font-weight:600}
+.vp .calendar-day-selected,.vp .calendar-day-selected:hover:not(:disabled){background:var(--c-green);color:var(--c-green-on);font-weight:700}
+.vp .calendar-day:disabled{color:var(--c-border-strong);background:none;cursor:not-allowed}
+.vp .calendar{position:absolute;z-index:40;margin-top:6px;background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius);box-shadow:var(--shadow-pop);padding:var(--sp-2);width:312px}
+.vp .calendar-mini .calendar-grid{gap:2px}
+.vp .calendar-mini .calendar-day{font-size:13px;border-radius:9px}
+.vp .calendar-mini .calendar-nav{width:32px;height:32px;font-size:17px}
+.vp .calendar-mini .calendar-month{font-size:13.5px}
+.vp .sheet-scroll{overflow-y:auto;min-height:0;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--sp-3);padding-bottom:2px}
+.vp .sheet-foot{flex:none;display:flex;flex-direction:column;gap:var(--sp-2);padding-top:var(--sp-3);border-top:1px solid var(--c-hairline)}
+.vp .sheet-picked{margin:0;text-align:center;font-size:14px;font-weight:600;color:var(--c-text-muted)}
+.vp .time-block,.vp .kind-pick{display:flex;flex-direction:column;gap:var(--sp-2)}
+.vp .kind-pick{padding-bottom:var(--sp-4);border-bottom:1px solid var(--c-hairline)}
+.vp .time-exact{align-self:flex-start;width:auto;min-width:150px}
+@container vp (min-width:560px){.vp .sheet-date{max-width:460px;margin:0 auto;border-radius:var(--radius-xl)}.vp .sheet-backdrop:has(.sheet-date){align-items:center;padding:var(--sp-4)}}
+.vp .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--sp-4)}
+.vp .kpi{background:var(--c-bg);border:1px solid var(--c-hairline);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-card)}
+.vp .kpi-value{font-family:var(--font-display);font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}
+.vp .kpi-label{font-size:12.5px;color:var(--c-text-muted);margin-top:2px}
+.vp .funnel{display:grid;gap:10px}
+.vp .funnel-row{display:grid;grid-template-columns:150px 1fr 48px;align-items:center;gap:var(--sp-3);font-size:13.5px}
+.vp .funnel-track{height:26px;border-radius:8px;background:var(--c-hairline);overflow:hidden}
+.vp .funnel-fill{display:block;height:100%;background:var(--c-green);border-radius:8px;min-width:0}
+.vp .funnel-value{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.vp .settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--sp-4)}
+.vp .settings-card{display:grid;gap:4px;padding:18px;border-radius:var(--radius-lg);border:1px solid var(--c-hairline);background:var(--c-bg);box-shadow:var(--shadow-card);text-decoration:none;color:inherit;align-content:start}
+.vp .settings-card:hover{border-color:var(--c-border-strong)}
+.vp .settings-orig{font-size:12px;color:var(--c-text-muted)}
+.vp .code-cell{font-variant-numeric:tabular-nums;letter-spacing:.08em;font-weight:600}
+.vp .kalendar{display:grid;gap:var(--sp-4);max-width:720px}
+.vp .kalendar-sekce{display:grid;gap:var(--sp-3);align-content:start}
+.vp .kalendar-label{font-weight:600;font-size:14px;margin-bottom:calc(var(--sp-2) * -1)}
+.vp .kalendar-url{font-variant-numeric:tabular-nums;color:var(--c-text-muted);text-overflow:ellipsis}
+.vp .kalendar-akce{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+.vp .kalendar-akce>.btn,.vp .kalendar-hlavni{flex:1 1 200px}
+.vp .kalendar-navod{display:grid;gap:var(--sp-1)}
+.vp .kalendar-navod h3{margin:0}
+.vp .kalendar-navod ol{margin:0;padding-left:1.3em;display:grid;gap:2px}
+.vp .kalendar-novy{justify-self:start}
+.vp .kod-panel{display:grid;gap:var(--sp-4);max-width:560px}
+.vp .kod-form{display:grid;gap:var(--sp-4);align-content:start}
+.vp .kod-form .field-help{margin-bottom:2px}
+.vp .kod-ulozit{justify-self:start;min-width:220px}
+@container vp (max-width:640px){.vp .kod-ulozit{justify-self:stretch}}
+.vp .code-vlastni{font-weight:600;letter-spacing:normal;color:var(--c-text-muted)}
+.vp .meta-value-akce{display:inline-flex;align-items:center;gap:var(--sp-1)}
+.vp .sheet-link-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:var(--tap);padding:var(--sp-3) 0;border-bottom:1px solid var(--c-hairline);color:inherit;text-decoration:none}
+.vp .sheet-link-row .notif-time{display:block}
+.vp .sheet-link-chevron{color:var(--c-text-muted);font-size:20px;flex:none}
+.vp .sheet-subtitle{margin:var(--sp-4) 0 var(--sp-1)}
+.vp .sheet-odhlasit{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-4)}
+.vp .confirm-backdrop{position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;display:grid;place-items:center;padding:var(--sp-4);background:#0a100e66;animation:fade-in var(--t-med) both}
+.vp .confirm{width:100%;max-width:360px;display:grid;gap:var(--sp-3);padding:var(--sp-5);background:var(--c-bg);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop);text-align:left}
+.vp .confirm-title{margin:0;font-family:var(--font-display);font-size:20px;color:var(--c-ink)}
+.vp .confirm-text{margin:0;font-size:15px;color:var(--c-text)}
+.vp .confirm-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.vp .confirm-actions .btn{flex:1 1 120px}
+.vp .sheet-ucet{margin:0;font-size:12.5px;color:var(--c-text-muted);text-align:center;overflow-wrap:anywhere}
+@container vp (max-width:1023px){.vp .office{grid-template-columns:56px 1fr}.vp .rail{padding:var(--sp-4) 6px}.vp .rail-link{justify-content:center;padding:0}.vp .rail-link span:not(.rail-icon):not(.rail-badge){display:none}.vp .rail-logo,.vp .rail-user span{display:none}.vp .queues,.vp .kpi-grid{grid-template-columns:repeat(2,1fr)}.vp .detail-grid{grid-template-columns:1fr}.vp .panel{position:static}.vp .settings-grid{grid-template-columns:1fr}.vp .office-search{width:180px}}
+@container vp (max-width:640px){.vp .queues{grid-template-columns:1fr}.vp .phase-strip{flex-wrap:wrap}.vp .office-body{padding:var(--sp-4)}.vp .office-head{padding:var(--sp-3) var(--sp-4)}}
+@media(prefers-reduced-motion:reduce){.vp *,.vp *:before,.vp *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.vp .login-page{min-height:var(--vp-h);display:grid;place-items:center;padding:var(--sp-4);background:var(--c-page)}
+.vp .login-card{width:100%;max-width:380px;background:var(--c-bg);border:1px solid var(--c-hairline);border-radius:var(--radius-xl);box-shadow:var(--shadow-card);padding:var(--sp-6) var(--sp-5) var(--sp-5);display:grid;gap:var(--sp-2)}
+.vp .login-logo{display:flex;justify-content:center;margin:0 0 var(--sp-1)}
+.vp .login-subtitle{text-align:center;color:var(--c-text-muted);font-size:13.5px;margin:0 0 var(--sp-5)}
+.vp .login-code-input{text-align:center;font-size:30px;font-family:var(--font-display);letter-spacing:.32em;font-variant-numeric:tabular-nums;min-height:62px;padding-left:.32em}
+.vp .login-submit{margin-top:var(--sp-2)}
+.vp .login-hint{text-align:center;color:var(--c-text-muted);font-size:13.5px;margin:0}
+.vp .btn-ghost.order-delete{color:var(--c-error)}
+.vp .star-btn{width:44px;height:44px;min-height:44px;display:grid;place-items:center;border-radius:var(--radius-pill);background:none;color:var(--c-border-strong);padding:0;transition:color var(--t-fast),background var(--t-fast)}
+.vp .star-btn[aria-pressed=true]{color:var(--c-green-dark)}
+.vp .star-btn:active{background:var(--c-hairline)}
+.vp .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;color:var(--c-green-deep);background:none;vertical-align:middle}
+.vp .icon-btn:hover{background:var(--c-green-soft)}
+.vp .code-cell .btn{min-height:34px;padding:0 8px;vertical-align:middle}
+.vp-touch .code-cell .btn{min-height:44px}
+.vp .office-body>p,.vp .office-body .card-pad>p,.vp .office-subtitle,.vp .settings-orig,.vp .form-group>p,.vp .overlay-body>p,.vp .empty-state p{max-width:var(--measure)}
+.vp .card-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--col)),1fr));gap:10px;align-items:stretch}
+.vp .tech-head,.vp .tech-bar,.vp .tech-body,.vp .form-head{padding-inline:var(--gutter)}
+@container vp (min-width:760px){.vp .form-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 var(--sp-4);align-items:start}.vp .form-group-title,.vp .form-group>p,.vp .form-group .photo-grid,.vp .form-group .order-delete{grid-column:1 / -1}.vp .form-group .field:has(textarea){grid-column:1 / -1}.vp .definition-form .field:has(textarea) textarea{max-width:var(--measure)}}
+.vp .field-help{margin-top:2px;margin-bottom:2px}
+.vp .overlay-body{padding-inline:var(--gutter)}
+.vp .navod-sekce{max-width:1400px}
+.vp .overlay-body>p,.vp .navod-hits{max-width:var(--measure)}
+.vp .office-embed .tech-footer,.vp .office-embed .form-foot,.vp .office-embed .tech-nav{left:var(--rail-w)}
+.vp .office-embed .tech-nav{display:none}
+.vp .office-embed .tech{min-height:calc(var(--vp-h) - 1px)}
+@container vp (min-width:1700px){.vp .queue-col{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;align-content:start}.vp .queue-col-head,.vp .queue-col>p{grid-column:1 / -1}}
+@container vp (max-width:1199px){.vp .detail-grid{grid-template-columns:minmax(0,1fr)}.vp .panel{position:static}}
+.vp .table select.select{min-width:12ch}
+.vp .table .inline-edit{min-width:10ch}
+.vp .table-wrap{overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+.vp .notif{display:block;position:relative;min-height:0;height:auto;padding-left:32px}
+.vp .notif-dot{position:absolute;left:14px;top:19px;margin:0}
+.vp .notif-body,.vp .notif-event,.vp .notif-time{display:block}
+.vp .notif-text{overflow-wrap:anywhere}
+@container vp (min-width:760px){.vp .sheet-backdrop{align-items:center;justify-content:center}.vp .sheet{max-width:520px;border-radius:var(--radius-xl);max-height:calc(var(--vp-h) * 0.8)}.vp .sheet:before{display:none}}
+@container vp (max-width:700px){.vp .funnel-row{grid-template-columns:1fr auto;grid-template-areas:"label value" "track track";row-gap:4px}.vp .funnel-track{grid-area:track}}
+.vp .funnel{max-width:900px}
+@container vp (max-width:767px){.vp .office{grid-template-columns:1fr}.vp .rail{position:static;height:auto;width:100%;flex-direction:row;align-items:center;gap:var(--sp-1);padding:6px var(--sp-3);border-right:none;border-bottom:1px solid var(--c-hairline);overflow-x:auto;scrollbar-width:none}.vp .rail-logo{display:none}.vp .rail-nav{display:flex;flex-direction:row;gap:var(--sp-1);flex:1;min-width:0}.vp .rail-link{flex-direction:column;gap:2px;padding:4px 10px;font-size:11px;min-height:var(--tap);white-space:nowrap}.vp .rail-user{border-top:none;padding:0 0 0 var(--sp-2);margin-left:auto;flex:none}.vp .rail-user span{display:none}.vp .office-head{min-height:0;padding:var(--sp-3) var(--gutter);flex-wrap:wrap}.vp .office-search{width:100%;order:3}}
+.vp .rail{overflow:hidden}
+.vp .rail-user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vp .rail-user .link-btn{margin-left:auto;flex:none}
+@container vp (min-width:768px) and (max-width:1023px){.vp .rail-user{justify-content:center;padding-inline:0}.vp .rail-user .link-btn{margin-left:0;font-size:12px}}
+.vp .tech-nav-4{grid-template-columns:repeat(4,1fr)}
+.vp .bell{position:relative;overflow:visible}
+.vp .icon-btn,.vp .star-btn,.vp .sheet-close{min-height:44px;min-width:44px}
+.vp-touch .link-btn{min-height:44px;display:inline-flex;align-items:center}
+.vp .tech-body p,.vp .office-body p{max-width:var(--measure)}
+@container vp (min-width:768px) and (max-width:1023px){.vp .rail-label{display:none}.vp .rail-nav{min-width:0;overflow:hidden}.vp .rail-link{justify-content:center;padding-inline:0;min-width:0}}
+@container vp (max-width:1023px){.vp .rail-link{position:relative}.vp .rail-badge{position:absolute;top:2px;right:2px;margin:0;min-width:17px;height:17px;padding:0 4px;font-size:10.5px}}
+.vp .settings-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.vp .settings-row>.settings-col{flex:1 1 240px;min-width:0}
+.vp .settings-row>.switch{align-self:center}
+.vp .settings-sub{padding-left:20px;border-left:2px solid var(--c-hairline)}
+.vp .user-new{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.vp .user-new>.user-new-name{flex:1 1 240px;min-width:0}
+.vp .user-new>.user-new-role{flex:0 1 160px;min-width:0}
+.vp .user-new>.btn{flex:none;white-space:nowrap}
+.vp .tech-body>input[type=search],.vp .tech-body>.sheet-search{max-width:520px}
+@container vp (min-width:900px){.vp .tech-footer,.vp .form-foot{justify-content:flex-end;gap:var(--sp-4);align-items:center}.vp .tech-footer .btn,.vp .form-foot .btn{width:auto;min-width:220px;max-width:360px}.vp .form-foot .form-foot-note{margin-right:auto}.vp .tech-footer .btn-block{flex:none}}
+@container vp (min-width:900px){.vp .tech-nav{grid-template-columns:repeat(3,190px);justify-content:center}.vp .tech-nav-4{grid-template-columns:repeat(4,190px)}}
+.vp .notif-list{display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto}
+.vp .notif-list>.notif{flex:none}
+.vp .sheet{overflow-y:auto}
+@container vp (max-width:1199px){.vp .table .col-secondary{display:none}}
+.vp .table-wrap{position:relative;background:linear-gradient(to right,var(--c-bg) 30%,rgba(255,255,255,0)) left / 40px 100% no-repeat,linear-gradient(to left,var(--c-bg) 30%,rgba(255,255,255,0)) right / 40px 100% no-repeat,linear-gradient(to right,#0e151321,#fff0) left / 14px 100% no-repeat,linear-gradient(to left,#0e151321,#fff0) right / 14px 100% no-repeat;background-attachment:local,local,scroll,scroll}
+.vp .form-head{top:var(--tech-bar-h)}
+.vp .office-embed .tech-footer,.vp .office-embed .form-foot{left:var(--rail-w)}
+@container vp (max-width:1023px){.vp .office-embed .tech-footer,.vp .office-embed .form-foot{left:56px}}
+@container vp (max-width:767px){.vp .office-embed .tech-footer,.vp .office-embed .form-foot{left:0}}
+@container vp (max-width:767px){.vp .office>.rail{display:none}.vp .office-body{padding-bottom:calc(var(--nav-h) + 0px + var(--sp-5))}}
+.vp .card-list{--col: 340px}
+@container vp (min-width:768px){.vp .office .tech-nav{display:none}}
+.vp .dodani{display:grid;gap:var(--sp-2)}
+.vp .dodani-row{display:grid;grid-template-columns:minmax(80px,max-content) 1fr;align-items:center;gap:var(--sp-3)}
+.vp .dodani-nazev{font-size:14px;color:var(--c-ink)}
+.vp .dodani .calendar{top:100%;right:0}
+.vp .value-row-warning{margin:var(--sp-1) 0 var(--sp-3)}
+.vp .value-rows{
+  --akce: 3;
+}
+.vp .value-rows-2{
+  --akce: 2;
+}
+.vp .value-row-actions{
+  grid-template-columns: repeat(var(--akce), 44px);
+}
+.vp-mouse .value-row-actions{
+    grid-template-columns: repeat(var(--akce), 36px);
+  }
+.vp .nv-chybi{
+  color: var(--c-warn);
+}
+.vp .nv-nb{
+  white-space: nowrap;
+}
+.vp .value-row-input.nv-textarea{
+  min-height: 96px;
+  padding: 8px 10px;
+  line-height: 1.4;
+  resize: vertical;
+}
+.vp .value-rows .value-row.nv-radek-dlouhy{
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label actions"
+    "value value";
+  row-gap: 0;
+}
+.vp .nv-radek-dlouhy .value-row-value{
+  max-width: var(--measure);
+  padding-bottom: 10px;
+  white-space: pre-line;
+}
+.vp .nv-hlasky{
+  display: grid;
+  gap: 6px;
+}
+.vp .nv-hlaska{
+  
+  --nv-radek: 44px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 48px;
+  padding: 1px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.vp .nv-hlaska > svg{
+  flex: none;
+  margin-top: calc((var(--nv-radek) - 14px) / 2);
+}
+.vp .nv-hlaska-telo{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.vp .nv-hlaska-telo > span{
+  padding-block: calc((var(--nv-radek) - 1.35em) / 2);
+}
+.vp .nv-hlaska-chybi{
+  background: var(--c-warn-soft);
+  border-color: var(--c-tone-wait-br);
+  color: var(--c-warn);
+}
+.vp .nv-hlaska-klid{
+  background: var(--c-tone-idle-bg);
+  border-color: var(--c-tone-idle-br);
+  color: var(--c-tone-idle-fg);
+}
+.vp .nv-hlaska-zruseno{
+  background: var(--c-tone-dead-bg);
+  border-color: var(--c-tone-dead-br);
+  color: var(--c-tone-dead-fg);
+}
+.vp .nv-hlaska .blocking-go{
+  flex: none;
+}
+.vp .nv-osa{
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+.vp .nv-osa .step{
+  flex: none;
+  padding: 0;
+  white-space: nowrap;
+}
+.vp .nv-osa .step-active{
+  font-weight: 600;
+}
+.vp .nv-osa-cara{
+  flex: 1 1 12px;
+  min-width: 12px;
+  height: 1.5px;
+  margin: 0 12px;
+  background: var(--c-border-strong);
+}
+.vp .nv-osa-cara-hotova{
+  background: var(--c-green);
+}
+.vp .nv-osa .step-zruseno{
+  color: var(--c-tone-dead-fg);
+  font-weight: 600;
+}
+.vp .nv-osa .step-zruseno .step-mark{
+  background: var(--c-tone-dead-bg);
+  border-color: var(--c-tone-dead-br);
+  color: var(--c-tone-dead-fg);
+}
+@container vp (max-width:899px){.vp .nv-osa-cara{
+    margin: 0 8px;
+  }.vp .nv-osa .step{
+    gap: 7px;
+    font-size: 13.5px;
+  }}
+.vp .nv-dve{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+@container vp (min-width:1280px){.vp .nv-dve{
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }.vp .nv-dve .value-row{
+    grid-template-columns: minmax(88px, 116px) minmax(0, 1fr) auto;
+  }}
+.vp .nv-akce{
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: var(--sp-3) var(--gutter);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-top: 1px solid var(--c-hairline);
+}
+.vp .nv-akce .btn{
+  min-height: var(--tap);
+  min-width: 220px;
+}
+.vp .nv-akce .btn-ghost,.vp .nv-akce .btn-narrow{
+  min-width: 0;
+}
+.vp .nv-akce-text{
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+.vp .office-main{
+  min-height: var(--vp-h);
+}
+@container vp (min-width:1024px){.vp .toast-stack{
+    bottom: calc(var(--tap) + 3 * var(--sp-3));
+  }}
+.vp .nv-pocet{
+  margin-left: 8px;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.vp .nv-tab tr.nv-mistnost td{
+  height: 38px;
+  background: var(--c-sunken);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+.vp .nv-tab th.nv-cb,.vp .nv-tab td.nv-cb{
+  width: 44px;
+  padding: 0;
+}
+.vp .nv-cb label{
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.vp .nv-tab tr.nv-mistnost td.nv-cb label{
+  height: 38px;
+}
+.vp .nv-cb input{
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border-radius: 5px;
+  accent-color: var(--c-green-dark);
+  cursor: pointer;
+}
+.vp .nv-tab tr.nv-vybrano td{
+  background: var(--c-green-soft);
+}
+.vp .nv-tab td.nv-datum{
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.vp .nv-tab td.nv-produkt{
+  min-width: 220px;
+  width: 34%;
+}
+.vp .nv-tab .nv-c-rozmery{
+  width: 150px;
+  text-align: right;
+  white-space: nowrap;
+}
+.vp .nv-tab th.nv-datum,.vp .nv-tab td.nv-datum{
+  width: 170px;
+  padding-left: 28px;
+}
+.vp .nv-th-akce{
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+@container vp (max-width:1279px){.vp .nv-tab td.nv-produkt{
+    width: 42%;
+  }.vp .nv-tab .nv-c-rozmery{
+    width: 112px;
+  }.vp .nv-tab th.nv-datum,.vp .nv-tab td.nv-datum{
+    width: 132px;
+    padding-left: 14px;
+  }}
+.vp .item-row .card-title,.vp .item-row .card-sub{
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.vp .nv-servis{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+.vp .nv-servis > :last-child{
+  margin-left: auto;
+}
+.vp .btn-ghost.nv-smazat{
+  color: var(--c-text-muted);
+  font-weight: 500;
+}
+.vp .nv-soubor{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--c-hairline);
+  border-radius: 0;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+}
+.vp .nv-soubor:last-child{
+  border-bottom: none;
+}
+.vp .nv-soubor small{
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--c-text-muted);
+}
+.vp .nv-sheet-pozn{
+  font-size: 13.5px;
+  color: var(--c-text-muted);
+  margin: 0 0 var(--sp-3);
+}
+
+</style>
+
+<div class="st-obal">
+
+<header class="st-text">
+  <p class="st-nad">Anse · návrh D02 · issue #14 · 8. 12. 2026</p>
+  <h1>Detail zakázky</h1>
+  <p class="st-uvod">Všechny údaje zakázky jsou <strong>řádky s tužkou</strong>, stejně jako dnes u zákazníka. Na PC stojí karty Zakázka a Zákazník vedle sebe, na telefonu pod sebou. <strong>Stav je na obrazovce jednou</strong> a upozornění jsou nad obsahem, od toho, co brání posunu, po informace. <strong>Hlavní krok je dole v liště</strong> jako na telefonu a zelený je jen tehdy, když zakázka čeká na toho, kdo se dívá. Pravý panel mizí.</p>
+  <nav class="st-skok" aria-label="Části návrhu">
+    <a href="#nahled">Náhled</a>
+    <a href="#proc">Proč takhle</a>
+    <a href="#otazky">4 otázky ano/ne</a>
+    <a href="#stavba">Stavba</a>
+    <a href="#dnes">Dnešní appka</a>
+  </nav>
+</header>
+
+<section class="st-nahled" id="nahled" aria-label="Náhled návrhu">
+  <div class="ov" id="nv-ovladani"></div>
+  <div class="st-popisek"><span id="nv-popisek"></span><button type="button" id="nv-zoom" hidden>Zvětšit</button></div>
+  <div id="nv-scena"><div id="nv-ram-obal"><div id="nv-ram" class="vp"><div id="nv-obsah" class="vp-scroll"></div></div></div></div>
+  <p class="st-muted st-maly" style="max-width:74ch;margin:0 auto;text-align:center">Náhled je klikací a kreslí ho styly appky. Tužka upraví údaj, čip v upozornění tě dovede na místo, tlačítko dole posune zakázku dál. Data jsou smyšlená.</p>
+</section>
+
+<section class="st-text" id="proc">
+  <h2>Proč takhle</h2>
+  <p>Nejdřív jsem sepsal, co kdo na detailu dělá. Pak jsem zkusil čtyři různá rozvržení a jedno vybral. Níž je odpověď na každou tvoji připomínku, směry, které prohrály, a ústupky.</p>
+
+  <h3>Co kdo na detailu dělá</h3>
+  <div class="st-tab-obal"><table class="st-tab st-tab-sklad">
+    <thead><tr><th>Fáze</th><th>Kancelář</th><th>Technik</th></tr></thead>
+    <tbody>
+      <tr><td class="st-cislo">K zaměření</td><td data-l="Kancelář">Přidělí technika, domluví termín, opraví údaj. Někdy měří sama.</td><td data-l="Technik">Volá, jede, doplní zákazníka, zadá položky a cenu práce, odešle.</td></tr>
+      <tr><td class="st-cislo">K nacenění</td><td data-l="Kancelář">Přepíše položky dodavateli, zadá cenu a termíny dodání, vybere, kdo montuje, objedná.</td><td data-l="Technik">Čeká.</td></tr>
+      <tr><td class="st-cislo">K montáži</td><td data-l="Kancelář">Hlídá dodání. Když se posune, změní termín.</td><td data-l="Technik">Domluví montáž, namontuje, nechá podepsat.</td></tr>
+      <tr><td class="st-cislo">K fakturaci, Hotovo</td><td data-l="Kancelář">Zapíše číslo faktury, uzavře, stáhne montážní list.</td><td data-l="Technik">Nic.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Z toho plyne: kancelář potřebuje <strong>termíny, ceny a co chybí</strong> na jednom místě v každé fázi. Technik potřebuje <strong>zavolat, dojet a vidět termín</strong>. Oba mění jednotlivé údaje, ne celé formuláře.</p>
+
+  <h3>Tvoje připomínky a jak jsou vyřešené</h3>
+  <div class="st-tab-obal"><table class="st-tab st-tab-sklad">
+    <thead><tr><th>#</th><th>Řekl jsi</th><th>V návrhu</th><th></th></tr></thead>
+    <tbody>
+      <tr><td class="st-cislo">1</td><td><q>Návrhy jsou neadekvátně velké, telefon širší než obrazovka.</q></td><td>Náhled je jeden a ve skutečné velikosti. Když se nevejde, zmenší se celý a napíše, o kolik. Stránka nikdy není širší než obrazovka.</td><td></td></tr>
+      <tr><td class="st-cislo">2</td><td><q>Na telefonu je zbytečné dělení do dlaždic.</q></td><td>Řádky pod sebou. Dlaždice nejsou ani na PC.</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"technik-tel","faze":"k_zamereni","varianta":"zamereno"}'>Ukaž</button></td></tr>
+      <tr><td class="st-cislo">3</td><td><q>Tag stavu dvakrát.</q></td><td>Stav je jednou. Na PC ho nese osa kroků, na telefonu odznak v horní liště. V kartách ani u jména není.</td><td></td></tr>
+      <tr><td class="st-cislo">4</td><td><q>Velké CTA vpravo, hlavní obsah je vlevo. Proč CTA?</q></td><td>Hlavní krok je dole vlevo pod obsahem, stejně jako patka na telefonu. Zelený je jen tehdy, když zakázka čeká na toho, kdo se dívá. Jinak je to obyčejné bílé tlačítko. <strong>Proč dole a ne nahoře:</strong> nahoře by ho u 40 položek obsah odroloval. Lišta drží u spodního okraje okna, takže je krok vidět pořád.</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"spolecny"}'>Ukaž</button> <button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"prazdne","nejhorsi":true}'>Ukaž u 40 položek</button></td></tr>
+      <tr><td class="st-cislo">5</td><td><q>Hláška v tagu, celé to poskočí. Má být nad tím.</q></td><td>Upozornění jsou nad obsahem, mimo stav i karty. Řádek má 48 px a ikona sedí vždy na prvním řádku. Co chybí, jsou čipy v jednom řádku. Po doplnění posledního údaje řádek nezmizí, změní se na „Nic nechybí.“</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"prazdne"}'>Ukaž</button></td></tr>
+      <tr><td class="st-cislo">6</td><td><q>Smaž clutter „bez čísla, 14 položek“.</q></td><td>Pryč. Počet položek je jen u nadpisu Položky. Číslo zakázky se neukazuje, dnes ho ani nejde zadat.</td><td></td></tr>
+      <tr><td class="st-cislo">7</td><td><q>Proč není čas i datum na jednom řádku?</q></td><td>Jeden tvar všude: „9. 12. 2026, 9:30“. Datum s časem se nerozdělí ani na 320 px. Rozsah dvou dat se tam zlomí jen za pomlčkou.</td><td></td></tr>
+      <tr><td class="st-cislo">8</td><td><q>Každá dlaždice má pod sebou text.</q></td><td>Žádné podtexty. Prázdný údaj je „—“. Co brání posunu, je oranžové „nezadáno“, a jen pro toho, kdo to má doplnit. Pryč jsou i vysvětlivky pod Fotkami a Položkami.</td><td></td></tr>
+      <tr><td class="st-cislo">9</td><td><q>Na tahu změníme na Čeká na.</q></td><td>V návrhu je jen „Čeká na technika.“ a „Čeká na kancelář.“</td><td></td></tr>
+      <tr><td class="st-cislo">10</td><td><q>Nejsi technik: bez jmen, šedivě, ať se dobře stackují.</q></td><td>„Nejsi technik této zakázky.“ Šedý řádek bez jmen. Tři hlášky najednou drží stejnou výšku a pořadí.</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_zamereni","varianta":"pred"}'>Ukaž</button></td></tr>
+      <tr><td class="st-cislo">11</td><td><q>Chybí mi, jak upravovat. Řádky byly lepší.</q></td><td>Každý údaj, který jde změnit, má tužku na konci řádku. Datum otevře kalendář, technik výběr lidí, cena a poznámka se píšou přímo v řádku. <strong>Řádek bez tužky není zapomenutý.</strong> Je to údaj, který se v té fázi nemění: proběhlé zaměření, podpis, montáž před objednáním. Technik navíc nemění termín dodání a přidělení.</td><td></td></tr>
+      <tr><td class="st-cislo">12</td><td><q>Přehledný layout, souhrn jako v CRM, decentně.</q></td><td>Souhrn je karta Zakázka: termíny, lidé, ceny a poznámka vždy ve stejném pořadí na stejném místě. Zákazník, položky a fotky zůstávají, jak je znají.</td><td></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Proč se na telefonu řádky rozpadly</h3>
+  <div class="st-dukaz">
+    <figure><img src="snimky/karta-zakazka-dnes.png" alt="Karta Zakázka v dnešní appce na telefonu: ikona kalendáře sedí uprostřed řádku, texty se lámou" width="358" height="470"><figcaption>Dnes · telefon 390 px</figcaption></figure>
+    <figure><img src="snimky/karta-zakazka-navrh.png" alt="Karta Zakázka v návrhu na telefonu: řádky vyplní kartu, ikony jsou u pravého okraje" width="358" height="470"><figcaption>Návrh · telefon 390 px</figcaption></figure>
+    <div>
+      <p><strong>Příčina je v appce, ne jen v návrhu.</strong> Každý řádek má dnes tři pevná místa pro ikony po 44 px, i když jich potřebuje míň. Na telefonu 390 px to z 324 px řádku ukrojí 132 px. Hodnotě zbude 180 px, na 320 px jen 110.</p>
+      <p>Karta Zakázka má nejvýš dvě akce. Třetina řádku je proto prázdná, text se láme a kalendář sedí na prvním místě, 88 px od kraje. Včerejší návrh to zhoršil: prázdná místa vynechal, takže osamocená ikona skočila úplně doleva.</p>
+      <p><strong>Oprava má dvě pravidla.</strong> Počet míst pro ikony určuje karta: Zakázka má dva (kalendář, tužka), Zákazník tři na PC a dva na telefonu. A akce se řadí od pravého kraje: tužka je vždy poslední, prázdné místo je jen vlevo. Hodnota má na 390 px 224 px místo 180.</p>
+    </div>
+  </div>
+
+  <h3>Čtyři směry a proč vyhrál první</h3>
+  <div class="st-smery">
+    <article class="st-smer st-smer-vybrany">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Skica: upozornění, osa, dvě karty s řádky, tabulka, lišta dole">
+        <rect x="0" y="0" width="28" height="150" fill="#fff"/><rect x="28" y="0" width="212" height="14" fill="#fff"/>
+        <rect x="36" y="20" width="196" height="8" rx="3" fill="#fff3dd" stroke="#f2e0bd"/>
+        <path d="M40 36h188" stroke="#c9d4d1"/><circle cx="42" cy="36" r="3" fill="#0dc28b"/><circle cx="88" cy="36" r="3" fill="#0f1a17"/><circle cx="134" cy="36" r="3" fill="#fff" stroke="#c9d4d1"/><circle cx="180" cy="36" r="3" fill="#fff" stroke="#c9d4d1"/><circle cx="226" cy="36" r="3" fill="#fff" stroke="#c9d4d1"/>
+        <rect x="36" y="44" width="92" height="50" rx="4" fill="#fff" stroke="#e4eae8"/><rect x="134" y="44" width="98" height="50" rx="4" fill="#fff" stroke="#e4eae8"/>
+        <g stroke="#e4eae8"><path d="M40 54h84M40 62h84M40 70h84M40 78h84M40 86h84M138 54h90M138 62h90M138 70h90M138 78h90M138 86h90"/></g>
+        <g fill="#077a58"><circle cx="121" cy="50" r="1.6"/><circle cx="121" cy="58" r="1.6"/><circle cx="121" cy="66" r="1.6"/><circle cx="121" cy="74" r="1.6"/><circle cx="121" cy="82" r="1.6"/><circle cx="121" cy="90" r="1.6"/><circle cx="225" cy="50" r="1.6"/><circle cx="225" cy="58" r="1.6"/><circle cx="225" cy="66" r="1.6"/><circle cx="225" cy="74" r="1.6"/><circle cx="225" cy="82" r="1.6"/><circle cx="225" cy="90" r="1.6"/></g>
+        <rect x="36" y="100" width="196" height="30" rx="4" fill="#fff" stroke="#e4eae8"/><g stroke="#e4eae8"><path d="M36 108h196M36 115h196M36 122h196"/></g>
+        <rect x="28" y="136" width="212" height="14" fill="#fff" stroke="#e4eae8"/><rect x="36" y="139" width="46" height="8" rx="4" fill="#0dc28b"/>
+      </svg>
+      <span class="st-stitek">Vybráno</span>
+      <h3>A · Řádky všude, krok dole</h3>
+      <p>Dvě karty řádků, osa stavu, upozornění nahoře, lišta s hlavním krokem dole. Stejné karty na PC i telefonu.</p>
+    </article>
+    <article class="st-smer">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Skica: přehledový pruh nahoře, pod ním řádky a pravý panel">
+        <rect x="0" y="0" width="28" height="150" fill="#fff"/><rect x="28" y="0" width="212" height="14" fill="#fff"/>
+        <rect x="36" y="20" width="196" height="22" rx="4" fill="#fff" stroke="#e4eae8"/><g stroke="#e4eae8"><path d="M69 20v22M102 20v22M135 20v22M168 20v22M201 20v22"/></g>
+        <g fill="#c9d4d1"><rect x="40" y="26" width="18" height="3"/><rect x="73" y="26" width="18" height="3"/><rect x="106" y="26" width="18" height="3"/><rect x="139" y="26" width="18" height="3"/><rect x="172" y="26" width="18" height="3"/><rect x="205" y="26" width="18" height="3"/></g>
+        <g fill="#5b6663"><rect x="40" y="33" width="24" height="4"/><rect x="73" y="33" width="20" height="4"/><rect x="106" y="33" width="22" height="4"/><rect x="139" y="33" width="24" height="4"/><rect x="172" y="33" width="16" height="4"/><rect x="205" y="33" width="20" height="4"/></g>
+        <rect x="36" y="48" width="196" height="50" rx="4" fill="#fff" stroke="#e4eae8"/>
+        <g stroke="#e4eae8"><path d="M40 58h188M40 66h188M40 74h188M40 82h188M40 90h188"/></g>
+        <g fill="#077a58"><circle cx="225" cy="54" r="1.6"/><circle cx="225" cy="62" r="1.6"/><circle cx="225" cy="70" r="1.6"/><circle cx="225" cy="78" r="1.6"/><circle cx="225" cy="86" r="1.6"/></g>
+        <rect x="36" y="104" width="196" height="40" rx="4" fill="#fff" stroke="#e4eae8"/><g stroke="#e4eae8"><path d="M36 114h196M36 124h196M36 134h196"/></g>
+      </svg>
+      <span class="st-stitek st-stitek-ne">Prohrál</span>
+      <h3>B · Přehledový pruh a řádky</h3>
+      <p>Nahoře pruh s termíny a cenami, pod ním řádky na úpravu. Najdeš rychle, ale <strong>každý údaj je na obrazovce dvakrát</strong>, nebo pruh nejde upravit. Na telefon se šest hodnot vedle sebe nevejde.</p>
+    </article>
+    <article class="st-smer">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Skica: mřížka šesti dlaždic s tužkou, pod ní tabulka">
+        <rect x="0" y="0" width="28" height="150" fill="#fff"/><rect x="28" y="0" width="212" height="14" fill="#fff"/>
+        <g fill="#fff" stroke="#e4eae8"><rect x="36" y="20" width="62" height="34" rx="4"/><rect x="103" y="20" width="62" height="34" rx="4"/><rect x="170" y="20" width="62" height="34" rx="4"/><rect x="36" y="59" width="62" height="34" rx="4"/><rect x="103" y="59" width="62" height="46" rx="4"/><rect x="170" y="59" width="62" height="34" rx="4"/></g>
+        <g fill="#c9d4d1"><rect x="41" y="26" width="20" height="3"/><rect x="108" y="26" width="20" height="3"/><rect x="175" y="26" width="20" height="3"/><rect x="41" y="65" width="20" height="3"/><rect x="108" y="65" width="20" height="3"/><rect x="175" y="65" width="20" height="3"/></g>
+        <g fill="#5b6663"><rect x="41" y="35" width="34" height="5"/><rect x="108" y="35" width="28" height="5"/><rect x="175" y="35" width="30" height="5"/><rect x="41" y="74" width="30" height="5"/><rect x="108" y="74" width="46" height="5"/><rect x="108" y="83" width="38" height="5"/><rect x="108" y="92" width="24" height="5"/><rect x="175" y="74" width="26" height="5"/></g>
+        <g fill="#077a58"><circle cx="92" cy="27" r="1.8"/><circle cx="159" cy="27" r="1.8"/><circle cx="226" cy="27" r="1.8"/><circle cx="92" cy="66" r="1.8"/><circle cx="159" cy="66" r="1.8"/><circle cx="226" cy="66" r="1.8"/></g>
+        <rect x="36" y="112" width="196" height="32" rx="4" fill="#fff" stroke="#e4eae8"/><g stroke="#e4eae8"><path d="M36 122h196M36 132h196"/></g>
+      </svg>
+      <span class="st-stitek st-stitek-ne">Prohrál</span>
+      <h3>C · Upravitelné dlaždice</h3>
+      <p>Mřížka dlaždic, každá s tužkou. Dva technici nebo rozsah dat se zalomí a <strong>dlaždice jsou různě vysoké</strong>. Telefon by stejně musel mít řádky, takže dvě různé appky. Nový prvek vedle řádků, které už fungují.</p>
+    </article>
+    <article class="st-smer">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Skica: velká karta aktuální fáze s poli a tlačítkem, pod ní sbalené sekce">
+        <rect x="0" y="0" width="28" height="150" fill="#fff"/><rect x="28" y="0" width="212" height="14" fill="#fff"/>
+        <rect x="36" y="20" width="196" height="64" rx="4" fill="#fff" stroke="#0dc28b"/>
+        <rect x="42" y="26" width="46" height="5" fill="#0e1513"/>
+        <g fill="#fff" stroke="#c9d4d1"><rect x="42" y="38" width="56" height="12" rx="3"/><rect x="104" y="38" width="56" height="12" rx="3"/><rect x="166" y="38" width="60" height="12" rx="3"/></g>
+        <rect x="42" y="62" width="64" height="12" rx="6" fill="#0dc28b"/>
+        <g fill="#fff" stroke="#e4eae8"><rect x="36" y="90" width="196" height="14" rx="4"/><rect x="36" y="108" width="196" height="14" rx="4"/><rect x="36" y="126" width="196" height="14" rx="4"/></g>
+        <g fill="#c9d4d1"><rect x="42" y="95" width="40" height="4"/><rect x="42" y="113" width="34" height="4"/><rect x="42" y="131" width="30" height="4"/></g>
+        <g fill="none" stroke="#5b6663" stroke-linecap="round"><path d="M222 95l3 3 3-3M222 113l3 3 3-3M222 131l3 3 3-3"/></g>
+      </svg>
+      <span class="st-stitek st-stitek-ne">Prohrál</span>
+      <h3>D · Pracovní list fáze</h3>
+      <p>Nahoře jen to, co se dělá teď, zbytek sbalený. Rychlé pro jednu fázi, ale <strong>obsah se s každou fází přeskládá</strong> a údaj mimo fázi (opravit telefon, termín) se musí hledat.</p>
+    </article>
+  </div>
+
+  <div class="st-tab-obal"><table class="st-tab st-tab-siroka">
+    <thead><tr><th>Kritérium</th><th>A · Řádky</th><th>B · Pruh</th><th>C · Dlaždice</th><th>D · List fáze</th><th>Dnes</th></tr></thead>
+    <tbody>
+      <tr><td>Kancelář rychle najde termín, cenu a co chybí</td><td class="st-ano">ano</td><td class="st-ano">ano</td><td class="st-ano">ano</td><td class="st-ne">jen k fázi</td><td class="st-ne">ne, cena je jen v jedné fázi</td></tr>
+      <tr><td>Každý údaj jde upravit na místě a je vidět jak</td><td class="st-ano">ano</td><td class="st-ne">ne, nebo dvakrát</td><td>ano, tužky jsou rozházené</td><td class="st-ne">jen k fázi</td><td class="st-ne">zčásti</td></tr>
+      <tr><td>1 i 40 položek</td><td class="st-ano">ano, krok je pořád vidět</td><td>ano</td><td>ano</td><td>ano</td><td class="st-ne">pod 1200 px je krok až pod položkami</td></tr>
+      <tr><td>Vzory, které appka už má</td><td class="st-ano">řádek, sheet, patka</td><td class="st-ne">nový pruh</td><td class="st-ne">nová dlaždice</td><td class="st-ne">nová karta</td><td>ano</td></tr>
+      <tr><td>Telefon a PC jako jedna appka</td><td class="st-ano">stejné karty</td><td class="st-ne">pruh se nevejde</td><td class="st-ne">dva jazyky</td><td>ano</td><td class="st-ne">panel jen na PC</td></tr>
+      <tr><td>Nic neposkakuje při změně stavu</td><td class="st-ano">řádky stojí</td><td>hodnoty mění šířku</td><td class="st-ne">výška dlaždic</td><td class="st-ne">přeskládá se</td><td class="st-ne">panel se mění s fází</td></tr>
+    </tbody>
+  </table></div>
+  <p>Koordinátor tipoval směr A. Ověřil jsem ho proti ostatním a přidal to, co mu chybělo: <strong>lištu s krokem dole</strong>. Bez ní by po zrušení pravého panelu u 40 položek zmizel hlavní krok z obrazovky.</p>
+
+  <h3>Jak upozornění nerozhodí stránku</h3>
+  <ul>
+    <li><strong>Jedna hláška na druh.</strong> Co chybí, je jeden řádek s čipy. Doplnění údaje ubere čip, ne řádek.</li>
+    <li><strong>Stejná výška.</strong> Každý řádek má 48 px. Posun je vždy násobek jedné výšky.</li>
+    <li><strong>Poslední doplněný údaj nic neposune.</strong> Řádek „Chybí“ se změní na „Nic nechybí.“ a zůstane do odchodu ze stránky.</li>
+    <li><strong>Pořadí je pevné:</strong> co brání posunu, na koho se čeká, informace.</li>
+  </ul>
+  <p><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_zamereni","varianta":"pred"}'>Ukaž tři hlášky</button> <button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"spolecny"}'>Ukaž stav bez hlášky</button></p>
+  <p>Výjimka je úzký telefon: tři čipy se do jednoho řádku nevejdou a zalomí se na dva. Důvod zrušení má tolik řádků, kolik má textu. Ikona i tak zůstává na prvním řádku.</p>
+  <p>Tři hlášky pod sebou jsou nejhorší běžný případ: něco chybí, čeká se na technika a kancelář není přidělená. „Čeká na technika.“ říká, kdo má jednat. „Nejsi technik této zakázky.“ říká, že kancelář jedná za něj.</p>
+
+  <h3>Vědomé ústupky</h3>
+  <ul>
+    <li><strong>Typ se mění tužkou</strong>, ne dvěma čipy v řádku. Je to o klik víc, ale všechny řádky jsou stejně vysoké. Typ se mění zřídka.</li>
+    <li><strong>Krok v liště opakuje, co říká čip nahoře.</strong> Je to záměr. Čip je u horního okraje a u 40 položek odroluje. Lišta je vidět pořád a vede na stejné místo.</li>
+    <li><strong>Termín dodání má na PC tři vstupy:</strong> tužka v řádku Termín dodání a tužka u sloupce Dodání nastaví všechny položky, zaškrtnutí položek nebo místností jen vybrané. Sheet řekne, kolika položek se termín týká.</li>
+    <li><strong>Na telefonu jde zadat jen společný termín dodání.</strong> Rozdělení po položkách je práce se 40 řádky a patří na PC. Telefon rozdílné termíny ukáže u položek a napíše, u kterých chybí.</li>
+    <li><strong>Na telefonu je Zákazník nad Zakázkou</strong>, jako dnes. Technik z té karty volá a naviguje. Na PC jsou obě karty vidět hned vedle sebe.</li>
+    <li><strong>„Podepsat“ zůstává tmavé jako dnes.</strong> Appka tak značí kroky procesu. Zvýrazní se až v den montáže, do té doby je bílé.</li>
+    <li><strong>Smazání je šedé „Smazat…“</strong> na opačném konci než Zrušit a ptá se dvakrát. Zrušení se ptá na důvod v sheetu. Smazat jde jen na PC, jako dnes.</li>
+    <li><strong>Ikony v řádcích mají 44 px jako dnes</strong>, ne 48 px. Řádky a tlačítka mají aspoň 48 px, čipy v hláškách 44 px. Větší ikony by hodnotě na telefonu vzaly dalších 8 px.</li>
+    <li><strong>Na telefonu u zákazníka není ikona Kopírovat.</strong> Třetí ikona by vzala hodnotě 44 px a e-mail s adresou by se lámaly. Zavolat, napsat a navigovat zůstává, text jde zkopírovat podržením prstu.</li>
+    <li><strong>Osa kroků je jen na PC.</strong> Telefon má odznak v horní liště jako dnes.</li>
+    <li><strong>Pod 1280 px jsou karty pod sebou.</strong> Vedle sebe by se e-mail a adresa lámaly.</li>
+    <li><strong>Podklady pro dodavatele jsou o klik dál:</strong> jedno tlačítko u Položek otevře seznam souborů. Poznámka o neověřených sloupcích se ukáže po stažení.</li>
+    <li><strong>Pryč jsou tlačítka, která nic nedělala:</strong> „Import z Nevy“ a v patce technika „Čeká na kancelář“, „✓ Hotovo“, „Montážní list“. Místo nich je hláška, nebo nic.</li>
+    <li><strong>Fakturační adresa</strong> píše „stejná jako montážní“ místo druhé kopie adresy s podtextem.</li>
+    <li><strong>Jméno a adresa jsou v hlavičce i v kartě Zákazník.</strong> Hlavička je název stránky a při posunu zůstává nahoře, v kartě se údaj upravuje. Je to tak i dnes.</li>
+    <li><strong>Číslo zakázky</strong> v návrhu není. Pole v databázi je a exporty ho tisknou, ale v appce ho nejde zadat. Je to samostatná drobnost mimo tenhle návrh.</li>
+  </ul>
+
+  <h3>Co jsem ověřil</h3>
+    <ul>
+    <li><strong>344 kombinací, 0 chyb.</strong> 15 stavů × běžná a nejhorší data × 3 pohledy (kancelář na PC, kancelář na telefonu, technik na telefonu) × 4 šířky: telefon 320, 360, 390 a 430 px, PC 1024, 1280, 1440 a 1920 px. Technik nemá dva stavy, ve kterých není přidělený.</li>
+    <li><strong>U každé kombinace se měří:</strong> řádek vyplní kartu, ikony jsou u pravého okraje a žádná nevisí, ikona hlášky sedí na prvním řádku, datum ani částka se nerozdělí, název položky se neořízne, nic nepřetéká z rámečku, dotykové cíle mají aspoň 44 px, pole mají písmo 16 px, karty vedle sebe jsou stejně vysoké, v textech není „na tahu“.</li>
+    <li><strong>Snímky jsem prošel očima,</strong> ne jen čísla. Tak jsem našel rozsah dat zalomený na tři řádky a poznámku na deset řádků v úzké kartě. Obojí je opravené a hlídá to kontrola.</li>
+    <li><strong>Dvě nezávislé kontroly</strong> (proti zadání a přísná kontrola UI) a koordinátor. Po nich je opravené: zrušení v sheetu a šedé „Smazat…“, ikona hlášky na prvním řádku, „Nic nechybí.“ i když kancelář jedná za technika, oranžové „nezadáno“ jen pro toho, kdo údaj doplňuje, neoříznuté názvy položek na telefonu, přesný čas a volby po týdnech v kalendáři, stavy „Bez technika“ a „Den montáže“, sloupce tabulky na 1024 px.</li>
+    <li><strong>Styly jsou z appky.</strong> Náhled kreslí CSS z <code>vite build</code>. Skutečný DOM appky dal v rámečku náhledu stejnou geometrii jako appka ve všech devíti šířkách.</li>
+    <li><strong>Proklikáno 60 kroků:</strong> cena, společný termín, termín všem 40 položkám, výběr položek a místnosti, dva technici, typ, poznámka, zrušení s důvodem, smazání na dva kliky, přesný čas zaměření, den montáže, zakázka bez technika, telefon technika i kanceláře. Lišta na PC i patka na telefonu drží u spodního okraje okna.</li>
+    <li><strong>Tahle stránka na telefonu 360 a 390 px:</strong> není širší než obrazovka, náhled telefonu je ve skutečné velikosti.</li>
+    <li><strong>Publikovaná verze:</strong> stáhl jsem ji zpět a je shodná se zdrojem v repu. Tentýž soubor jsem otevřel v prohlížeči artifactů na šířce 1200 a 390 px: bez chyb v konzoli, přepínače i „Ukaž“ fungují.</li>
+    <li><strong>Co ověřené není:</strong> skutečný iPhone a Android. Všechno běželo v Chromiu se simulovanou šířkou.</li>
+  </ul>
+
+</section>
+
+<section class="st-text" id="otazky">
+  <h2>4 otázky ano/ne</h2>
+  <p>Stačí odpovědět „vše podle doporučení“, nebo vypsat výjimky. Všechno ostatní jsem rozhodl a obhájil výš.</p>
+  <div class="st-otazky">
+    <div class="st-otazka"><h3>1. Poznámku k zakázce vidí a upravuje technik i kancelář, jedno společné pole?</h3><p>Technik ji potřebuje na místě („zvonek nefunguje“). Kancelář pak do ní nesmí psát nic, co technik nemá vidět, třeba marži.</p><span class="st-doporuceni">Doporučuji ano</span></div>
+    <div class="st-otazka"><h3>2. Cenu zakázky půjde opravit i po Objednáno, až do Hotovo?</h3><p>Dnes po objednání není ani vidět. Server ji přijímá v každé fázi a technikovi ji neposílá. Změna se zapíše do historie zakázky.</p><span class="st-doporuceni">Doporučuji ano</span></div>
+    <div class="st-otazka"><h3>3. Kancelář na telefonu smí nacenit, objednat a uzavřít?</h3><p>Dnes to jde jen na PC. V návrhu je to stejná karta a stejná patka, takže to vyjde skoro zadarmo. Marek jezdí měřit a telefon má u sebe.</p><span class="st-doporuceni">Doporučuji ano</span></div>
+    <div class="st-otazka"><h3>4. „Pohled technika“ na PC nestavět?</h3><p>Kancelář udělá kroky technika přímo v detailu: termín zaměření a montáže tužkou, položky v tabulce, odeslání a podpis tlačítkem dole. Druhý pohled na tutéž zakázku by byl druhá cesta k téže věci.</p><span class="st-doporuceni">Doporučuji ano, nestavět</span></div>
+  </div>
+</section>
+
+<section class="st-text" id="stavba">
+  <h2>Stavba ve třech krocích</h2>
+  <p>Nahrazuje řez z D01. Issue #11 až #13 se přepíšou podle tabulky. Každý krok jde sám do produkce.</p>
+  <div class="st-tab-obal"><table class="st-tab st-tab-sklad">
+    <thead><tr><th>Kód</th><th>Co vznikne</th><th>Migrace</th><th>Závisí na</th></tr></thead>
+    <tbody>
+      <tr><td class="st-cislo">S06</td><td><strong>Rozvržení detailu.</strong> Karta Zakázka z řádků (cena zakázky, poznámka, číslo faktury), místa pro ikony podle karty, upozornění, osa, lišta dole na PC, konec pravého panelu. Jeden tvar data. Typ a termíny přes sheet. Zrušení s důvodem v sheetu, šedé „Smazat…“. Telefon: stejná karta, bez mrtvých tlačítek, názvy položek se neořezávají.</td><td data-l="Migrace">žádná</td><td data-l="Závisí na">schválení D02</td></tr>
+      <tr><td class="st-cislo">S07</td><td><strong>Kancelář dělá kroky technika, i z telefonu.</strong> Termín zaměření a montáže, odeslání k nacenění, podpis. Hláška „Nejsi technik této zakázky.“ Na telefonu nacenění, objednání a uzavření (otázka 3).</td><td data-l="Migrace">žádná</td><td data-l="Závisí na">S06</td></tr>
+      <tr><td class="st-cislo">S08</td><td><strong>Termín dodání po položkách.</strong> Sloupec u položky, převod z termínů po dodavatelích, výběr položek a místností, společný termín tužkou v řádku Termín dodání a u sloupce Dodání, blokace „Termín dodání u N položek“, změna v K montáži se zprávou.</td><td data-l="Migrace">020</td><td data-l="Závisí na">S06</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>S06</strong> nemění server, jen <code>ValueRow</code>, obě stránky detailu a styly. Nové styly jsou hotové v <code>zdroj/navrh.css</code> a psané jako pro appku.</li>
+    <li><strong>S07</strong> ověří testem, že server kroky kanceláři dovolí a zprávu dostane přidělený technik.</li>
+    <li><strong>S08</strong> přidá <code>items.term_dodani</code>. Tabulka <code>order_dodani</code> zůstane, dokud je venku starý kód.</li>
+    <li>Po každém kroku snímky v šířkách 320, 390, 1024, 1280, 1440 a 1920 px proti tomuhle návrhu.</li>
+  </ul>
+</section>
+
+<section class="st-text" id="dnes">
+  <h2>Dnešní appka</h2>
+  <details class="st-rozbal">
+    <summary>Snímky dnešního detailu (PC 1440 px a telefon 390 px). Klik snímek zvětší.</summary>
+    <div class="st-snimky"><figure><button type="button" aria-label="Zvětšit snímek: PC, K zaměření"><img src="pred/pc-k-zamereni.png" alt="Dnešní appka: PC, K zaměření" loading="lazy"></button><figcaption>PC · K zaměření</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: PC, K nacenění"><img src="pred/pc-k-naceneni.png" alt="Dnešní appka: PC, K nacenění" loading="lazy"></button><figcaption>PC · K nacenění</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: PC, K montáži bez termínu"><img src="pred/pc-k-montazi-bez-terminu.png" alt="Dnešní appka: PC, K montáži bez termínu" loading="lazy"></button><figcaption>PC · K montáži bez termínu</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: PC, K montáži s termínem"><img src="pred/pc-k-montazi-s-terminem.png" alt="Dnešní appka: PC, K montáži s termínem" loading="lazy"></button><figcaption>PC · K montáži s termínem</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: PC, Zrušeno"><img src="pred/pc-zruseno.png" alt="Dnešní appka: PC, Zrušeno" loading="lazy"></button><figcaption>PC · Zrušeno</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: Telefon, K zaměření"><img src="pred/telefon-k-zamereni.png" alt="Dnešní appka: Telefon, K zaměření" loading="lazy"></button><figcaption>Telefon · K zaměření</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: Telefon, K nacenění"><img src="pred/telefon-k-naceneni.png" alt="Dnešní appka: Telefon, K nacenění" loading="lazy"></button><figcaption>Telefon · K nacenění</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: Telefon, K montáži bez termínu"><img src="pred/telefon-k-montazi-bez-terminu.png" alt="Dnešní appka: Telefon, K montáži bez termínu" loading="lazy"></button><figcaption>Telefon · K montáži bez termínu</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: Telefon, K montáži s termínem"><img src="pred/telefon-k-montazi-s-terminem.png" alt="Dnešní appka: Telefon, K montáži s termínem" loading="lazy"></button><figcaption>Telefon · K montáži s termínem</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: Telefon, Zrušeno"><img src="pred/telefon-zruseno.png" alt="Dnešní appka: Telefon, Zrušeno" loading="lazy"></button><figcaption>Telefon · Zrušeno</figcaption></figure></div>
+  </details>
+</section>
+
+</div>
+
+<script>
+/* D02 · klikatelný návrh detailu zakázky.
+   Markup a třídy jsou stejné jako v appce (ValueRow, sheet, patka, tabulka);
+   nové prvky mají prefix nv- a styly v zdroj/navrh.css. Data jsou smyšlená.
+   Sestavuje nastroje/sestav.py (doplní IKONY a RAIL). */
+(() => {
+  "use strict";
+
+  const IK = {"tuzka":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.5 5.2l4.3 4.3L8.3 20H4v-4.3z\"></path><path d=\"M12.6 7.1l4.3 4.3\"></path></svg>","kopie":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8.5\" y=\"8.5\" width=\"12\" height=\"12\" rx=\"2.5\"></rect><path d=\"M5.5 15.5h-1a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 4.5 3.5H14A1.5 1.5 0 0 1 15.5 5v1\"></path></svg>","volat":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7.5 3.8c.7 0 1.3.4 1.5 1l.9 2.4c.2.6 0 1.3-.5 1.7l-1 .8a11 11 0 0 0 4.9 4.9l.8-1c.4-.5 1.1-.7 1.7-.5l2.4.9c.6.2 1 .8 1 1.5v2.6c0 .9-.8 1.7-1.7 1.6C10.6 19.9 4.1 13.4 3.6 5.5c0-.9.7-1.7 1.6-1.7z\"></path></svg>","obalka":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2.5\"></rect><path d=\"M3.8 7l7.3 5.2a1.5 1.5 0 0 0 1.8 0L20.2 7\"></path></svg>","mapa":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z\"></path><circle cx=\"12\" cy=\"10\" r=\"2.6\"></circle></svg>","kalendar":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"16\" rx=\"3\"></rect><path d=\"M8 3v3M16 3v3M3.5 9.5h17\"></path><path d=\"M12 12.5v5M9.5 15h5\"></path></svg>","zvonek":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.2 1.5 5.2H5s1.5-1.2 1.5-5.2Z\"></path><path d=\"M10.2 18.5a2 2 0 0 0 3.6 0\"></path></svg>","logo":"<svg viewBox=\"0 0 488 105\" height=\"20\" width=\"92.95238095238096\" role=\"img\" aria-label=\"Anse\" fill=\"currentColor\"><g transform=\"translate(-60,154) scale(0.1,-0.1)\" stroke=\"none\"><path d=\"M616 1524 c-14 -13 -16 -47 -16 -219 0 -199 0 -204 22 -219 31 -22 394 -24 423 -3 16 13 18 30 16 223 -2 181 -4 211 -18 222 -12 9 -72 12 -214 12 -166 0 -200 -2 -213 -16z\"></path><path d=\"M1176 1524 c-24 -23 -24 -415 0 -438 13 -13 46 -16 210 -16 116 0 203 4 215 10 18 10 19 23 19 225 0 202 -1 215 -19 225 -12 6 -99 10 -215 10 -164 0 -197 -3 -210 -16z\"></path><path d=\"M4017 1520 c-54 -14 -112 -46 -156 -86 -96 -86 -117 -268 -42 -371 42 -58 112 -89 306 -138 191 -47 231 -67 240 -118 17 -90 -61 -147 -200 -147 -115 0 -184 40 -202 117 l-9 38 -97 3 -97 3 0 -35 c0 -58 36 -138 82 -183 76 -74 190 -113 332 -113 236 1 389 122 390 310 0 81 -17 132 -60 180 -46 50 -120 81 -306 125 -169 41 -213 60 -229 102 -35 92 71 166 213 150 83 -10 128 -49 152 -129 5 -16 19 -18 101 -18 l95 0 0 33 c0 97 -75 197 -187 250 -61 28 -78 31 -178 34 -60 1 -127 -2 -148 -7z\"></path><path d=\"M2100 1496 c0 -4 -270 -762 -320 -899 -21 -58 -25 -80 -16 -83 7 -3 55 -3 107 -2 l94 3 35 100 35 100 182 3 181 2 34 -102 33 -103 102 -2 c57 0 106 3 109 8 3 5 -12 60 -34 122 -22 62 -100 280 -172 485 l-133 372 -118 0 c-66 0 -119 -2 -119 -4z m182 -418 c32 -100 56 -183 54 -185 -2 -2 -57 -2 -123 -1 l-119 3 59 183 c33 100 63 182 66 182 3 0 32 -82 63 -182z\"></path><path d=\"M2812 1008 l3 -493 90 0 90 0 5 348 5 348 179 -313 c99 -172 190 -330 203 -351 l24 -38 97 3 97 3 3 493 2 492 -95 0 -95 0 -2 -340 -3 -339 -194 339 -194 340 -108 0 -109 0 2 -492z\"></path><path d=\"M4732 1008 l3 -493 350 -3 c193 -1 360 0 373 3 21 5 22 11 22 90 l0 85 -275 0 -275 0 0 130 0 130 240 0 240 0 0 85 0 85 -240 0 -240 0 0 105 0 105 260 0 260 0 0 85 0 85 -360 0 -360 0 2 -492z\"></path><path d=\"M616 964 c-14 -13 -16 -47 -16 -219 l0 -205 24 -15 c21 -14 55 -16 220 -13 132 2 199 7 207 15 15 15 13 421 -3 440 -8 10 -60 13 -214 13 -171 0 -205 -2 -218 -16z\"></path><path d=\"M1172 968 c-9 -9 -12 -72 -12 -220 l0 -208 24 -15 c35 -23 412 -18 426 5 15 23 13 423 -2 438 -17 17 -419 17 -436 0z\"></path></g></svg>","rail-Přehled":"<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"></rect></svg>","rail-Kontakty":"<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7.5 3.8c.7 0 1.3.4 1.5 1l.9 2.4c.2.6 0 1.3-.5 1.7l-1 .8a11 11 0 0 0 4.9 4.9l.8-1c.4-.5 1.1-.7 1.7-.5l2.4.9c.6.2 1 .8 1 1.5v2.6c0 .9-.8 1.7-1.7 1.6C10.6 19.9 4.1 13.4 3.6 5.5c0-.9.7-1.7 1.6-1.7z\"></path></svg>","rail-Zakázky":"<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M4 12h16M4 18h10\"></path><circle cx=\"19\" cy=\"18\" r=\"1.6\"></circle></svg>","rail-Statistiky":"<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h16\"></path><path d=\"M7.5 20v-6M12 20V6M16.5 20v-9\"></path></svg>","rail-Nastavení":"<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h10M18 8h2M4 16h4M12 16h8\"></path><circle cx=\"16\" cy=\"8\" r=\"2\"></circle><circle cx=\"10\" cy=\"16\" r=\"2\"></circle></svg>","hotovo":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>","p-mesh":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\" /><path d=\"M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16\" /></svg>","p-blinds":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\" /><path d=\"M4 8.5h16M4 12h16M4 15.5h16\" /></svg>","p-pleat":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\" /><path d=\"m4 9 4 2 4-2 4 2 4-2M4 14l4 2 4-2 4 2 4-2\" /></svg>","p-extBlinds":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"4\" rx=\"1.5\" /><path d=\"M5 11.5h14M5 15h14M5 18.5h14\" /></svg>","p-shutter":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"4\" rx=\"1.5\" /><rect x=\"6\" y=\"10.5\" width=\"12\" height=\"8\" rx=\"1.2\" /><path d=\"M6 13.2h12M6 15.8h12\" /></svg>","p-screen":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"4\" rx=\"1.5\" /><path d=\"M6.5 8v7.5M17.5 8v7.5M5 18.5h14\" /></svg>","p-window":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\" /><path d=\"M12 4v16M4 12h16\" /></svg>","x":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>"};
+  const RAIL = "<aside class=\"rail\"><a class=\"rail-logo\" aria-label=\"Anse\" href=\"/\"><svg viewBox=\"0 0 488 105\" height=\"20\" width=\"92.95238095238096\" role=\"img\" aria-label=\"Anse\" fill=\"currentColor\"><g transform=\"translate(-60,154) scale(0.1,-0.1)\" stroke=\"none\"><path d=\"M616 1524 c-14 -13 -16 -47 -16 -219 0 -199 0 -204 22 -219 31 -22 394 -24 423 -3 16 13 18 30 16 223 -2 181 -4 211 -18 222 -12 9 -72 12 -214 12 -166 0 -200 -2 -213 -16z\"></path><path d=\"M1176 1524 c-24 -23 -24 -415 0 -438 13 -13 46 -16 210 -16 116 0 203 4 215 10 18 10 19 23 19 225 0 202 -1 215 -19 225 -12 6 -99 10 -215 10 -164 0 -197 -3 -210 -16z\"></path><path d=\"M4017 1520 c-54 -14 -112 -46 -156 -86 -96 -86 -117 -268 -42 -371 42 -58 112 -89 306 -138 191 -47 231 -67 240 -118 17 -90 -61 -147 -200 -147 -115 0 -184 40 -202 117 l-9 38 -97 3 -97 3 0 -35 c0 -58 36 -138 82 -183 76 -74 190 -113 332 -113 236 1 389 122 390 310 0 81 -17 132 -60 180 -46 50 -120 81 -306 125 -169 41 -213 60 -229 102 -35 92 71 166 213 150 83 -10 128 -49 152 -129 5 -16 19 -18 101 -18 l95 0 0 33 c0 97 -75 197 -187 250 -61 28 -78 31 -178 34 -60 1 -127 -2 -148 -7z\"></path><path d=\"M2100 1496 c0 -4 -270 -762 -320 -899 -21 -58 -25 -80 -16 -83 7 -3 55 -3 107 -2 l94 3 35 100 35 100 182 3 181 2 34 -102 33 -103 102 -2 c57 0 106 3 109 8 3 5 -12 60 -34 122 -22 62 -100 280 -172 485 l-133 372 -118 0 c-66 0 -119 -2 -119 -4z m182 -418 c32 -100 56 -183 54 -185 -2 -2 -57 -2 -123 -1 l-119 3 59 183 c33 100 63 182 66 182 3 0 32 -82 63 -182z\"></path><path d=\"M2812 1008 l3 -493 90 0 90 0 5 348 5 348 179 -313 c99 -172 190 -330 203 -351 l24 -38 97 3 97 3 3 493 2 492 -95 0 -95 0 -2 -340 -3 -339 -194 339 -194 340 -108 0 -109 0 2 -492z\"></path><path d=\"M4732 1008 l3 -493 350 -3 c193 -1 360 0 373 3 21 5 22 11 22 90 l0 85 -275 0 -275 0 0 130 0 130 240 0 240 0 0 85 0 85 -240 0 -240 0 0 105 0 105 260 0 260 0 0 85 0 85 -360 0 -360 0 2 -492z\"></path><path d=\"M616 964 c-14 -13 -16 -47 -16 -219 l0 -205 24 -15 c21 -14 55 -16 220 -13 132 2 199 7 207 15 15 15 13 421 -3 440 -8 10 -60 13 -214 13 -171 0 -205 -2 -218 -16z\"></path><path d=\"M1172 968 c-9 -9 -12 -72 -12 -220 l0 -208 24 -15 c35 -23 412 -18 426 5 15 23 13 423 -2 438 -17 17 -419 17 -436 0z\"></path></g></svg></a><nav class=\"rail-nav\" aria-label=\"Hlavní navigace\"><a title=\"Přehled\" class=\"rail-link\" href=\"/\"><span class=\"rail-icon\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"></rect></svg></span><span class=\"rail-label\">Přehled</span></a><a title=\"Kontakty\" class=\"rail-link\" href=\"/kontakty\"><span class=\"rail-icon\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7.5 3.8c.7 0 1.3.4 1.5 1l.9 2.4c.2.6 0 1.3-.5 1.7l-1 .8a11 11 0 0 0 4.9 4.9l.8-1c.4-.5 1.1-.7 1.7-.5l2.4.9c.6.2 1 .8 1 1.5v2.6c0 .9-.8 1.7-1.7 1.6C10.6 19.9 4.1 13.4 3.6 5.5c0-.9.7-1.7 1.6-1.7z\"></path></svg></span><span class=\"rail-label\">Kontakty</span><span class=\"rail-badge\">5</span></a><a title=\"Zakázky\" aria-current=\"page\" class=\"rail-link active\" href=\"/zakazky\"><span class=\"rail-icon\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M4 12h16M4 18h10\"></path><circle cx=\"19\" cy=\"18\" r=\"1.6\"></circle></svg></span><span class=\"rail-label\">Zakázky</span></a><a title=\"Statistiky\" class=\"rail-link\" href=\"/statistiky\"><span class=\"rail-icon\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h16\"></path><path d=\"M7.5 20v-6M12 20V6M16.5 20v-9\"></path></svg></span><span class=\"rail-label\">Statistiky</span></a><a title=\"Nastavení\" class=\"rail-link\" href=\"/nastaveni\"><span class=\"rail-icon\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h10M18 8h2M4 16h4M12 16h8\"></path><circle cx=\"16\" cy=\"8\" r=\"2\"></circle><circle cx=\"10\" cy=\"16\" r=\"2\"></circle></svg></span><span class=\"rail-label\">Nastavení</span></a></nav><div class=\"rail-user\"><span>Marek Konderla</span><button type=\"button\" class=\"link-btn\">Odhlásit</button></div></aside>";
+  const DNES = "2026-12-08";
+  const NB = " ";
+
+  // --- drobnosti --------------------------------------------------------------
+  const esc = (s) =>
+    String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const ico = (n, size = 18) =>
+    IK[n].replace("<svg ", `<svg width="${size}" height="${size}" aria-hidden="true" `);
+  const GLYF = {
+    todo: '<circle cx="8" cy="8" r="4.4" fill="currentColor"/>',
+    work: '<circle cx="8" cy="8" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.6a4.4 4.4 0 0 1 0 8.8z" fill="currentColor"/>',
+    wait: '<circle cx="8" cy="8" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+    done: '<path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    dead: '<path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    idle: '<path d="M8 3.4L12.6 8 8 12.6 3.4 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  };
+  const glyf = (t, size = 13) =>
+    `<svg viewBox="0 0 16 16" width="${size}" height="${size}" aria-hidden="true">${GLYF[t]}</svg>`;
+  const sklon = (n, jedna, dve, pet) => (n === 1 ? jedna : n >= 2 && n <= 4 ? dve : pet);
+
+  /** „9. 12. 2026" — jeden tvar data v celé appce, nedělitelné mezery. */
+  function datum(iso) {
+    if (!iso) return "";
+    const [y, m, d] = iso.split("-").map(Number);
+    return `${d}.${NB}${m}.${NB}${y}`;
+  }
+  /** „9. 12. 2026, 9:30" */
+  const datumCas = (iso, cas) => datum(iso) + (cas ? `,${NB}${cas.replace(/^0/, "")}` : "");
+  /** „30806.50" → „30 806,50 Kč" */
+  function kc(v) {
+    if (v === "" || v == null) return "";
+    const [cele, des] = String(v).split(".");
+    return cele.replace(/\B(?=(\d{3})+(?!\d))/g, NB) + (des ? "," + des : "") + NB + "Kč";
+  }
+  /** Vstup od člověka → jednotný tvar, nebo null (stejná pravidla jako castka() v appce). */
+  function castka(text) {
+    const s = text.replace(/\s|Kč/g, "").replace(",", ".");
+    if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
+    const [c, d] = s.split(".");
+    return d ? `${Number(c)}.${d.padEnd(2, "0")}` : String(Number(c));
+  }
+  const plus = (iso, dni) => {
+    const d = new Date(iso + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + dni);
+    return d.toISOString().slice(0, 10);
+  };
+
+  // --- smyšlená data ----------------------------------------------------------
+  const PRODUKT = {
+    sel: { nazev: "Jack West · SEL 15 — rám do okna", typ: "Okenní síť", ik: "p-mesh" },
+    esd: { nazev: "Jack West · ESD — horizontální 25 mm", typ: "Interiérová žaluzie", ik: "p-blinds" },
+    pli: { nazev: "Jack West · Plissé klasik", typ: "Plissé", ik: "p-pleat" },
+    vz: { nazev: "Venkovní žaluzie", typ: "Venkovní žaluzie", ik: "p-extBlinds" },
+    scr: { nazev: "Screen", typ: "Screen", ik: "p-screen" },
+  };
+  let idPolozky = 0;
+  const pol = (p, s, v, pozn = "") => ({ id: "p" + ++idPolozky, p, s, v, pozn, dodani: null });
+
+  function bezna() {
+    return {
+      jmeno: "Ukázka Vesecká",
+      telefon: "+420 700 100 201",
+      email: "ukazka.vesecka@example.cz",
+      adresa: "Smyšlená 12, 276 01 Mělník",
+      fakturacni: "",
+      ico: "",
+      typ: "nova",
+      zamereni: "2026-12-09",
+      zamereniCas: "9:30",
+      montaz: null,
+      podepsano: null,
+      technici: ["Jakub Svoboda"],
+      cenaZak: "",
+      cenaPrace: "2400",
+      faktura: "",
+      poznamka: "Zákaznice chce sítě i do střešního okna, změřit obě. Zvonek nefunguje, volat.",
+      mistnosti: [
+        { nazev: "Obývací pokoj", polozky: [pol("sel", 1180, 1420), pol("sel", 860, 1420), pol("esd", 1180, 1400)] },
+        { nazev: "Ložnice", polozky: [pol("sel", 1000, 1250, "Kliku má vysoko"), pol("esd", 1000, 1230), pol("pli", 620, 1180)] },
+        { nazev: "Kuchyně", polozky: [pol("sel", 940, 1420), pol("pli", 940, 1400)] },
+      ],
+    };
+  }
+
+  /** Nejhorší případ: dlouhé texty, chybí kontakt, dva technici, 40 položek v 6 místnostech. */
+  function velka() {
+    const plan = [
+      ["Obývací pokoj s jídelnou", 8, ["sel", "sel", "esd", "vz"]],
+      ["Kuchyně", 5, ["sel", "pli"]],
+      ["Ložnice rodičů", 6, ["sel", "esd", "pli"]],
+      ["Dětský pokoj v podkroví", 6, ["sel", "pli", "scr"]],
+      ["Pracovna", 5, ["esd", "sel"]],
+      ["Zimní zahrada", 10, ["scr", "vz", "sel"]],
+    ];
+    const pozn = { 3: "Rám je vyosený, měřeno ve třech bodech", 17: "Parapet přesahuje 40 mm", 33: "Jen z lešení" };
+    let n = 0;
+    return {
+      jmeno: "Společenství vlastníků jednotek Na Vyhlídce 1284–1287",
+      telefon: "",
+      email: "",
+      adresa: "Na Vyhlídce 1284/12, vchod C, 4. patro, 284 01 Kutná Hora-Žižkov",
+      fakturacni: "Správa domů Vyhlídka, Průmyslová 2100/45a, 530 03 Pardubice",
+      ico: "00000019 / CZ00000019",
+      typ: "oprava",
+      zamereni: "2026-12-09",
+      zamereniCas: "9:30",
+      montaz: null,
+      podepsano: null,
+      technici: ["Jakub Svoboda", "Darina Konderlová"],
+      cenaZak: "",
+      cenaPrace: "12600",
+      faktura: "",
+      poznamka:
+        "Opravuje se po krupobití, pojišťovna chce fotku každé sítě před opravou i po ní. Zvonky ve vchodu C nefungují, den předem volat správci domu. Lešení stojí do konce ledna, potom už se k oknům zimní zahrady nedostaneme.",
+      mistnosti: plan.map(([nazev, kolik, druhy]) => ({
+        nazev,
+        polozky: Array.from({ length: kolik }, (_, i) => {
+          n++;
+          return pol(druhy[i % druhy.length], 600 + ((n * 137) % 14) * 60, 1000 + ((n * 91) % 9) * 70, pozn[n] || "");
+        }),
+      })),
+    };
+  }
+
+  const polozky = (o) => o.mistnosti.flatMap((m) => m.polozky);
+  const DODANI_PODLE_PRODUKTU = { sel: "2026-12-18", esd: "2027-01-08", pli: "2027-01-15", vz: "2027-01-15", scr: "2027-01-22" };
+
+  const FAZE = ["k_zamereni", "k_naceneni", "k_montazi", "k_fakturaci", "hotovo"];
+  const FAZE_NAZEV = {
+    k_zamereni: "K zaměření",
+    k_naceneni: "K nacenění",
+    k_montazi: "K montáži",
+    k_fakturaci: "K fakturaci",
+    hotovo: "Hotovo",
+    zruseno: "Zrušeno",
+  };
+  const TON = {
+    technik: { k_zamereni: "work", k_naceneni: "wait", k_montazi: "todo", k_fakturaci: "done", hotovo: "done", zruseno: "dead" },
+    kancelar: { k_zamereni: "wait", k_naceneni: "todo", k_montazi: "wait", k_fakturaci: "todo", hotovo: "done", zruseno: "dead" },
+  };
+  const VARIANTY = {
+    k_zamereni: [
+      ["zamereno", "Zaměřeno"],
+      ["pred", "Před zaměřením"],
+      ["kancelar", "Měří kancelář"],
+      ["bezTechnika", "Bez technika"],
+    ],
+    k_naceneni: [
+      ["prazdne", "Nic nezadáno"],
+      ["spolecny", "Společný termín"],
+      ["rozpracovano", "Po položkách, rozpracováno"],
+      ["vyplneno", "Po položkách, vyplněno"],
+    ],
+    k_montazi: [
+      ["bez", "Bez termínu montáže"],
+      ["s", "S termínem"],
+      ["posun", "Dodání se posunulo"],
+      ["dnes", "Den montáže"],
+    ],
+    k_fakturaci: [],
+    hotovo: [],
+    zruseno: [],
+  };
+  const DIVAK = {
+    "kancelar-pc": { role: "kancelar", jmeno: "Marek Konderla", zar: "pc", popis: "Kancelář · PC" },
+    "kancelar-tel": { role: "kancelar", jmeno: "Marek Konderla", zar: "tel", popis: "Kancelář · telefon" },
+    "technik-tel": { role: "technik", jmeno: "Jakub Svoboda", zar: "tel", popis: "Technik · telefon" },
+  };
+  const SIRKY = { pc: [1024, 1280, 1440, 1920], tel: [320, 360, 390, 430] };
+  /** Zakázku, kde technik není přidělený, technik vůbec nevidí. */
+  const JEN_KANCELAR = new Set(["kancelar", "bezTechnika"]);
+  const variantyPro = (faze, d) => VARIANTY[faze].filter(([v]) => d.role !== "technik" || !JEN_KANCELAR.has(v));
+
+  /** Zakázka v dané fázi a variantě. */
+  function zakazka(faze, varianta, nejhorsi) {
+    idPolozky = 0;
+    const o = nejhorsi ? velka() : bezna();
+    o.faze = faze;
+    const vse = polozky(o);
+    const spolecne = () => vse.forEach((i) => (i.dodani = "2026-12-18"));
+    const poPolozkach = (uplne) =>
+      vse.forEach((i) => {
+        const pozde = ["pli", "scr"].includes(i.p);
+        i.dodani = pozde && !uplne ? null : DODANI_PODLE_PRODUKTU[i.p];
+      });
+    const cena = nejhorsi ? "30806.50" : "28450";
+
+    if (faze === "k_zamereni") {
+      if (varianta === "pred") {
+        o.mistnosti = [];
+        o.cenaPrace = "";
+        o.email = "";
+      }
+      if (varianta === "kancelar") o.technici = ["Marek Konderla"];
+      // Čerstvě založená zakázka: kancelář ještě nikoho nepřidělila.
+      if (varianta === "bezTechnika") {
+        o.technici = [];
+        o.mistnosti = [];
+        o.cenaPrace = "";
+        o.zamereni = null;
+        o.zamereniCas = "";
+      }
+    }
+    if (faze === "k_naceneni" || faze === "zruseno") {
+      if (varianta !== "prazdne" && faze !== "zruseno") o.cenaZak = cena;
+      if (varianta === "spolecny") spolecne();
+      if (varianta === "rozpracovano") poPolozkach(false);
+      if (varianta === "vyplneno") poPolozkach(true);
+    }
+    if (["k_montazi", "k_fakturaci", "hotovo"].includes(faze)) {
+      o.cenaZak = cena;
+      if (varianta === "posun" || nejhorsi) poPolozkach(true);
+      else spolecne();
+      if (faze !== "k_montazi" || varianta !== "bez") o.montaz = "2027-01-12";
+      if (varianta === "posun" || (nejhorsi && faze === "k_montazi" && varianta === "s")) o.montaz = "2027-01-12";
+      if (faze !== "k_montazi") {
+        o.montaz = nejhorsi ? "2027-01-26" : "2027-01-12";
+        o.podepsano = o.montaz;
+      }
+      if (faze === "hotovo") o.faktura = "FV-2027-0012";
+      // Den montáže: zboží je doma, chybí už jen podpis zákazníka.
+      if (faze === "k_montazi" && varianta === "dnes") {
+        o.montaz = DNES;
+        polozky(o).forEach((i) => (i.dodani = "2026-12-04"));
+      }
+    }
+    if (faze === "zruseno") {
+      o.zrusenoV = "k_naceneni";
+      o.zrusil = "Marek Konderla";
+      o.zrusenoKdy = "2026-12-16";
+      o.duvod = "Zákazník si to rozmyslel, cena je na něj vysoká.";
+    }
+    return o;
+  }
+
+  // --- stav návrhu ------------------------------------------------------------
+  const S = {
+    kdo: "kancelar-pc",
+    faze: "k_naceneni",
+    varianta: "prazdne",
+    sirka: 1440,
+    nejhorsi: false,
+    cela: false,
+    zoom: false,
+    o: null,
+    vyber: new Set(),
+    edit: null,
+    sheet: null,
+    mazu: false,
+    melChybet: false,
+    toast: "",
+  };
+  const divak = () => DIVAK[S.kdo];
+  const prideleny = (o, d) => o.technici.includes(d.jmeno);
+  /** Čeká zakázka na toho, kdo se dívá? Jen tehdy je hlavní tlačítko zelené. */
+  function cekaNaDivaka(o, d) {
+    // Bez technika čeká zakázka na kancelář: musí někoho přidělit.
+    if (o.faze === "k_zamereni" && !o.technici.length) return d.role === "kancelar";
+    if (o.faze === "k_zamereni" || o.faze === "k_montazi") return d.role === "technik" || prideleny(o, d);
+    if (o.faze === "k_naceneni" || o.faze === "k_fakturaci") return d.role === "kancelar";
+    return false;
+  }
+
+  function dodaniSouhrn(o) {
+    const vse = polozky(o);
+    const zadane = vse.map((i) => i.dodani).filter(Boolean);
+    const ruzne = [...new Set(zadane)].sort();
+    return { pocet: vse.length, chybi: vse.length - zadane.length, ruzne, od: ruzne[0], do: ruzne[ruzne.length - 1] };
+  }
+
+  /** Co brání posunu. V appce to počítá server (blockingFor), tady stejná pravidla.
+   *  Čip říká, co chybí, stejnými slovy jako řádek, kam vede. */
+  function blokace(o, d) {
+    const b = [];
+    if (o.faze === "k_zamereni") {
+      if (!o.technici.length) b.push({ k: "technik", t: "Technik", kancelar: true });
+      if (!o.jmeno || !o.telefon || !o.email || !o.adresa) b.push({ k: "zakaznik", t: "Údaje zákazníka" });
+      if (!polozky(o).length) b.push({ k: "polozka", t: "Položka" });
+      if (!(Number(o.cenaPrace) > 0)) b.push({ k: "cenaPrace", t: "Cena práce" });
+    }
+    if (o.faze === "k_naceneni") {
+      if (o.cenaZak === "") b.push({ k: "cenaZak", t: "Cena zakázky", kancelar: true });
+      const s = dodaniSouhrn(o);
+      if (s.chybi)
+        b.push({
+          k: "dodani",
+          t: s.chybi === s.pocet ? "Termín dodání" : `Termín dodání u${NB}${s.chybi}${NB}${sklon(s.chybi, "položky", "položek", "položek")}`,
+          kancelar: true,
+        });
+      if (!o.technici.length) b.push({ k: "technik", t: "Technik", kancelar: true });
+    }
+    if (o.faze === "k_montazi") {
+      if (!o.montaz) b.push({ k: "montaz", t: "Termín montáže" });
+      else if (!o.podepsano && o.montaz <= DNES) b.push({ k: "podpis", t: "Podpis zákazníka" });
+    }
+    if (o.faze === "k_fakturaci" && !o.faktura) b.push({ k: "faktura", t: "Číslo faktury", kancelar: true });
+    // Technik vidí jen to, co může sám doplnit.
+    return d.role === "kancelar" ? b : b.filter((x) => !x.kancelar);
+  }
+
+  /** Dodání, které vyjde až po montáži. */
+  function dodaniPoMontazi(o) {
+    if (o.faze !== "k_montazi" || !o.montaz) return null;
+    const s = dodaniSouhrn(o);
+    return s.do && s.do > o.montaz ? s.do : null;
+  }
+
+  // --- upozornění -------------------------------------------------------------
+  function hlasky(o, d) {
+    const h = [];
+    if (o.faze === "zruseno") {
+      h.push({
+        druh: "zruseno",
+        glyf: "dead",
+        html: `<span>Zrušil ${esc(o.zrusil)} ${datum(o.zrusenoKdy)}. Důvod: ${esc(o.duvod)}</span>`,
+      });
+      return h;
+    }
+    const b = blokace(o, d);
+    if (b.length) {
+      h.push({
+        druh: "chybi",
+        glyf: "todo",
+        html: `<span>Chybí:</span>${b
+          .map((x) => `<button type="button" class="blocking-go" data-a="chip" data-k="${x.k}">${x.t}</button>`)
+          .join("")}`,
+      });
+    } else if (S.melChybet) {
+      // Kdo doplnil poslední údaj, tomu řádek nezmizí: obsah pod ním neposkočí.
+      h.push({ druh: "klid", glyf: "done", html: "<span>Nic nechybí.</span>" });
+    }
+    const pozde = dodaniPoMontazi(o);
+    if (pozde) {
+      h.push({
+        druh: "chybi",
+        glyf: "todo",
+        html: `<span>Dodání je až po montáži.</span><button type="button" class="blocking-go" data-a="chip" data-k="montaz">Termín montáže</button>`,
+      });
+    }
+    const technikuv = o.faze === "k_zamereni" || o.faze === "k_montazi";
+    if (technikuv && d.role === "kancelar" && o.technici.length && !prideleny(o, d)) {
+      h.push({ druh: "klid", glyf: "wait", html: "<span>Čeká na technika.</span>" });
+      h.push({ druh: "klid", glyf: "idle", html: "<span>Nejsi technik této zakázky.</span>" });
+    }
+    if (o.faze === "k_naceneni" && d.role === "technik") h.push({ druh: "klid", glyf: "wait", html: "<span>Čeká na kancelář.</span>" });
+    return h;
+  }
+
+  function hlaskyHtml(o, d) {
+    const h = hlasky(o, d);
+    if (!h.length) return "";
+    return `<div class="nv-hlasky" role="status">${h
+      .map((x) => `<div class="nv-hlaska nv-hlaska-${x.druh}">${glyf(x.glyf, 14)}<span class="nv-hlaska-telo">${x.html}</span></div>`)
+      .join("")}</div>`;
+  }
+
+  // --- hlavní krok (patka na telefonu, lišta na PC) ---------------------------
+  /** Tlačítko vždy říká další krok. Když něco chybí, vede tam. */
+  function krok(o, d) {
+    const b = blokace(o, d).map((x) => x.k);
+    const kanc = d.role === "kancelar";
+    const f = o.faze;
+    if (f === "k_zamereni") {
+      if (b.includes("technik")) return { t: "Přidělit technika", a: "chip", k: "technik" };
+      if (b.includes("polozka")) return { t: "Přidat první položku", a: "chip", k: "polozka" };
+      if (b.includes("zakaznik")) return { t: "Doplnit údaje zákazníka", a: "chip", k: "zakaznik" };
+      if (b.includes("cenaPrace")) return { t: "Doplnit cenu práce", a: "chip", k: "cenaPrace" };
+      return { t: "Odeslat k nacenění", a: "posun", k: "k_naceneni" };
+    }
+    if (f === "k_naceneni" && kanc) {
+      if (b.includes("cenaZak")) return { t: "Doplnit cenu zakázky", a: "chip", k: "cenaZak" };
+      if (b.includes("dodani")) return { t: "Zadat termín dodání", a: "chip", k: "dodani" };
+      if (b.includes("technik")) return { t: "Přidělit technika", a: "chip", k: "technik" };
+      return { t: "Objednáno", a: "posun", k: "k_montazi" };
+    }
+    if (f === "k_montazi") {
+      if (!o.montaz) return { t: "Zadat termín montáže", a: "chip", k: "montaz" };
+      // Podpis se sbírá na montáži. Do termínu jde podepsat, ale tlačítko netlačí.
+      return { t: "Podepsat", a: "posun", k: "k_fakturaci", system: true, brzy: o.montaz > DNES };
+    }
+    if (f === "k_fakturaci" && kanc) {
+      if (b.includes("faktura")) return { t: "Doplnit číslo faktury", a: "chip", k: "faktura" };
+      return { t: "Hotovo", a: "posun", k: "hotovo" };
+    }
+    return null;
+  }
+
+  function tlacitka(o, d) {
+    const kanc = d.role === "kancelar";
+    const tel = d.zar === "tel";
+    const out = [];
+    const k = krok(o, d);
+    if (k) {
+      const styl = !cekaNaDivaka(o, d) || k.brzy ? "btn-secondary" : k.system ? "btn-system" : "btn-primary";
+      if (tel && o.faze === "k_zamereni" && polozky(o).length)
+        out.push(`<button type="button" class="btn btn-secondary btn-narrow" data-a="polozka-nova">＋ Položka</button>`);
+      out.push(`<button type="button" class="btn ${styl}" data-a="${k.a}" data-k="${k.k}">${k.t}</button>`);
+    }
+    if (kanc && (o.faze === "k_fakturaci" || o.faze === "hotovo"))
+      out.push(
+        `<button type="button" class="btn btn-secondary${tel && o.faze === "k_fakturaci" ? " btn-narrow" : ""}" data-a="list">${
+          tel && o.faze === "k_fakturaci" ? "Montážní list" : "Stáhnout montážní list"
+        }</button>`,
+      );
+    if (kanc && o.faze === "zruseno") out.push(`<button type="button" class="btn btn-secondary" data-a="obnovit">Obnovit zakázku</button>`);
+    // Na telefonu je hlavní krok vpravo u palce, vedlejší vlevo.
+    return tel && out.length === 2 && out[0].includes("btn-primary") ? out.reverse() : out;
+  }
+
+  // --- řádek s hodnotou -------------------------------------------------------
+  const SLOT = '<span class="icon-slot"></span>';
+  const ib = (ikona, popis, data = "", extra = "") =>
+    `<button type="button" class="icon-btn ${extra}" title="${popis}" aria-label="${popis}" ${data}>${ico(ikona)}</button>`;
+  const prazdne = () => '<span class="muted">—</span>';
+  const chybi = (t = "nezadáno") => `<span class="nv-chybi">${t}</span>`;
+  const nb = (t) => `<span class="nv-nb">${t}</span>`;
+
+  /** r = { k, label, html, akce:[…], edit, raw, dlouhy, mode } */
+  function radek(karta, r, sloty) {
+    const klic = `${karta}:${r.k}`;
+    if (S.edit === klic) {
+      const pole =
+        r.edit === "textarea"
+          ? `<textarea id="nv-pole" class="value-row-input nv-textarea" rows="3" data-klic="${klic}">${esc(r.raw || "")}</textarea>`
+          : `<input id="nv-pole" class="value-row-input" data-klic="${klic}" value="${esc(r.raw || "")}" type="${r.mode === "tel" ? "tel" : r.mode === "email" ? "email" : "text"}" inputmode="${r.mode || "text"}" autocomplete="off">`;
+      return `<div class="value-row value-row-editing${r.dlouhy ? " nv-radek-dlouhy" : ""}" data-row="${klic}"><label class="value-row-label" for="nv-pole">${r.label}</label><span class="value-row-value">${pole}</span><span class="value-row-actions">${SLOT.repeat(
+        sloty - 1,
+      )}${ib("hotovo", "Uložit", 'data-a="ulozit"', "icon-btn-done")}</span></div>`;
+    }
+    // Akce se řadí od pravého kraje: tužka je vždy poslední. Když řádek upravit
+    // nejde, je u kraje jeho jediná akce. Prázdné sloty jsou jen vlevo.
+    const akce = r.akce.filter((a) => a !== SLOT);
+    if (r.edit) akce.push(ib("tuzka", `Upravit ${r.label.toLowerCase()}`, `data-a="edit" data-klic="${klic}"`, "value-row-edit"));
+    while (akce.length < sloty) akce.unshift(SLOT);
+    return `<div class="value-row${r.dlouhy ? " nv-radek-dlouhy" : ""}" data-row="${klic}"><span class="value-row-label">${r.label}</span><span class="value-row-value"><span>${r.html}</span></span><span class="value-row-actions">${akce.join("")}</span></div>`;
+  }
+
+  function radkyZakazky(o, d) {
+    const kanc = d.role === "kancelar";
+    const f = o.faze;
+    const zive = f !== "hotovo" && f !== "zruseno";
+    // „Přidat do kalendáře" jen u termínu, který teprve přijde.
+    const kal = (popis, kdy) => (f === kdy ? ib("kalendar", `Přidat ${popis} do kalendáře`, 'data-a="kal"') : SLOT);
+    const s = dodaniSouhrn(o);
+    const r = [];
+
+    r.push({
+      k: "zamereni",
+      label: "Zaměření",
+      html: o.zamereni ? nb(datumCas(o.zamereni, o.zamereniCas)) : prazdne(),
+      akce: [o.zamereni ? kal("zaměření", "k_zamereni") : SLOT],
+      edit: f === "k_zamereni" ? "datum" : null,
+    });
+
+    // Oranžové „nezadáno" vidí jen ten, kdo termín doplňuje. Technik má „—".
+    let dod;
+    if (!s.pocet) dod = prazdne();
+    else if (!s.chybi) dod = s.ruzne.length === 1 ? nb(datum(s.od)) : `${nb(datum(s.od))} – ${nb(datum(s.do))}`;
+    else if (f !== "k_naceneni" || !kanc) dod = prazdne();
+    else if (!s.ruzne.length) dod = chybi();
+    else dod = chybi(`u${NB}${s.chybi}${NB}${sklon(s.chybi, "položky", "položek", "položek")} nezadáno`);
+    r.push({
+      k: "dodani",
+      label: "Termín dodání",
+      html: dod,
+      akce: [SLOT],
+      edit: kanc && s.pocet && (f === "k_naceneni" || f === "k_montazi") ? "datum" : null,
+    });
+
+    r.push({
+      k: "montaz",
+      label: "Termín montáže",
+      html: o.montaz ? nb(datum(o.montaz)) : f === "k_montazi" ? chybi() : prazdne(),
+      akce: [o.montaz ? kal("montáž", "k_montazi") : SLOT],
+      edit: f === "k_montazi" ? "datum" : null,
+    });
+    if (o.podepsano) r.push({ k: "podepsano", label: "Podepsáno", html: nb(datum(o.podepsano)), akce: [SLOT], edit: null });
+
+    r.push({
+      k: "technik",
+      label: "Technik",
+      html: o.technici.length ? esc(o.technici.join(", ")) : f === "k_zamereni" || f === "k_naceneni" ? chybi("nepřidělen") : prazdne(),
+      akce: [SLOT],
+      edit: kanc && zive ? "technici" : null,
+    });
+
+    // Cenu zakázky server technikovi vůbec neposílá — řádek pro něj neexistuje.
+    if (kanc)
+      r.push({
+        k: "cenaZak",
+        label: "Cena zakázky",
+        html: o.cenaZak !== "" ? nb(kc(o.cenaZak)) : f === "k_naceneni" ? chybi() : prazdne(),
+        raw: o.cenaZak.replace(".", ","),
+        akce: [SLOT],
+        edit: zive ? "castka" : null,
+        mode: "decimal",
+      });
+    r.push({
+      k: "cenaPrace",
+      label: "Cena práce",
+      html: o.cenaPrace !== "" ? nb(kc(o.cenaPrace)) : f === "k_zamereni" ? chybi() : prazdne(),
+      raw: o.cenaPrace.replace(".", ","),
+      akce: [SLOT],
+      edit: (kanc && zive) || f === "k_zamereni" ? "castka" : null,
+      mode: "decimal",
+    });
+    r.push({
+      k: "typ",
+      label: "Typ",
+      html: o.typ === "oprava" ? '<span class="badge badge-oprava">Oprava</span>' : "Nová",
+      akce: [SLOT],
+      edit: zive ? "typ" : null,
+    });
+    if (kanc && (f === "k_fakturaci" || f === "hotovo"))
+      r.push({
+        k: "faktura",
+        label: "Číslo faktury",
+        html: o.faktura ? esc(o.faktura) : chybi(),
+        raw: o.faktura,
+        akce: [SLOT],
+        edit: f === "k_fakturaci" ? "text" : null,
+      });
+    r.push({
+      k: "poznamka",
+      label: "Poznámka",
+      html: o.poznamka ? esc(o.poznamka) : prazdne(),
+      raw: o.poznamka,
+      akce: [SLOT],
+      edit: zive ? "textarea" : null,
+      dlouhy: true,
+    });
+    return r;
+  }
+
+  function radkyZakaznika(o, d) {
+    const blokuje = o.faze === "k_zamereni";
+    const hodnota = (v) => (v ? esc(v) : blokuje ? chybi() : prazdne());
+    // Kopírování je jen od 560 px. Na telefonu by třetí slot ubral hodnotě 44 px
+    // a e-mail s adresou by se lámaly; text tam jde zkopírovat podržením prstu.
+    const kopie = (v, co) => (v && d.zar === "pc" ? ib("kopie", `Zkopírovat ${co}`, 'data-a="kopie"') : SLOT);
+    return [
+      { k: "jmeno", label: "Jméno", html: hodnota(o.jmeno), raw: o.jmeno, akce: [SLOT, kopie(o.jmeno, "jméno")], edit: "text" },
+      {
+        k: "telefon",
+        label: "Telefon",
+        html: o.telefon ? nb(esc(o.telefon)) : hodnota(""),
+        raw: o.telefon,
+        akce: [o.telefon ? ib("volat", "Zavolat", 'data-a="ukazka"') : SLOT, kopie(o.telefon, "telefon")],
+        edit: "text",
+        mode: "tel",
+      },
+      {
+        k: "email",
+        label: "E-mail",
+        // Dlouhý e-mail se zlomí za zavináčem, ne uprostřed slova.
+        html: o.email ? esc(o.email).replace("@", "@<wbr>") : hodnota(""),
+        raw: o.email,
+        akce: [o.email ? ib("obalka", "Napsat e-mail", 'data-a="ukazka"') : SLOT, kopie(o.email, "e-mail")],
+        edit: "text",
+        mode: "email",
+      },
+      {
+        k: "adresa",
+        label: "Adresa montáže",
+        html: hodnota(o.adresa),
+        raw: o.adresa,
+        akce: [o.adresa ? ib("mapa", "Zobrazit v mapách", 'data-a="ukazka"') : SLOT, kopie(o.adresa, "adresu")],
+        edit: "text",
+      },
+      {
+        k: "fakturacni",
+        label: "Fakturační adresa",
+        html: o.fakturacni ? esc(o.fakturacni) : '<span class="muted">stejná jako montážní</span>',
+        raw: o.fakturacni,
+        akce: o.fakturacni ? [ib("mapa", "Zobrazit v mapách", 'data-a="ukazka"'), kopie(o.fakturacni, "adresu")] : [SLOT, SLOT],
+        edit: "text",
+      },
+      { k: "ico", label: "IČO / DIČ", html: o.ico ? nb(esc(o.ico)) : prazdne(), raw: o.ico, akce: [SLOT, kopie(o.ico, "IČO")], edit: "text" },
+    ];
+  }
+
+  const kartaZakazka = (o, d) =>
+    `<section class="card card-pad" data-karta="zakazka"><h2 class="card-section-title card-section-title-inline">Zakázka</h2><div class="value-rows value-rows-2">${radkyZakazky(o, d)
+      .map((r) => radek("zakazka", r, 2))
+      .join("")}</div></section>`;
+  const kartaZakaznik = (o, d) =>
+    `<section class="card card-pad" data-karta="zakaznik"><h2 class="card-section-title card-section-title-inline">Zákazník</h2><div class="value-rows${
+      d.zar === "tel" ? " value-rows-2" : ""
+    }">${radkyZakaznika(o, d)
+      .map((r) => radek("zakaznik", r, d.zar === "tel" ? 2 : 3))
+      .join("")}</div></section>`;
+
+  // --- fotky, zrušení (beze změny proti appce) ---------------------------------
+  const fotky = () =>
+    `<section><h2 class="card-section-title">Fotky</h2><div class="card card-pad galerie"><div><span class="field-label">Od zákazníka</span><div class="photo-grid" style="margin-top:8px"><button type="button" class="photo-add" data-a="ukazka"><span aria-hidden="true" style="font-size:20px">＋</span>Přidat</button></div></div><p class="muted t-body-s" style="margin:0">Zatím žádné fotky.</p></div></section>`;
+
+  // Důvod se píše v sheetu: nic ho nepřekryje a stránka pod ním neposkočí.
+  const zruseni = () => `<button type="button" class="btn btn-ghost order-delete" data-a="zrusit">Zrušit zakázku</button>`;
+  function smeZrusit(o, d) {
+    if (d.role === "kancelar") return o.faze !== "hotovo" && o.faze !== "zruseno";
+    return o.faze === "k_zamereni" || o.faze === "k_naceneni";
+  }
+
+  // --- PC ---------------------------------------------------------------------
+  function osa(o) {
+    const zrus = o.faze === "zruseno";
+    const kde = FAZE.indexOf(zrus ? o.zrusenoV : o.faze);
+    return `<div class="nv-osa" aria-label="Stav zakázky">${FAZE.map((f, i) => {
+      const cara = i ? `<span class="nv-osa-cara${i <= kde ? " nv-osa-cara-hotova" : ""}"></span>` : "";
+      if (zrus && i === kde)
+        return `${cara}<div class="step step-zruseno" aria-current="step"><span class="step-mark" aria-hidden="true">✕</span>Zrušeno</div>`;
+      const hotovo = i < kde || o.faze === "hotovo";
+      const cls = hotovo ? "step-done" : i === kde ? "step-active" : "step-locked";
+      return `${cara}<div class="step ${cls}"${i === kde ? ' aria-current="step"' : ""}><span class="step-mark" aria-hidden="true">${hotovo ? "✓" : i === kde ? i + 1 : "○"}</span>${FAZE_NAZEV[f]}</div>`;
+    }).join("")}</div>`;
+  }
+
+  function tabulka(o, d) {
+    const f = o.faze;
+    const vse = polozky(o);
+    const terminy = f === "k_naceneni" || f === "k_montazi";
+    const sloupcu = 3 + (terminy ? 1 : 0);
+    const cb = (data, on, popis) =>
+      `<label><input type="checkbox" ${data} ${on ? "checked" : ""} aria-label="${popis}"></label>`;
+    const hlava = `<div class="section-head"><h2 class="card-section-title">Položky${vse.length ? `<span class="nv-pocet">${vse.length}</span>` : ""}</h2><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${
+      terminy && vse.length ? `<button type="button" class="btn btn-secondary" data-a="podklady">Podklady pro dodavatele</button>` : ""
+    }${f === "k_zamereni" ? `<button type="button" class="btn btn-secondary" data-a="polozka-nova">＋ Přidat položku</button>` : ""}</div></div>`;
+    if (!vse.length)
+      return `<section>${hlava}<p class="muted t-body-s">Zatím žádné položky.</p></section>`;
+    const radky = o.mistnosti
+      .map((m, mi) => {
+        const cela = m.polozky.every((i) => S.vyber.has(i.id));
+        const hlav = `<tr class="nv-mistnost">${terminy ? `<td class="nv-cb">${cb(`data-a="cb-mistnost" data-m="${mi}"`, cela, `Vybrat místnost ${esc(m.nazev)}`)}</td>` : ""}<td colspan="${sloupcu}">${esc(m.nazev)}</td></tr>`;
+        return (
+          hlav +
+          m.polozky
+            .map((i) => {
+              const on = S.vyber.has(i.id);
+              return `<tr class="row-link${on ? " nv-vybrano" : ""}" aria-expanded="false">${
+                terminy ? `<td class="nv-cb">${cb(`data-a="cb" data-id="${i.id}"`, on, "Vybrat položku")}</td>` : ""
+              }<td class="cell-strong nv-produkt"><span class="polozka-caret" aria-hidden="true">▸</span>${PRODUKT[i.p].nazev}</td><td class="num nv-c-rozmery">${i.s}${NB}×${NB}${i.v}</td>${
+                terminy ? `<td class="nv-datum">${i.dodani ? datum(i.dodani) : f === "k_naceneni" ? chybi() : "—"}</td>` : ""
+              }<td class="cell-muted">${i.pozn ? esc(i.pozn) : "—"}</td></tr>`;
+            })
+            .join("")
+        );
+      })
+      .join("");
+    const vsechny = vse.length && vse.every((i) => S.vyber.has(i.id));
+    return `<section id="nv-polozky">${hlava}<div class="table-wrap"><table class="table nv-tab"><thead><tr>${
+      terminy ? `<th class="nv-cb">${cb('data-a="cb-vse"', vsechny, "Vybrat všechny položky")}</th>` : ""
+    }<th>Produkt</th><th class="num nv-c-rozmery">Rozměry</th>${
+      terminy
+        ? `<th class="nv-datum"><span class="nv-th-akce">Dodání${ib("tuzka", "Zadat termín dodání všem položkám", 'data-a="edit" data-klic="zakazka:dodani"', "value-row-edit")}</span></th>`
+        : ""
+    }<th>Poznámka</th></tr></thead><tbody>${radky}</tbody></table></div></section>`;
+  }
+
+  function lista(o, d) {
+    if (S.vyber.size) {
+      const n = S.vyber.size;
+      // Zelené jen tehdy, když zakázka čeká na toho, kdo se dívá (K nacenění).
+      return `<div class="nv-akce"><button type="button" class="btn ${cekaNaDivaka(o, d) ? "btn-primary" : "btn-secondary"}" data-a="vyber-termin">Zadat termín dodání</button><button type="button" class="btn btn-ghost" data-a="vyber-zrusit">Zrušit výběr</button><span class="nv-akce-text">Vybráno ${n} z${NB}${polozky(o).length}</span></div>`;
+    }
+    const t = tlacitka(o, d);
+    return t.length ? `<div class="nv-akce">${t.join("")}</div>` : "";
+  }
+
+  function pc(o, d) {
+    const servis = [];
+    if (smeZrusit(o, d)) servis.push(zruseni());
+    // Smazání je vzácné a nevratné: šedé, stranou od Zrušit, s potvrzením.
+    servis.push(
+      `<button type="button" class="btn ${S.mazu ? "btn-danger" : "btn-ghost nv-smazat"}" data-a="smazat">${S.mazu ? "Opravdu nenávratně smazat?" : "Smazat…"}</button>`,
+    );
+    return `<div class="office">${RAIL}<div class="office-main"><header class="office-head"><div class="office-head-titles"><h1 class="office-title">${esc(
+      o.jmeno,
+    )}</h1><p class="office-subtitle">${esc(o.adresa)}</p></div><button type="button" class="bell" aria-label="Zprávy">${ico("zvonek", 21)}</button><button type="button" class="btn btn-secondary" data-a="ukazka">← Zpět na seznam</button></header><div class="office-body">${hlaskyHtml(
+      o,
+      d,
+    )}${osa(o)}<div class="nv-dve">${kartaZakazka(o, d)}${kartaZakaznik(o, d)}</div>${tabulka(o, d)}${fotky()}<div class="nv-servis">${servis.join(
+      "",
+    )}</div></div>${lista(o, d)}</div></div>`;
+  }
+
+  // --- telefon ----------------------------------------------------------------
+  function mistnosti(o, d) {
+    const f = o.faze;
+    const s = dodaniSouhrn(o);
+    const castecne = s.chybi > 0 && s.chybi < s.pocet;
+    const ruzne = s.ruzne.length > 1 || castecne;
+    const doplnuje = d.role === "kancelar" && f === "k_naceneni";
+    const karty = o.mistnosti
+      .map(
+        (m) =>
+          `<div class="card"><div class="card-pad" style="padding-bottom:6px"><span class="queue-title">${esc(m.nazev)}</span></div><div style="padding:0 6px 6px">${m.polozky
+            .map((i) => {
+              const sub = `${i.s}${NB}×${NB}${i.v}${NB}mm${i.pozn ? " · " + esc(i.pozn) : ""}${
+                ruzne && i.dodani ? ` · dodání ${datum(i.dodani)}` : castecne && doplnuje ? ` · <span class="nv-chybi">dodání nezadáno</span>` : ""
+              }`;
+              return `<div class="item-row"><a class="card-link" style="border-radius:var(--radius)" data-a="ukazka"><span style="flex:none;color:var(--c-text-muted)">${ico(
+                PRODUKT[i.p].ik,
+                24,
+              )}</span><span class="card-main"><span class="card-title" style="font-size:15px">${PRODUKT[i.p].nazev}</span><span class="card-sub">${sub}</span></span><span class="card-chevron" aria-hidden="true">›</span></a>${
+                f === "k_zamereni" ? ib("kopie", "Duplikovat položku", 'data-a="ukazka"', "item-dup") : ""
+              }</div>`;
+            })
+            .join("")}</div>${
+            f === "k_zamereni" ? `<a class="disclosure" style="color:var(--c-green-deep)" data-a="polozka-nova">＋ Položka do místnosti</a>` : ""
+          }</div>`,
+      )
+      .join("");
+    return `<section><h2 class="card-section-title">Místnosti</h2><div style="display:grid;gap:12px">${karty}${
+      o.mistnosti.length ? "" : `<p class="muted t-body-s">Zatím žádné položky.</p>`
+    }${f === "k_zamereni" ? `<a class="btn btn-secondary" data-a="polozka-nova">＋ Nová místnost / položka</a>` : ""}</div></section>`;
+  }
+
+  function tel(o, d) {
+    const ton = d.role === "kancelar" && o.faze === "k_zamereni" && !o.technici.length ? "todo" : TON[d.role][o.faze];
+    const nazev = d.role === "technik" && o.faze === "k_fakturaci" ? "Hotovo" : FAZE_NAZEV[o.faze];
+    const t = tlacitka(o, d);
+    return `<div class="tech"><div class="tech-bar"><a class="back-btn" data-a="ukazka">← Zakázky</a><span class="badge tone-${ton}">${glyf(ton)}${nazev}</span></div><div class="tech-body${
+      t.length ? " tech-body-footer" : ""
+    }"><div><h1 class="t-title" style="margin:4px 0 2px">${esc(o.jmeno)}</h1><p class="muted t-body-s" style="margin:0">${esc(o.adresa)}</p></div>${hlaskyHtml(o, d)}${kartaZakaznik(o, d)}${kartaZakazka(o, d)}${mistnosti(o, d)}${fotky()}${smeZrusit(o, d) ? zruseni() : ""}</div>${t.length ? `<div class="tech-footer">${t.join("")}</div>` : ""}</div>`;
+  }
+
+  // --- sheety (stejné komponenty jako v appce) --------------------------------
+  const MESICE = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
+  function sheetDatum(o, d) {
+    const sh = S.sheet;
+    const [y, m] = sh.mesic.split("-").map(Number);
+    const prvni = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+    const dni = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    let grid = ["po", "út", "st", "čt", "pá", "so", "ne"].map((x) => `<span class="calendar-dow">${x}</span>`).join("") + "<span></span>".repeat(prvni);
+    for (let i = 1; i <= dni; i++) {
+      const iso = `${y}-${String(m).padStart(2, "0")}-${String(i).padStart(2, "0")}`;
+      const cls = ["calendar-day", iso === DNES ? "calendar-day-today" : "", iso === sh.den ? "calendar-day-selected" : ""].join(" ");
+      grid += `<button type="button" class="${cls}" ${iso < DNES ? "disabled" : ""} aria-pressed="${iso === sh.den}" data-a="den" data-iso="${iso}">${i}</button>`;
+    }
+    const n = polozky(o).length;
+    const s = dodaniSouhrn(o);
+    let titul = { zamereni: "Termín zaměření", montaz: "Termín montáže", dodani: "Termín dodání" }[sh.cil];
+    let pozn = "";
+    if (sh.cil === "dodani" && n > 1) {
+      pozn = `Platí pro ${sklon(n, "", "všechny", "všech")} ${n}${NB}${sklon(n, "položku", "položky", "položek")}.`;
+      if (s.ruzne.length > 1) pozn += ` Přepíše ${s.ruzne.length} různé termíny.`;
+      else if (d.zar === "pc") pozn += " Různé termíny nastavíš zaškrtnutím v Položkách.";
+    }
+    if (sh.cil === "vyber") {
+      const v = S.vyber.size;
+      titul = `Termín dodání pro ${v}${NB}${sklon(v, "položku", "položky", "položek")}`;
+    }
+    const cas =
+      sh.cil === "zamereni"
+        ? `<div class="time-block"><span class="field-label">Čas (nepovinný)</span><div class="chips">${["8:00", "9:00", "10:00", "12:00", "14:00", "16:00"]
+            .map((c) => `<button type="button" class="chip ${sh.cas === c ? "chip-active" : ""}" data-a="cas" data-cas="${c}">${c}</button>`)
+            .join("")}</div><input type="time" class="time-exact" id="nv-cas" value="${sh.cas ? sh.cas.padStart(5, "0") : ""}" aria-label="Přesný čas"></div>`
+        : "";
+    return `<div class="sheet-backdrop" data-a="sheet-zavrit"><div class="sheet sheet-date" role="dialog" aria-modal="true" aria-label="${titul}"><div class="sheet-head"><span class="sheet-title">${titul}</span><button type="button" class="sheet-close" aria-label="Zavřít" data-a="sheet-zavrit">✕</button></div><div class="sheet-scroll">${
+      pozn ? `<p class="nv-sheet-pozn">${pozn}</p>` : ""
+    }<div class="chips">${(sh.cil === "dodani" || sh.cil === "vyber"
+      ? [
+          ["Za 2 týdny", 14],
+          ["Za 4 týdny", 28],
+          ["Za 6 týdnů", 42],
+        ]
+      : [
+          ["Dnes", 0],
+          ["Zítra", 1],
+          ["Za týden", 7],
+        ]
+    )
+      .map(([t, dni]) => `<button type="button" class="chip ${sh.den === plus(DNES, dni) ? "chip-active" : ""}" data-a="den" data-iso="${plus(DNES, dni)}">${t}</button>`)
+      .join("")}</div><div class="calendar-body"><div class="calendar-head"><button type="button" class="calendar-nav" aria-label="Předchozí měsíc" data-a="mesic" data-o="-1" ${
+      sh.mesic <= DNES.slice(0, 7) ? "disabled" : ""
+    }>‹</button><span class="calendar-month">${MESICE[m - 1]} ${y}</span><button type="button" class="calendar-nav" aria-label="Další měsíc" data-a="mesic" data-o="1">›</button></div><div class="calendar-grid">${grid}</div></div>${cas}</div><div class="sheet-foot"><p class="sheet-picked">${
+      sh.den ? datumCas(sh.den, sh.cil === "zamereni" ? sh.cas : "") : "Vyber den"
+    }</p><button type="button" class="btn btn-primary btn-block" data-a="sheet-ulozit" ${sh.den ? "" : "disabled"}>Uložit termín</button></div></div></div>`;
+  }
+
+  const LIDE = ["Darina Konderlová", "Jakub Svoboda", "Lukáš Svoboda", "Marek Konderla"];
+  function sheetVolby() {
+    const sh = S.sheet;
+    if (sh.typ === "technici") {
+      return `<div class="sheet-backdrop" data-a="sheet-zavrit"><div class="sheet" role="dialog" aria-modal="true"><div class="sheet-head"><span class="sheet-title">Technici zakázky</span><button type="button" class="sheet-close" aria-label="Zavřít" data-a="sheet-zavrit">✕</button></div><div class="sheet-options">${LIDE.map(
+        (l) => {
+          const on = sh.vyber.has(l);
+          return `<button type="button" role="checkbox" aria-checked="${on}" class="sheet-option ${on ? "sheet-option-selected" : ""}" data-a="volba" data-v="${l}"><span class="sheet-check" aria-hidden="true">${on ? "✓" : ""}</span>${l}</button>`;
+        },
+      ).join("")}</div><div class="sheet-foot"><button type="button" class="btn btn-primary" data-a="sheet-ulozit">Hotovo (${sh.vyber.size})</button></div></div></div>`;
+    }
+    if (sh.typ === "zruseni") {
+      return `<div class="sheet-backdrop" data-a="sheet-zavrit"><div class="sheet" role="dialog" aria-modal="true" aria-label="Zrušit zakázku"><div class="sheet-head"><span class="sheet-title">Zrušit zakázku</span><button type="button" class="sheet-close" aria-label="Zavřít" data-a="sheet-zavrit">✕</button></div><div class="sheet-scroll"><label class="field"><span class="field-label">Důvod zrušení</span><textarea id="nv-duvod" rows="3">${esc(
+        sh.duvod,
+      )}</textarea></label></div><div class="sheet-foot"><button type="button" class="btn btn-danger btn-block" data-a="zrusit-potvrdit">Zrušit zakázku</button></div></div></div>`;
+    }
+    if (sh.typ === "typ") {
+      return `<div class="sheet-backdrop" data-a="sheet-zavrit"><div class="sheet" role="dialog" aria-modal="true"><div class="sheet-head"><span class="sheet-title">Typ zakázky</span><button type="button" class="sheet-close" aria-label="Zavřít" data-a="sheet-zavrit">✕</button></div><div class="sheet-options">${[
+        ["nova", "Nová"],
+        ["oprava", "Oprava"],
+      ]
+        .map(([v, t]) => {
+          const on = S.o.typ === v;
+          return `<button type="button" role="radio" aria-checked="${on}" class="sheet-option ${on ? "sheet-option-selected" : ""}" data-a="typ" data-v="${v}"><span class="sheet-check" aria-hidden="true">${on ? "✓" : ""}</span>${t}</button>`;
+        })
+        .join("")}</div></div></div>`;
+    }
+    // podklady pro dodavatele
+    const kusu = (p) => polozky(S.o).filter((i) => i.p === p).length;
+    const soubory = [
+      ["CSV pro Jack West · SEL-15", kusu("sel")],
+      ["CSV pro Jack West · ESD", kusu("esd")],
+    ].filter(([, n]) => n);
+    return `<div class="sheet-backdrop" data-a="sheet-zavrit"><div class="sheet" role="dialog" aria-modal="true"><div class="sheet-head"><span class="sheet-title">Podklady pro dodavatele</span><button type="button" class="sheet-close" aria-label="Zavřít" data-a="sheet-zavrit">✕</button></div><div class="sheet-options">${soubory
+      .map(([t, n]) => `<button type="button" class="nv-soubor" data-a="stahnout"><span>${t}<small>${n}${NB}${sklon(n, "položka", "položky", "položek")}</small></span><span aria-hidden="true">↓</span></button>`)
+      .join("")}<button type="button" class="nv-soubor" data-a="stahnout"><span>XML pro dodavatele<small>všechny položky</small></span><span aria-hidden="true">↓</span></button></div></div></div>`;
+  }
+
+  // --- vykreslení náhledu -----------------------------------------------------
+  const $ = (s) => document.querySelector(s);
+  let toastCas = 0;
+
+  function kresli() {
+    const d = divak();
+    const o = S.o;
+    if (blokace(o, d).length) S.melChybet = true;
+    const obsah = $("#nv-obsah");
+    const y = obsah.scrollTop;
+    let html = d.zar === "pc" ? pc(o, d) : tel(o, d);
+    if (S.sheet) html += S.sheet.typ === "datum" ? sheetDatum(o, d) : sheetVolby();
+    if (S.toast) html += `<div class="toast-stack" role="status"><div class="toast">${esc(S.toast)}</div></div>`;
+    obsah.innerHTML = html;
+    obsah.scrollTop = y;
+    const pole = $("#nv-pole");
+    if (pole) {
+      pole.focus();
+      const n = pole.value.length;
+      try {
+        pole.setSelectionRange(n, n);
+      } catch (e) {
+        /* e-mail a tel výběr nepodporují */
+      }
+    }
+    const duvod = $("#nv-duvod");
+    if (duvod) {
+      duvod.focus();
+      duvod.setSelectionRange(duvod.value.length, duvod.value.length);
+    }
+  }
+
+  function rozmery() {
+    const d = divak();
+    const ram = $("#nv-ram");
+    const obal = $("#nv-ram-obal");
+    const scena = $("#nv-scena");
+    const W = S.sirka;
+    const H = d.zar === "pc" ? 900 : 844;
+    ram.className = `vp ${d.zar === "pc" ? "vp-mouse" : "vp-touch"}${S.cela ? " vp-cela" : ""}`;
+    ram.style.width = W + "px";
+    ram.style.setProperty("--vp-h", H + "px");
+    ram.style.height = S.cela ? "auto" : H + "px";
+    const dostupna = scena.clientWidth;
+    let k = Math.min(1, dostupna / W);
+    if (S.zoom) k = Math.max(k, 0.62);
+    ram.style.transform = k === 1 ? "none" : `scale(${k})`;
+    obal.style.width = Math.round(W * k) + "px";
+    obal.style.height = Math.round(ram.offsetHeight * k) + "px";
+    const popis = $("#nv-popisek");
+    if (popis) {
+      const pct = Math.round(k * 100);
+      popis.textContent = `${d.popis} · ${W} px${pct < 100 ? ` · zmenšeno na ${pct} %` : " · skutečná velikost"}`;
+    }
+    const zoomBtn = $("#nv-zoom");
+    if (zoomBtn) {
+      zoomBtn.hidden = dostupna / W >= 0.62;
+      zoomBtn.textContent = S.zoom ? "Vejít do šířky" : "Zvětšit";
+    }
+  }
+
+  function vse() {
+    kresli();
+    rozmery();
+  }
+
+  function toast(t) {
+    S.toast = t;
+    kresli();
+    clearTimeout(toastCas);
+    toastCas = setTimeout(() => {
+      S.toast = "";
+      kresli();
+    }, 2600);
+  }
+
+  // --- ovládání nad náhledem --------------------------------------------------
+  function skupina(nazev, volby, aktivni, akce) {
+    return `<div class="ov-skupina"><span class="ov-nazev">${nazev}</span><div class="ov-volby" role="group" aria-label="${nazev}">${volby
+      .map(([v, t]) => `<button type="button" class="ov-chip" aria-pressed="${String(v) === String(aktivni)}" data-o="${akce}" data-v="${v}">${t}</button>`)
+      .join("")}</div></div>`;
+  }
+  function ovladani() {
+    const d = divak();
+    const varianty = variantyPro(S.faze, d);
+    $("#nv-ovladani").innerHTML =
+      skupina("Kdo se dívá", Object.entries(DIVAK).map(([k, v]) => [k, v.popis]), S.kdo, "kdo") +
+      skupina("Stav", [...FAZE, "zruseno"].map((f) => [f, FAZE_NAZEV[f]]), S.faze, "faze") +
+      (varianty.length ? skupina("Varianta", varianty, S.varianta, "varianta") : "") +
+      skupina("Šířka", SIRKY[d.zar].map((s) => [s, s + " px"]), S.sirka, "sirka") +
+      `<div class="ov-skupina"><span class="ov-nazev">Zátěž</span><div class="ov-volby"><button type="button" class="ov-chip" aria-pressed="${S.nejhorsi}" data-o="nejhorsi">Nejhorší případ</button></div></div>` +
+      skupina("Náhled", [["", "Okno"], ["1", "Celá stránka"]], S.cela ? "1" : "", "cela");
+  }
+
+  function novyScenar() {
+    S.o = zakazka(S.faze, S.varianta, S.nejhorsi);
+    S.vyber = new Set();
+    S.edit = null;
+    S.sheet = null;
+    S.mazu = false;
+    S.melChybet = false;
+    S.toast = "";
+  }
+
+  /** Jediný vstup pro ovládání i pro snímkovací skripty. */
+  function nastav(zmeny) {
+    const predZar = divak().zar;
+    Object.assign(S, zmeny);
+    const zar = divak().zar;
+    if ("faze" in zmeny && !("varianta" in zmeny)) S.varianta = (VARIANTY[S.faze][0] || [""])[0];
+    if (zar !== predZar && !("sirka" in zmeny)) S.sirka = zar === "pc" ? 1440 : SIRKY.tel.filter((s) => s <= Math.max(window.innerWidth, 390)).pop();
+    if (zar !== predZar) S.vyber = new Set();
+    let jinaVarianta = false;
+    if (divak().role === "technik" && S.faze === "k_zamereni" && JEN_KANCELAR.has(S.varianta)) {
+      S.varianta = "zamereno";
+      jinaVarianta = true;
+    }
+    if ("faze" in zmeny || "varianta" in zmeny || "nejhorsi" in zmeny || jinaVarianta) novyScenar();
+    S.edit = null;
+    S.sheet = null;
+    ovladani();
+    vse();
+    $("#nv-obsah").scrollTop = 0;
+  }
+
+  // --- akce v náhledu ---------------------------------------------------------
+  function najdiRadek(klic) {
+    const [karta, k] = klic.split(":");
+    const radky = karta === "zakazka" ? radkyZakazky(S.o, divak()) : radkyZakaznika(S.o, divak());
+    return radky.find((r) => r.k === k);
+  }
+
+  function otevri(klic) {
+    const r = najdiRadek(klic);
+    if (!r || !r.edit) return;
+    const k = klic.split(":")[1];
+    if (r.edit === "datum") {
+      const den = k === "zamereni" ? S.o.zamereni : k === "montaz" ? S.o.montaz : dodaniSouhrn(S.o).ruzne.length === 1 ? dodaniSouhrn(S.o).od : null;
+      S.sheet = { typ: "datum", cil: k, den, cas: k === "zamereni" ? S.o.zamereniCas : "", mesic: (den && den >= DNES ? den : DNES).slice(0, 7) };
+    } else if (r.edit === "technici") S.sheet = { typ: "technici", vyber: new Set(S.o.technici) };
+    else if (r.edit === "typ") S.sheet = { typ: "typ" };
+    else S.edit = klic;
+    kresli();
+    document.querySelector(`#nv-obsah [data-row="${klic}"]`)?.scrollIntoView({ block: "nearest" });
+  }
+
+  function uloz() {
+    const pole = $("#nv-pole");
+    if (!pole || !S.edit) return;
+    const [, k] = S.edit.split(":");
+    const r = najdiRadek(S.edit);
+    let v = pole.value.trim();
+    if (r.edit === "castka") {
+      if (v === "") v = "";
+      else {
+        const c = castka(v);
+        if (c === null) {
+          toast("Částku napiš číslem, nejvýš na haléře. Třeba 30806,50.");
+          return;
+        }
+        v = c;
+      }
+    }
+    S.o[k] = v;
+    S.edit = null;
+    kresli();
+  }
+
+  /** Klik na to, co chybí, vede rovnou na místo, kde se to doplní. */
+  function jdiNa(k) {
+    const o = S.o;
+    const d = divak();
+    if (k === "zakaznik") return otevri("zakaznik:" + ["jmeno", "telefon", "email", "adresa"].find((x) => !o[x]));
+    if (k === "polozka") return toast("Otevře se formulář položky. Ten se nemění.");
+    if (k === "cenaPrace") return otevri("zakazka:cenaPrace");
+    if (k === "cenaZak") return otevri("zakazka:cenaZak");
+    if (k === "faktura") return otevri("zakazka:faktura");
+    if (k === "technik") return otevri("zakazka:technik");
+    if (k === "montaz") return otevri("zakazka:montaz");
+    if (k === "podpis") return toast("Otevře se obrazovka podpisu. Ta se nemění.");
+    if (k === "dodani") {
+      const s = dodaniSouhrn(o);
+      // Část položek termín má: na PC rovnou vyber ty zbylé.
+      if (s.chybi && s.chybi < s.pocet && d.zar === "pc") {
+        S.vyber = new Set(polozky(o).filter((i) => !i.dodani).map((i) => i.id));
+        kresli();
+        const prvni = document.querySelector("#nv-obsah tr.nv-vybrano");
+        prvni?.scrollIntoView({ block: "center" });
+        return;
+      }
+      return otevri("zakazka:dodani");
+    }
+  }
+
+  function posun(kam) {
+    const o = S.o;
+    if (kam === "k_fakturaci") {
+      o.podepsano = o.montaz;
+      toast("V appce teď zákazník podepíše. Tady rovnou K fakturaci.");
+    } else toast(kam === "k_naceneni" ? "Odesláno k nacenění" : `Posunuto na „${FAZE_NAZEV[kam]}“`);
+    o.faze = kam;
+    S.faze = kam;
+    S.varianta = "";
+    S.vyber = new Set();
+    S.melChybet = false;
+    ovladani();
+    kresli();
+    $("#nv-obsah").scrollTop = 0;
+  }
+
+  function akce(a, el) {
+    const o = S.o;
+    switch (a) {
+      case "edit":
+        return otevri(el.dataset.klic);
+      case "ulozit":
+        return uloz();
+      case "chip":
+        return jdiNa(el.dataset.k);
+      case "posun":
+        return posun(el.dataset.k);
+      case "kal":
+        return toast("Termín se stáhne jako událost do kalendáře.");
+      case "kopie":
+        return toast("Zkopírováno");
+      case "ukazka":
+        return toast("V návrhu jen na ukázku. V appce beze změny.");
+      case "polozka-nova":
+        return toast("Otevře se formulář položky. Ten se nemění.");
+      case "list":
+        return toast("Stáhne se montážní list (PDF).");
+      case "stahnout":
+        S.sheet = null;
+        return toast("Soubor se stáhne.");
+      case "podklady":
+        S.sheet = { typ: "podklady" };
+        return kresli();
+      case "obnovit":
+        o.faze = o.zrusenoV;
+        S.faze = o.faze;
+        S.varianta = "prazdne";
+        ovladani();
+        return toast("Zakázka obnovená. Vrací se tam, kde byla.");
+      case "zrusit":
+        S.sheet = { typ: "zruseni", duvod: "" };
+        return kresli();
+      case "zrusit-potvrdit": {
+        const duvod = $("#nv-duvod").value.trim();
+        if (!duvod) return toast("Napiš důvod zrušení.");
+        S.sheet = null;
+        Object.assign(o, { zrusenoV: o.faze, zrusil: divak().jmeno, zrusenoKdy: DNES, duvod, faze: "zruseno" });
+        S.faze = "zruseno";
+        S.varianta = "";
+        S.vyber = new Set();
+        ovladani();
+        return toast("Zakázka zrušená");
+      }
+      case "smazat":
+        if (S.mazu) {
+          S.mazu = false;
+          return toast("V návrhu se nemaže.");
+        }
+        S.mazu = true;
+        setTimeout(() => {
+          S.mazu = false;
+          kresli();
+        }, 3000);
+        return kresli();
+      // výběr položek
+      case "cb":
+        S.vyber.has(el.dataset.id) ? S.vyber.delete(el.dataset.id) : S.vyber.add(el.dataset.id);
+        return kresli();
+      case "cb-mistnost": {
+        const m = o.mistnosti[Number(el.dataset.m)].polozky;
+        const cela = m.every((i) => S.vyber.has(i.id));
+        m.forEach((i) => (cela ? S.vyber.delete(i.id) : S.vyber.add(i.id)));
+        return kresli();
+      }
+      case "cb-vse": {
+        const v = polozky(o);
+        S.vyber = v.every((i) => S.vyber.has(i.id)) ? new Set() : new Set(v.map((i) => i.id));
+        return kresli();
+      }
+      case "vyber-zrusit":
+        S.vyber = new Set();
+        return kresli();
+      case "vyber-termin":
+        S.sheet = { typ: "datum", cil: "vyber", den: null, cas: "", mesic: DNES.slice(0, 7) };
+        return kresli();
+      // sheety
+      case "sheet-zavrit":
+        S.sheet = null;
+        return kresli();
+      case "den":
+        S.sheet.den = el.dataset.iso;
+        S.sheet.mesic = el.dataset.iso.slice(0, 7);
+        return kresli();
+      case "cas":
+        S.sheet.cas = S.sheet.cas === el.dataset.cas ? "" : el.dataset.cas;
+        return kresli();
+      case "mesic": {
+        const [y, m] = S.sheet.mesic.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1 + Number(el.dataset.o), 1));
+        S.sheet.mesic = dt.toISOString().slice(0, 7);
+        return kresli();
+      }
+      case "volba":
+        S.sheet.vyber.has(el.dataset.v) ? S.sheet.vyber.delete(el.dataset.v) : S.sheet.vyber.add(el.dataset.v);
+        return kresli();
+      case "typ":
+        o.typ = el.dataset.v;
+        S.sheet = null;
+        return toast(`Typ: ${o.typ === "oprava" ? "Oprava" : "Nová"}`);
+      case "sheet-ulozit": {
+        const sh = S.sheet;
+        S.sheet = null;
+        if (sh.typ === "technici") {
+          o.technici = LIDE.filter((l) => sh.vyber.has(l));
+          return kresli();
+        }
+        if (sh.cil === "zamereni") {
+          o.zamereni = sh.den;
+          o.zamereniCas = sh.cas;
+          return toast(`Zaměření ${datumCas(sh.den, sh.cas)}`);
+        }
+        if (sh.cil === "montaz") {
+          o.montaz = sh.den;
+          return toast(`Termín montáže ${datum(sh.den)}`);
+        }
+        if (sh.cil === "dodani") {
+          polozky(o).forEach((i) => (i.dodani = sh.den));
+          return toast(`Termín dodání ${datum(sh.den)}`);
+        }
+        const n = S.vyber.size;
+        polozky(o).forEach((i) => S.vyber.has(i.id) && (i.dodani = sh.den));
+        S.vyber = new Set();
+        return toast(`Termín dodání ${datum(sh.den)} u${NB}${n}${NB}${sklon(n, "položky", "položek", "položek")}`);
+      }
+    }
+  }
+
+  function start() {
+    const obsah = $("#nv-obsah");
+    obsah.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-a]");
+      if (!el || !obsah.contains(el)) return;
+      // Klik do sheetu ho nezavírá, jen klik na pozadí nebo křížek.
+      if (el.dataset.a === "sheet-zavrit" && el.classList.contains("sheet-backdrop") && e.target !== el) return;
+      if (el.tagName === "A") e.preventDefault();
+      akce(el.dataset.a, el);
+    });
+    obsah.addEventListener("input", (e) => {
+      if (e.target.id === "nv-duvod" && S.sheet) S.sheet.duvod = e.target.value;
+    });
+    obsah.addEventListener("change", (e) => {
+      if (e.target.id !== "nv-cas" || !S.sheet) return;
+      S.sheet.cas = e.target.value.replace(/^0/, "");
+      kresli();
+    });
+    obsah.addEventListener("keydown", (e) => {
+      if (e.target.id !== "nv-pole") return;
+      if (e.key === "Enter" && e.target.tagName === "INPUT") uloz();
+      if (e.key === "Escape") {
+        S.edit = null;
+        kresli();
+      }
+    });
+    $("#nv-ovladani").addEventListener("click", (e) => {
+      const el = e.target.closest("[data-o]");
+      if (!el) return;
+      const o = el.dataset.o;
+      if (o === "nejhorsi") return nastav({ nejhorsi: !S.nejhorsi });
+      if (o === "cela") return nastav({ cela: el.dataset.v === "1" });
+      nastav({ [o]: o === "sirka" ? Number(el.dataset.v) : el.dataset.v });
+    });
+    $("#nv-zoom")?.addEventListener("click", () => {
+      S.zoom = !S.zoom;
+      rozmery();
+    });
+    // Odkazy „ukaž" v textu návrhu přepnou náhled na daný stav.
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-ukaz]");
+      if (!el) return;
+      e.preventDefault();
+      // Každé „Ukaž" začíná z běžných dat v okně, ať nezdědí zátěž z předchozího.
+      nastav({ nejhorsi: false, cela: false, ...JSON.parse(el.dataset.ukaz) });
+      $("#nahled").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    // Snímky dnešní appky: klik zvětší snímek na místě (odkaz ven by v artifactu nefungoval).
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest(".st-snimky figure");
+      if (fig) fig.classList.toggle("st-velky");
+    });
+    window.addEventListener("resize", rozmery);
+    // Na úzké obrazovce začni telefonem: PC náhled by byl čtvrtinový.
+    const uzke = window.innerWidth < 760;
+    S.kdo = uzke ? "technik-tel" : "kancelar-pc";
+    S.faze = uzke ? "k_zamereni" : "k_naceneni";
+    S.varianta = uzke ? "zamereno" : "prazdne";
+    // Telefon: největší rámeček, který se na obrazovku vejde 1:1.
+    S.sirka = uzke ? SIRKY.tel.filter((s) => s <= window.innerWidth).pop() || 320 : 1440;
+    novyScenar();
+    ovladani();
+    vse();
+    // písma se dotáhnou později a změní výšku rámečku
+    document.fonts?.ready.then(rozmery);
+  }
+
+  window.D02 = { nastav, stav: S, hlasky: () => hlasky(S.o, divak()) };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+
+</script>

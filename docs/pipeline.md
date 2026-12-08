@@ -101,7 +101,8 @@ formulářů a konfigurátor, exporty, rutiny, drobná změna ve schváleném vz
 
 | Návrh | Issue | Stav | Schváleno |
 |---|---|---|---|
-| D01 detail zakázky | #10 | návrh hotový, čeká na schválení · [artifact](https://claude.ai/artifact/1yKxHQBUWrVKXwAaYrsoR6) · `docs/navrhy/d01-detail-zakazky/` | – |
+| D01 detail zakázky | #10 | **neschváleno** (feedback v #14), nahrazuje ho D02 · [artifact](https://claude.ai/artifact/1yKxHQBUWrVKXwAaYrsoR6) · `docs/navrhy/d01-detail-zakazky/` | – |
+| D02 detail zakázky | #14 | návrh hotový, čeká na schválení · [artifact](https://claude.ai/artifact/Xsvzgw17ym98uBT2CAxWpm) · `docs/navrhy/d02-detail-zakazky/` | – |
 
 ## Lane
 
@@ -131,6 +132,7 @@ S stavba · D návrh · H oprava · R revize · P výkon · L drobná úprava pr
 
 | L02 | Odhlášení i pro technika | #8 | A | – | – | test + e2e | hotovo |
 | H01 | Opravy z provozu (zrušené, podpis, kalendář, ceny, štítek) | #9 | A | #8 | – | test + e2e | hotovo |
-| D01 | Návrh: přehlednější detail zakázky | #10 | – | – | – | – | hotovo, čeká na schválení |
+| D01 | Návrh: přehlednější detail zakázky | #10 | – | – | – | – | hotovo, neschváleno |
+| D02 | Návrh detailu zakázky – domyšlená verze | #14 | – | #10 | – | – | hotovo, čeká na schválení |
 
 Tabulka je jen snímek. Pravdu drží issue.

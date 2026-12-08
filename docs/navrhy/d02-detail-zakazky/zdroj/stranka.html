@@ -1,0 +1,228 @@
+<title>Detail zakázky D02</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Space+Grotesk:wght@500..700&display=swap">
+<style>
+/*CSS*/
+</style>
+
+<div class="st-obal">
+
+<header class="st-text">
+  <p class="st-nad">Anse · návrh D02 · issue #14 · 8. 12. 2026</p>
+  <h1>Detail zakázky</h1>
+  <p class="st-uvod">Všechny údaje zakázky jsou <strong>řádky s tužkou</strong>, stejně jako dnes u zákazníka. Na PC stojí karty Zakázka a Zákazník vedle sebe, na telefonu pod sebou. <strong>Stav je na obrazovce jednou</strong> a upozornění jsou nad obsahem, od toho, co brání posunu, po informace. <strong>Hlavní krok je dole v liště</strong> jako na telefonu a zelený je jen tehdy, když zakázka čeká na toho, kdo se dívá. Pravý panel mizí.</p>
+  <nav class="st-skok" aria-label="Části návrhu">
+    <a href="#nahled">Náhled</a>
+    <a href="#proc">Proč takhle</a>
+    <a href="#otazky">4 otázky ano/ne</a>
+    <a href="#stavba">Stavba</a>
+    <a href="#dnes">Dnešní appka</a>
+  </nav>
+</header>
+
+<section class="st-nahled" id="nahled" aria-label="Náhled návrhu">
+  <div class="ov" id="nv-ovladani"></div>
+  <div class="st-popisek"><span id="nv-popisek"></span><button type="button" id="nv-zoom" hidden>Zvětšit</button></div>
+  <div id="nv-scena"><div id="nv-ram-obal"><div id="nv-ram" class="vp"><div id="nv-obsah" class="vp-scroll"></div></div></div></div>
+  <p class="st-muted st-maly" style="max-width:74ch;margin:0 auto;text-align:center">Náhled je klikací a kreslí ho styly appky. Tužka upraví údaj, čip v upozornění tě dovede na místo, tlačítko dole posune zakázku dál. Data jsou smyšlená.</p>
+</section>
+
+<section class="st-text" id="proc">
+  <h2>Proč takhle</h2>
+  <p>Nejdřív jsem sepsal, co kdo na detailu dělá. Pak jsem zkusil čtyři různá rozvržení a jedno vybral. Níž je odpověď na každou tvoji připomínku, směry, které prohrály, a ústupky.</p>
+
+  <h3>Co kdo na detailu dělá</h3>
+  <div class="st-tab-obal"><table class="st-tab st-tab-sklad">
+    <thead><tr><th>Fáze</th><th>Kancelář</th><th>Technik</th></tr></thead>
+    <tbody>
+      <tr><td class="st-cislo">K zaměření</td><td data-l="Kancelář">Přidělí technika, domluví termín, opraví údaj. Někdy měří sama.</td><td data-l="Technik">Volá, jede, doplní zákazníka, zadá položky a cenu práce, odešle.</td></tr>
+      <tr><td class="st-cislo">K nacenění</td><td data-l="Kancelář">Přepíše položky dodavateli, zadá cenu a termíny dodání, vybere, kdo montuje, objedná.</td><td data-l="Technik">Čeká.</td></tr>
+      <tr><td class="st-cislo">K montáži</td><td data-l="Kancelář">Hlídá dodání. Když se posune, změní termín.</td><td data-l="Technik">Domluví montáž, namontuje, nechá podepsat.</td></tr>
+      <tr><td class="st-cislo">K fakturaci, Hotovo</td><td data-l="Kancelář">Zapíše číslo faktury, uzavře, stáhne montážní list.</td><td data-l="Technik">Nic.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Z toho plyne: kancelář potřebuje <strong>termíny, ceny a co chybí</strong> na jednom místě v každé fázi. Technik potřebuje <strong>zavolat, dojet a vidět termín</strong>. Oba mění jednotlivé údaje, ne celé formuláře.</p>
+
+  <h3>Tvoje připomínky a jak jsou vyřešené</h3>
+  <div class="st-tab-obal"><table class="st-tab st-tab-sklad">
+    <thead><tr><th>#</th><th>Řekl jsi</th><th>V návrhu</th><th></th></tr></thead>
+    <tbody>
+      <tr><td class="st-cislo">1</td><td><q>Návrhy jsou neadekvátně velké, telefon širší než obrazovka.</q></td><td>Náhled je jeden a ve skutečné velikosti. Když se nevejde, zmenší se celý a napíše, o kolik. Stránka nikdy není širší než obrazovka.</td><td></td></tr>
+      <tr><td class="st-cislo">2</td><td><q>Na telefonu je zbytečné dělení do dlaždic.</q></td><td>Řádky pod sebou. Dlaždice nejsou ani na PC.</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"technik-tel","faze":"k_zamereni","varianta":"zamereno"}'>Ukaž</button></td></tr>
+      <tr><td class="st-cislo">3</td><td><q>Tag stavu dvakrát.</q></td><td>Stav je jednou. Na PC ho nese osa kroků, na telefonu odznak v horní liště. V kartách ani u jména není.</td><td></td></tr>
+      <tr><td class="st-cislo">4</td><td><q>Velké CTA vpravo, hlavní obsah je vlevo. Proč CTA?</q></td><td>Hlavní krok je dole vlevo pod obsahem, stejně jako patka na telefonu. Zelený je jen tehdy, když zakázka čeká na toho, kdo se dívá. Jinak je to obyčejné bílé tlačítko. <strong>Proč dole a ne nahoře:</strong> nahoře by ho u 40 položek obsah odroloval. Lišta drží u spodního okraje okna, takže je krok vidět pořád.</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"spolecny"}'>Ukaž</button> <button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"prazdne","nejhorsi":true}'>Ukaž u 40 položek</button></td></tr>
+      <tr><td class="st-cislo">5</td><td><q>Hláška v tagu, celé to poskočí. Má být nad tím.</q></td><td>Upozornění jsou nad obsahem, mimo stav i karty. Řádek má 48 px a ikona sedí vždy na prvním řádku. Co chybí, jsou čipy v jednom řádku. Po doplnění posledního údaje řádek nezmizí, změní se na „Nic nechybí.“</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"prazdne"}'>Ukaž</button></td></tr>
+      <tr><td class="st-cislo">6</td><td><q>Smaž clutter „bez čísla, 14 položek“.</q></td><td>Pryč. Počet položek je jen u nadpisu Položky. Číslo zakázky se neukazuje, dnes ho ani nejde zadat.</td><td></td></tr>
+      <tr><td class="st-cislo">7</td><td><q>Proč není čas i datum na jednom řádku?</q></td><td>Jeden tvar všude: „9. 12. 2026, 9:30“. Datum s časem se nerozdělí ani na 320 px. Rozsah dvou dat se tam zlomí jen za pomlčkou.</td><td></td></tr>
+      <tr><td class="st-cislo">8</td><td><q>Každá dlaždice má pod sebou text.</q></td><td>Žádné podtexty. Prázdný údaj je „—“. Co brání posunu, je oranžové „nezadáno“, a jen pro toho, kdo to má doplnit. Pryč jsou i vysvětlivky pod Fotkami a Položkami.</td><td></td></tr>
+      <tr><td class="st-cislo">9</td><td><q>Na tahu změníme na Čeká na.</q></td><td>V návrhu je jen „Čeká na technika.“ a „Čeká na kancelář.“</td><td></td></tr>
+      <tr><td class="st-cislo">10</td><td><q>Nejsi technik: bez jmen, šedivě, ať se dobře stackují.</q></td><td>„Nejsi technik této zakázky.“ Šedý řádek bez jmen. Tři hlášky najednou drží stejnou výšku a pořadí.</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_zamereni","varianta":"pred"}'>Ukaž</button></td></tr>
+      <tr><td class="st-cislo">11</td><td><q>Chybí mi, jak upravovat. Řádky byly lepší.</q></td><td>Každý údaj, který jde změnit, má tužku na konci řádku. Datum otevře kalendář, technik výběr lidí, cena a poznámka se píšou přímo v řádku. <strong>Řádek bez tužky není zapomenutý.</strong> Je to údaj, který se v té fázi nemění: proběhlé zaměření, podpis, montáž před objednáním. Technik navíc nemění termín dodání a přidělení.</td><td></td></tr>
+      <tr><td class="st-cislo">12</td><td><q>Přehledný layout, souhrn jako v CRM, decentně.</q></td><td>Souhrn je karta Zakázka: termíny, lidé, ceny a poznámka vždy ve stejném pořadí na stejném místě. Zákazník, položky a fotky zůstávají, jak je znají.</td><td></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Proč se na telefonu řádky rozpadly</h3>
+  <div class="st-dukaz">
+    <figure><img src="snimky/karta-zakazka-dnes.png" alt="Karta Zakázka v dnešní appce na telefonu: ikona kalendáře sedí uprostřed řádku, texty se lámou" width="358" height="470"><figcaption>Dnes · telefon 390 px</figcaption></figure>
+    <figure><img src="snimky/karta-zakazka-navrh.png" alt="Karta Zakázka v návrhu na telefonu: řádky vyplní kartu, ikony jsou u pravého okraje" width="358" height="470"><figcaption>Návrh · telefon 390 px</figcaption></figure>
+    <div>
+      <p><strong>Příčina je v appce, ne jen v návrhu.</strong> Každý řádek má dnes tři pevná místa pro ikony po 44 px, i když jich potřebuje míň. Na telefonu 390 px to z 324 px řádku ukrojí 132 px. Hodnotě zbude 180 px, na 320 px jen 110.</p>
+      <p>Karta Zakázka má nejvýš dvě akce. Třetina řádku je proto prázdná, text se láme a kalendář sedí na prvním místě, 88 px od kraje. Včerejší návrh to zhoršil: prázdná místa vynechal, takže osamocená ikona skočila úplně doleva.</p>
+      <p><strong>Oprava má dvě pravidla.</strong> Počet míst pro ikony určuje karta: Zakázka má dva (kalendář, tužka), Zákazník tři na PC a dva na telefonu. A akce se řadí od pravého kraje: tužka je vždy poslední, prázdné místo je jen vlevo. Hodnota má na 390 px 224 px místo 180.</p>
+    </div>
+  </div>
+
+  <h3>Čtyři směry a proč vyhrál první</h3>
+  <div class="st-smery">
+    <article class="st-smer st-smer-vybrany">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Skica: upozornění, osa, dvě karty s řádky, tabulka, lišta dole">
+        <rect x="0" y="0" width="28" height="150" fill="#fff"/><rect x="28" y="0" width="212" height="14" fill="#fff"/>
+        <rect x="36" y="20" width="196" height="8" rx="3" fill="#fff3dd" stroke="#f2e0bd"/>
+        <path d="M40 36h188" stroke="#c9d4d1"/><circle cx="42" cy="36" r="3" fill="#0dc28b"/><circle cx="88" cy="36" r="3" fill="#0f1a17"/><circle cx="134" cy="36" r="3" fill="#fff" stroke="#c9d4d1"/><circle cx="180" cy="36" r="3" fill="#fff" stroke="#c9d4d1"/><circle cx="226" cy="36" r="3" fill="#fff" stroke="#c9d4d1"/>
+        <rect x="36" y="44" width="92" height="50" rx="4" fill="#fff" stroke="#e4eae8"/><rect x="134" y="44" width="98" height="50" rx="4" fill="#fff" stroke="#e4eae8"/>
+        <g stroke="#e4eae8"><path d="M40 54h84M40 62h84M40 70h84M40 78h84M40 86h84M138 54h90M138 62h90M138 70h90M138 78h90M138 86h90"/></g>
+        <g fill="#077a58"><circle cx="121" cy="50" r="1.6"/><circle cx="121" cy="58" r="1.6"/><circle cx="121" cy="66" r="1.6"/><circle cx="121" cy="74" r="1.6"/><circle cx="121" cy="82" r="1.6"/><circle cx="121" cy="90" r="1.6"/><circle cx="225" cy="50" r="1.6"/><circle cx="225" cy="58" r="1.6"/><circle cx="225" cy="66" r="1.6"/><circle cx="225" cy="74" r="1.6"/><circle cx="225" cy="82" r="1.6"/><circle cx="225" cy="90" r="1.6"/></g>
+        <rect x="36" y="100" width="196" height="30" rx="4" fill="#fff" stroke="#e4eae8"/><g stroke="#e4eae8"><path d="M36 108h196M36 115h196M36 122h196"/></g>
+        <rect x="28" y="136" width="212" height="14" fill="#fff" stroke="#e4eae8"/><rect x="36" y="139" width="46" height="8" rx="4" fill="#0dc28b"/>
+      </svg>
+      <span class="st-stitek">Vybráno</span>
+      <h3>A · Řádky všude, krok dole</h3>
+      <p>Dvě karty řádků, osa stavu, upozornění nahoře, lišta s hlavním krokem dole. Stejné karty na PC i telefonu.</p>
+    </article>
+    <article class="st-smer">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Skica: přehledový pruh nahoře, pod ním řádky a pravý panel">
+        <rect x="0" y="0" width="28" height="150" fill="#fff"/><rect x="28" y="0" width="212" height="14" fill="#fff"/>
+        <rect x="36" y="20" width="196" height="22" rx="4" fill="#fff" stroke="#e4eae8"/><g stroke="#e4eae8"><path d="M69 20v22M102 20v22M135 20v22M168 20v22M201 20v22"/></g>
+        <g fill="#c9d4d1"><rect x="40" y="26" width="18" height="3"/><rect x="73" y="26" width="18" height="3"/><rect x="106" y="26" width="18" height="3"/><rect x="139" y="26" width="18" height="3"/><rect x="172" y="26" width="18" height="3"/><rect x="205" y="26" width="18" height="3"/></g>
+        <g fill="#5b6663"><rect x="40" y="33" width="24" height="4"/><rect x="73" y="33" width="20" height="4"/><rect x="106" y="33" width="22" height="4"/><rect x="139" y="33" width="24" height="4"/><rect x="172" y="33" width="16" height="4"/><rect x="205" y="33" width="20" height="4"/></g>
+        <rect x="36" y="48" width="196" height="50" rx="4" fill="#fff" stroke="#e4eae8"/>
+        <g stroke="#e4eae8"><path d="M40 58h188M40 66h188M40 74h188M40 82h188M40 90h188"/></g>
+        <g fill="#077a58"><circle cx="225" cy="54" r="1.6"/><circle cx="225" cy="62" r="1.6"/><circle cx="225" cy="70" r="1.6"/><circle cx="225" cy="78" r="1.6"/><circle cx="225" cy="86" r="1.6"/></g>
+        <rect x="36" y="104" width="196" height="40" rx="4" fill="#fff" stroke="#e4eae8"/><g stroke="#e4eae8"><path d="M36 114h196M36 124h196M36 134h196"/></g>
+      </svg>
+      <span class="st-stitek st-stitek-ne">Prohrál</span>
+      <h3>B · Přehledový pruh a řádky</h3>
+      <p>Nahoře pruh s termíny a cenami, pod ním řádky na úpravu. Najdeš rychle, ale <strong>každý údaj je na obrazovce dvakrát</strong>, nebo pruh nejde upravit. Na telefon se šest hodnot vedle sebe nevejde.</p>
+    </article>
+    <article class="st-smer">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Skica: mřížka šesti dlaždic s tužkou, pod ní tabulka">
+        <rect x="0" y="0" width="28" height="150" fill="#fff"/><rect x="28" y="0" width="212" height="14" fill="#fff"/>
+        <g fill="#fff" stroke="#e4eae8"><rect x="36" y="20" width="62" height="34" rx="4"/><rect x="103" y="20" width="62" height="34" rx="4"/><rect x="170" y="20" width="62" height="34" rx="4"/><rect x="36" y="59" width="62" height="34" rx="4"/><rect x="103" y="59" width="62" height="46" rx="4"/><rect x="170" y="59" width="62" height="34" rx="4"/></g>
+        <g fill="#c9d4d1"><rect x="41" y="26" width="20" height="3"/><rect x="108" y="26" width="20" height="3"/><rect x="175" y="26" width="20" height="3"/><rect x="41" y="65" width="20" height="3"/><rect x="108" y="65" width="20" height="3"/><rect x="175" y="65" width="20" height="3"/></g>
+        <g fill="#5b6663"><rect x="41" y="35" width="34" height="5"/><rect x="108" y="35" width="28" height="5"/><rect x="175" y="35" width="30" height="5"/><rect x="41" y="74" width="30" height="5"/><rect x="108" y="74" width="46" height="5"/><rect x="108" y="83" width="38" height="5"/><rect x="108" y="92" width="24" height="5"/><rect x="175" y="74" width="26" height="5"/></g>
+        <g fill="#077a58"><circle cx="92" cy="27" r="1.8"/><circle cx="159" cy="27" r="1.8"/><circle cx="226" cy="27" r="1.8"/><circle cx="92" cy="66" r="1.8"/><circle cx="159" cy="66" r="1.8"/><circle cx="226" cy="66" r="1.8"/></g>
+        <rect x="36" y="112" width="196" height="32" rx="4" fill="#fff" stroke="#e4eae8"/><g stroke="#e4eae8"><path d="M36 122h196M36 132h196"/></g>
+      </svg>
+      <span class="st-stitek st-stitek-ne">Prohrál</span>
+      <h3>C · Upravitelné dlaždice</h3>
+      <p>Mřížka dlaždic, každá s tužkou. Dva technici nebo rozsah dat se zalomí a <strong>dlaždice jsou různě vysoké</strong>. Telefon by stejně musel mít řádky, takže dvě různé appky. Nový prvek vedle řádků, které už fungují.</p>
+    </article>
+    <article class="st-smer">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Skica: velká karta aktuální fáze s poli a tlačítkem, pod ní sbalené sekce">
+        <rect x="0" y="0" width="28" height="150" fill="#fff"/><rect x="28" y="0" width="212" height="14" fill="#fff"/>
+        <rect x="36" y="20" width="196" height="64" rx="4" fill="#fff" stroke="#0dc28b"/>
+        <rect x="42" y="26" width="46" height="5" fill="#0e1513"/>
+        <g fill="#fff" stroke="#c9d4d1"><rect x="42" y="38" width="56" height="12" rx="3"/><rect x="104" y="38" width="56" height="12" rx="3"/><rect x="166" y="38" width="60" height="12" rx="3"/></g>
+        <rect x="42" y="62" width="64" height="12" rx="6" fill="#0dc28b"/>
+        <g fill="#fff" stroke="#e4eae8"><rect x="36" y="90" width="196" height="14" rx="4"/><rect x="36" y="108" width="196" height="14" rx="4"/><rect x="36" y="126" width="196" height="14" rx="4"/></g>
+        <g fill="#c9d4d1"><rect x="42" y="95" width="40" height="4"/><rect x="42" y="113" width="34" height="4"/><rect x="42" y="131" width="30" height="4"/></g>
+        <g fill="none" stroke="#5b6663" stroke-linecap="round"><path d="M222 95l3 3 3-3M222 113l3 3 3-3M222 131l3 3 3-3"/></g>
+      </svg>
+      <span class="st-stitek st-stitek-ne">Prohrál</span>
+      <h3>D · Pracovní list fáze</h3>
+      <p>Nahoře jen to, co se dělá teď, zbytek sbalený. Rychlé pro jednu fázi, ale <strong>obsah se s každou fází přeskládá</strong> a údaj mimo fázi (opravit telefon, termín) se musí hledat.</p>
+    </article>
+  </div>
+
+  <div class="st-tab-obal"><table class="st-tab st-tab-siroka">
+    <thead><tr><th>Kritérium</th><th>A · Řádky</th><th>B · Pruh</th><th>C · Dlaždice</th><th>D · List fáze</th><th>Dnes</th></tr></thead>
+    <tbody>
+      <tr><td>Kancelář rychle najde termín, cenu a co chybí</td><td class="st-ano">ano</td><td class="st-ano">ano</td><td class="st-ano">ano</td><td class="st-ne">jen k fázi</td><td class="st-ne">ne, cena je jen v jedné fázi</td></tr>
+      <tr><td>Každý údaj jde upravit na místě a je vidět jak</td><td class="st-ano">ano</td><td class="st-ne">ne, nebo dvakrát</td><td>ano, tužky jsou rozházené</td><td class="st-ne">jen k fázi</td><td class="st-ne">zčásti</td></tr>
+      <tr><td>1 i 40 položek</td><td class="st-ano">ano, krok je pořád vidět</td><td>ano</td><td>ano</td><td>ano</td><td class="st-ne">pod 1200 px je krok až pod položkami</td></tr>
+      <tr><td>Vzory, které appka už má</td><td class="st-ano">řádek, sheet, patka</td><td class="st-ne">nový pruh</td><td class="st-ne">nová dlaždice</td><td class="st-ne">nová karta</td><td>ano</td></tr>
+      <tr><td>Telefon a PC jako jedna appka</td><td class="st-ano">stejné karty</td><td class="st-ne">pruh se nevejde</td><td class="st-ne">dva jazyky</td><td>ano</td><td class="st-ne">panel jen na PC</td></tr>
+      <tr><td>Nic neposkakuje při změně stavu</td><td class="st-ano">řádky stojí</td><td>hodnoty mění šířku</td><td class="st-ne">výška dlaždic</td><td class="st-ne">přeskládá se</td><td class="st-ne">panel se mění s fází</td></tr>
+    </tbody>
+  </table></div>
+  <p>Koordinátor tipoval směr A. Ověřil jsem ho proti ostatním a přidal to, co mu chybělo: <strong>lištu s krokem dole</strong>. Bez ní by po zrušení pravého panelu u 40 položek zmizel hlavní krok z obrazovky.</p>
+
+  <h3>Jak upozornění nerozhodí stránku</h3>
+  <ul>
+    <li><strong>Jedna hláška na druh.</strong> Co chybí, je jeden řádek s čipy. Doplnění údaje ubere čip, ne řádek.</li>
+    <li><strong>Stejná výška.</strong> Každý řádek má 48 px. Posun je vždy násobek jedné výšky.</li>
+    <li><strong>Poslední doplněný údaj nic neposune.</strong> Řádek „Chybí“ se změní na „Nic nechybí.“ a zůstane do odchodu ze stránky.</li>
+    <li><strong>Pořadí je pevné:</strong> co brání posunu, na koho se čeká, informace.</li>
+  </ul>
+  <p><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_zamereni","varianta":"pred"}'>Ukaž tři hlášky</button> <button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"spolecny"}'>Ukaž stav bez hlášky</button></p>
+  <p>Výjimka je úzký telefon: tři čipy se do jednoho řádku nevejdou a zalomí se na dva. Důvod zrušení má tolik řádků, kolik má textu. Ikona i tak zůstává na prvním řádku.</p>
+  <p>Tři hlášky pod sebou jsou nejhorší běžný případ: něco chybí, čeká se na technika a kancelář není přidělená. „Čeká na technika.“ říká, kdo má jednat. „Nejsi technik této zakázky.“ říká, že kancelář jedná za něj.</p>
+
+  <h3>Vědomé ústupky</h3>
+  <ul>
+    <li><strong>Typ se mění tužkou</strong>, ne dvěma čipy v řádku. Je to o klik víc, ale všechny řádky jsou stejně vysoké. Typ se mění zřídka.</li>
+    <li><strong>Krok v liště opakuje, co říká čip nahoře.</strong> Je to záměr. Čip je u horního okraje a u 40 položek odroluje. Lišta je vidět pořád a vede na stejné místo.</li>
+    <li><strong>Termín dodání má na PC tři vstupy:</strong> tužka v řádku Termín dodání a tužka u sloupce Dodání nastaví všechny položky, zaškrtnutí položek nebo místností jen vybrané. Sheet řekne, kolika položek se termín týká.</li>
+    <li><strong>Na telefonu jde zadat jen společný termín dodání.</strong> Rozdělení po položkách je práce se 40 řádky a patří na PC. Telefon rozdílné termíny ukáže u položek a napíše, u kterých chybí.</li>
+    <li><strong>Na telefonu je Zákazník nad Zakázkou</strong>, jako dnes. Technik z té karty volá a naviguje. Na PC jsou obě karty vidět hned vedle sebe.</li>
+    <li><strong>„Podepsat“ zůstává tmavé jako dnes.</strong> Appka tak značí kroky procesu. Zvýrazní se až v den montáže, do té doby je bílé.</li>
+    <li><strong>Smazání je šedé „Smazat…“</strong> na opačném konci než Zrušit a ptá se dvakrát. Zrušení se ptá na důvod v sheetu. Smazat jde jen na PC, jako dnes.</li>
+    <li><strong>Ikony v řádcích mají 44 px jako dnes</strong>, ne 48 px. Řádky a tlačítka mají aspoň 48 px, čipy v hláškách 44 px. Větší ikony by hodnotě na telefonu vzaly dalších 8 px.</li>
+    <li><strong>Na telefonu u zákazníka není ikona Kopírovat.</strong> Třetí ikona by vzala hodnotě 44 px a e-mail s adresou by se lámaly. Zavolat, napsat a navigovat zůstává, text jde zkopírovat podržením prstu.</li>
+    <li><strong>Osa kroků je jen na PC.</strong> Telefon má odznak v horní liště jako dnes.</li>
+    <li><strong>Pod 1280 px jsou karty pod sebou.</strong> Vedle sebe by se e-mail a adresa lámaly.</li>
+    <li><strong>Podklady pro dodavatele jsou o klik dál:</strong> jedno tlačítko u Položek otevře seznam souborů. Poznámka o neověřených sloupcích se ukáže po stažení.</li>
+    <li><strong>Pryč jsou tlačítka, která nic nedělala:</strong> „Import z Nevy“ a v patce technika „Čeká na kancelář“, „✓ Hotovo“, „Montážní list“. Místo nich je hláška, nebo nic.</li>
+    <li><strong>Fakturační adresa</strong> píše „stejná jako montážní“ místo druhé kopie adresy s podtextem.</li>
+    <li><strong>Jméno a adresa jsou v hlavičce i v kartě Zákazník.</strong> Hlavička je název stránky a při posunu zůstává nahoře, v kartě se údaj upravuje. Je to tak i dnes.</li>
+    <li><strong>Číslo zakázky</strong> v návrhu není. Pole v databázi je a exporty ho tisknou, ale v appce ho nejde zadat. Je to samostatná drobnost mimo tenhle návrh.</li>
+  </ul>
+
+  <h3>Co jsem ověřil</h3>
+  <!--OVERENO-->
+</section>
+
+<section class="st-text" id="otazky">
+  <h2>4 otázky ano/ne</h2>
+  <p>Stačí odpovědět „vše podle doporučení“, nebo vypsat výjimky. Všechno ostatní jsem rozhodl a obhájil výš.</p>
+  <div class="st-otazky">
+    <div class="st-otazka"><h3>1. Poznámku k zakázce vidí a upravuje technik i kancelář, jedno společné pole?</h3><p>Technik ji potřebuje na místě („zvonek nefunguje“). Kancelář pak do ní nesmí psát nic, co technik nemá vidět, třeba marži.</p><span class="st-doporuceni">Doporučuji ano</span></div>
+    <div class="st-otazka"><h3>2. Cenu zakázky půjde opravit i po Objednáno, až do Hotovo?</h3><p>Dnes po objednání není ani vidět. Server ji přijímá v každé fázi a technikovi ji neposílá. Změna se zapíše do historie zakázky.</p><span class="st-doporuceni">Doporučuji ano</span></div>
+    <div class="st-otazka"><h3>3. Kancelář na telefonu smí nacenit, objednat a uzavřít?</h3><p>Dnes to jde jen na PC. V návrhu je to stejná karta a stejná patka, takže to vyjde skoro zadarmo. Marek jezdí měřit a telefon má u sebe.</p><span class="st-doporuceni">Doporučuji ano</span></div>
+    <div class="st-otazka"><h3>4. „Pohled technika“ na PC nestavět?</h3><p>Kancelář udělá kroky technika přímo v detailu: termín zaměření a montáže tužkou, položky v tabulce, odeslání a podpis tlačítkem dole. Druhý pohled na tutéž zakázku by byl druhá cesta k téže věci.</p><span class="st-doporuceni">Doporučuji ano, nestavět</span></div>
+  </div>
+</section>
+
+<section class="st-text" id="stavba">
+  <h2>Stavba ve třech krocích</h2>
+  <p>Nahrazuje řez z D01. Issue #11 až #13 se přepíšou podle tabulky. Každý krok jde sám do produkce.</p>
+  <div class="st-tab-obal"><table class="st-tab st-tab-sklad">
+    <thead><tr><th>Kód</th><th>Co vznikne</th><th>Migrace</th><th>Závisí na</th></tr></thead>
+    <tbody>
+      <tr><td class="st-cislo">S06</td><td><strong>Rozvržení detailu.</strong> Karta Zakázka z řádků (cena zakázky, poznámka, číslo faktury), místa pro ikony podle karty, upozornění, osa, lišta dole na PC, konec pravého panelu. Jeden tvar data. Typ a termíny přes sheet. Zrušení s důvodem v sheetu, šedé „Smazat…“. Telefon: stejná karta, bez mrtvých tlačítek, názvy položek se neořezávají.</td><td data-l="Migrace">žádná</td><td data-l="Závisí na">schválení D02</td></tr>
+      <tr><td class="st-cislo">S07</td><td><strong>Kancelář dělá kroky technika, i z telefonu.</strong> Termín zaměření a montáže, odeslání k nacenění, podpis. Hláška „Nejsi technik této zakázky.“ Na telefonu nacenění, objednání a uzavření (otázka 3).</td><td data-l="Migrace">žádná</td><td data-l="Závisí na">S06</td></tr>
+      <tr><td class="st-cislo">S08</td><td><strong>Termín dodání po položkách.</strong> Sloupec u položky, převod z termínů po dodavatelích, výběr položek a místností, společný termín tužkou v řádku Termín dodání a u sloupce Dodání, blokace „Termín dodání u N položek“, změna v K montáži se zprávou.</td><td data-l="Migrace">020</td><td data-l="Závisí na">S06</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>S06</strong> nemění server, jen <code>ValueRow</code>, obě stránky detailu a styly. Nové styly jsou hotové v <code>zdroj/navrh.css</code> a psané jako pro appku.</li>
+    <li><strong>S07</strong> ověří testem, že server kroky kanceláři dovolí a zprávu dostane přidělený technik.</li>
+    <li><strong>S08</strong> přidá <code>items.term_dodani</code>. Tabulka <code>order_dodani</code> zůstane, dokud je venku starý kód.</li>
+    <li>Po každém kroku snímky v šířkách 320, 390, 1024, 1280, 1440 a 1920 px proti tomuhle návrhu.</li>
+  </ul>
+</section>
+
+<section class="st-text" id="dnes">
+  <h2>Dnešní appka</h2>
+  <details class="st-rozbal">
+    <summary>Snímky dnešního detailu (PC 1440 px a telefon 390 px). Klik snímek zvětší.</summary>
+    <!--SNIMKY-->
+  </details>
+</section>
+
+</div>
+
+<script>
+/*JS*/
+</script>

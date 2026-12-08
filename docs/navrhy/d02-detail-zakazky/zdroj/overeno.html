@@ -1,0 +1,11 @@
+  <ul>
+    <li><strong>344 kombinací, 0 chyb.</strong> 15 stavů × běžná a nejhorší data × 3 pohledy (kancelář na PC, kancelář na telefonu, technik na telefonu) × 4 šířky: telefon 320, 360, 390 a 430 px, PC 1024, 1280, 1440 a 1920 px. Technik nemá dva stavy, ve kterých není přidělený.</li>
+    <li><strong>U každé kombinace se měří:</strong> řádek vyplní kartu, ikony jsou u pravého okraje a žádná nevisí, ikona hlášky sedí na prvním řádku, datum ani částka se nerozdělí, název položky se neořízne, nic nepřetéká z rámečku, dotykové cíle mají aspoň 44 px, pole mají písmo 16 px, karty vedle sebe jsou stejně vysoké, v textech není „na tahu“.</li>
+    <li><strong>Snímky jsem prošel očima,</strong> ne jen čísla. Tak jsem našel rozsah dat zalomený na tři řádky a poznámku na deset řádků v úzké kartě. Obojí je opravené a hlídá to kontrola.</li>
+    <li><strong>Dvě nezávislé kontroly</strong> (proti zadání a přísná kontrola UI) a koordinátor. Po nich je opravené: zrušení v sheetu a šedé „Smazat…“, ikona hlášky na prvním řádku, „Nic nechybí.“ i když kancelář jedná za technika, oranžové „nezadáno“ jen pro toho, kdo údaj doplňuje, neoříznuté názvy položek na telefonu, přesný čas a volby po týdnech v kalendáři, stavy „Bez technika“ a „Den montáže“, sloupce tabulky na 1024 px.</li>
+    <li><strong>Styly jsou z appky.</strong> Náhled kreslí CSS z <code>vite build</code>. Skutečný DOM appky dal v rámečku náhledu stejnou geometrii jako appka ve všech devíti šířkách.</li>
+    <li><strong>Proklikáno 60 kroků:</strong> cena, společný termín, termín všem 40 položkám, výběr položek a místnosti, dva technici, typ, poznámka, zrušení s důvodem, smazání na dva kliky, přesný čas zaměření, den montáže, zakázka bez technika, telefon technika i kanceláře. Lišta na PC i patka na telefonu drží u spodního okraje okna.</li>
+    <li><strong>Tahle stránka na telefonu 360 a 390 px:</strong> není širší než obrazovka, náhled telefonu je ve skutečné velikosti.</li>
+    <li><strong>Publikovaná verze:</strong> stáhl jsem ji zpět a je shodná se zdrojem v repu. Tentýž soubor jsem otevřel v prohlížeči artifactů na šířce 1200 a 390 px: bez chyb v konzoli, přepínače i „Ukaž“ fungují.</li>
+    <li><strong>Co ověřené není:</strong> skutečný iPhone a Android. Všechno běželo v Chromiu se simulovanou šířkou.</li>
+  </ul>

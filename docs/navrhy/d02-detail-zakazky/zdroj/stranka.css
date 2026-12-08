@@ -1,0 +1,649 @@
+/* Stránka návrhu D02. Rozvržení: jeden sloupec textu (max 74 znaků), náhled přes
+   celou šířku. Barvy a písma z design systému Anse (src/styles/tokens.css).
+   Záměrně jen světlý vzhled: appka tmavý režim nemá a náhledy by na tmavé
+   stránce vypadaly jinak než ve skutečnosti. */
+:root {
+  --st-page: #f2f6f5;
+  --st-bg: #ffffff;
+  --st-ink: #0e1513;
+  --st-text: #1b201f;
+  --st-muted: #5b6663;
+  --st-linka: #e4eae8;
+  --st-linka-silna: #c9d4d1;
+  --st-sunken: #f8fbfa;
+  --st-scena: #e3eae7;
+  --st-green: #0dc28b;
+  --st-green-deep: #077a58;
+  --st-green-soft: #e2f8f0;
+  --st-green-on: #06231a;
+  --st-warn: #9a5b00;
+  --st-warn-soft: #fff3dd;
+  --st-shell: #0f1a17;
+  --st-font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --st-display: "Space Grotesk", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --st-radius: 14px;
+  color-scheme: light;
+}
+
+body {
+  background: var(--st-page);
+  color: var(--st-text);
+  font-family: var(--st-font);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.st-obal {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+  display: grid;
+  gap: 40px;
+}
+
+.st-text {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.st-text > p,
+.st-text > ul,
+.st-text > ol {
+  max-width: 74ch;
+  margin: 0;
+}
+
+.st-text ul,
+.st-text ol {
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+}
+
+.st-nad {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--st-muted);
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--st-display);
+  color: var(--st-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(28px, 4.4vw, 40px);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 12px;
+}
+
+.st-uvod {
+  font-size: 17px;
+}
+
+.st-skok {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+a {
+  color: var(--st-green-deep);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid rgba(13, 194, 139, 0.55);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.st-muted {
+  color: var(--st-muted);
+}
+
+.st-maly {
+  font-size: 14px;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: 6px;
+  padding: 1px 5px;
+  overflow-wrap: anywhere;
+}
+
+/* --- ovládání náhledu ------------------------------------------------------ */
+.st-nahled {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ov,
+.st-popisek {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.ov {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding: 12px 14px;
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+  min-width: 0;
+}
+
+.ov-skupina {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ov-nazev {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--st-muted);
+}
+
+.ov-volby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ov-chip {
+  font: 600 13.5px/1 var(--st-font);
+  color: var(--st-text);
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka-silna);
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 0 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ov-chip:hover {
+  background: var(--st-sunken);
+}
+
+.ov-chip[aria-pressed="true"] {
+  background: var(--st-shell);
+  border-color: var(--st-shell);
+  color: #f2f6f5;
+}
+
+.st-popisek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--st-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-popisek button {
+  font: 600 13.5px/1 var(--st-font);
+  color: var(--st-green-deep);
+  background: none;
+  border: 1px solid var(--st-linka-silna);
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+/* --- scéna a rámeček náhledu ------------------------------------------------ */
+#nv-scena {
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-width: 0;
+  padding-bottom: 2px;
+}
+
+#nv-ram-obal {
+  margin-inline: auto;
+  background: var(--st-bg);
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px var(--st-linka-silna),
+    0 14px 40px rgba(14, 21, 19, 0.12);
+  overflow: hidden;
+}
+
+.vp {
+  container: vp / inline-size;
+  contain: layout;
+  position: relative;
+  overflow: hidden;
+  transform-origin: 0 0;
+  text-align: left;
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Space Grotesk", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.vp-scroll {
+  height: 100%;
+  overflow: auto;
+}
+
+/* „Celá stránka": bez vnitřního posuvu, lepivé prvky stojí na místě. */
+.vp-cela,
+.vp-cela .vp-scroll {
+  overflow: visible;
+  height: auto;
+}
+
+.vp-cela .office-head,
+.vp-cela .tech-bar,
+.vp-cela .rail,
+.vp-cela .nv-akce {
+  position: static;
+}
+
+.vp-cela .rail {
+  height: auto;
+}
+
+/* --- tabulky v textu -------------------------------------------------------- */
+.st-tab-obal {
+  overflow-x: auto;
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+}
+
+.st-tab {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.st-tab th,
+.st-tab td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--st-linka);
+}
+
+.st-tab tr:last-child td {
+  border-bottom: none;
+}
+
+.st-tab th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--st-muted);
+  background: var(--st-sunken);
+  white-space: nowrap;
+}
+
+.st-tab td.st-cislo {
+  font-family: var(--st-display);
+  font-weight: 600;
+  color: var(--st-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.st-tab q {
+  quotes: "„" "“";
+  color: var(--st-muted);
+}
+
+.st-tab-siroka {
+  min-width: 760px;
+}
+
+/* Na telefonu se tabulky s dlouhým textem skládají do bloků pod sebe. */
+@media (max-width: 720px) {
+  .st-tab-sklad thead {
+    display: none;
+  }
+  .st-tab-sklad,
+  .st-tab-sklad tbody,
+  .st-tab-sklad td {
+    display: block;
+  }
+  .st-tab-sklad tr {
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--st-linka);
+  }
+  .st-tab-sklad tr:last-child {
+    border-bottom: none;
+  }
+  .st-tab-sklad td {
+    padding: 0;
+    border: none;
+  }
+  .st-tab-sklad td:empty {
+    display: none;
+  }
+  .st-tab-sklad td[data-l]::before {
+    content: attr(data-l) ": ";
+    font-weight: 600;
+    color: var(--st-muted);
+  }
+  .st-tab-sklad .st-ukaz {
+    margin-top: 2px;
+  }
+}
+
+/* Ovládání na telefonu: každá skupina na jeden řádek, čipy se posouvají do strany. */
+@media (max-width: 640px) {
+  .ov {
+    gap: 10px;
+    padding: 12px 0 12px 14px;
+  }
+  .ov-skupina {
+    width: 100%;
+  }
+  .ov-volby {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-right: 14px;
+    scrollbar-width: none;
+  }
+  .ov-volby::-webkit-scrollbar {
+    display: none;
+  }
+  .ov-chip {
+    flex: none;
+  }
+}
+
+.st-ukaz {
+  font: 600 13px/1 var(--st-font);
+  color: var(--st-green-deep);
+  background: var(--st-green-soft);
+  border: 0;
+  border-radius: 999px;
+  min-height: 32px;
+  padding: 0 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.st-ano {
+  color: var(--st-green-deep);
+  font-weight: 700;
+}
+
+.st-ne {
+  color: var(--st-warn);
+  font-weight: 700;
+}
+
+/* --- skici směrů ------------------------------------------------------------ */
+.st-smery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.st-smer {
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+
+.st-smer svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: var(--st-page);
+}
+
+.st-smer h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.st-smer p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.st-smer-vybrany {
+  border-color: var(--st-green);
+  box-shadow: 0 0 0 1px var(--st-green);
+}
+
+.st-stitek {
+  justify-self: start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--st-green-on);
+  background: var(--st-green);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.st-stitek-ne {
+  color: var(--st-muted);
+  background: var(--st-page);
+}
+
+/* --- otázky ----------------------------------------------------------------- */
+.st-otazky {
+  display: grid;
+  gap: 10px;
+  counter-reset: otazka;
+}
+
+.st-otazka {
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.st-otazka h3 {
+  margin: 0;
+  font-family: var(--st-font);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.st-otazka p {
+  margin: 0;
+  font-size: 14.5px;
+  max-width: 74ch;
+}
+
+.st-doporuceni {
+  justify-self: start;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--st-green-deep);
+  background: var(--st-green-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* --- snímky dnešní appky ---------------------------------------------------- */
+details.st-rozbal {
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+  padding: 4px 16px;
+}
+
+details.st-rozbal > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 10px 0;
+}
+
+.st-snimky {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 6px 0 14px;
+}
+
+.st-snimky figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--st-muted);
+}
+
+.st-snimky button {
+  display: block;
+  width: 100%;
+  height: 190px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--st-linka);
+  border-radius: 8px;
+  background: var(--st-page);
+  cursor: zoom-in;
+}
+
+/* Klik snímek rozbalí přes celou šířku seznamu. */
+.st-snimky figure.st-velky {
+  grid-column: 1 / -1;
+}
+
+.st-snimky figure.st-velky button {
+  height: auto;
+  cursor: zoom-out;
+}
+
+.st-snimky img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.st-dukaz {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 220px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  background: var(--st-bg);
+  border: 1px solid var(--st-linka);
+  border-radius: var(--st-radius);
+  padding: 16px;
+}
+
+.st-dukaz figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--st-muted);
+}
+
+.st-dukaz img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--st-linka);
+  border-radius: 8px;
+}
+
+.st-dukaz p {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .st-dukaz {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .st-dukaz > div {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .st-obal {
+    gap: 32px;
+  }
+}
+
+/* Na telefonu jde náhled od kraje ke kraji: rámeček 390 px je na 390px
+   obrazovce opravdu 390 px. Text a ovládání si okraj 16 px drží. */
+@media (max-width: 480px) {
+  #nv-scena {
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  }
+  #nv-ram-obal {
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
