@@ -153,6 +153,13 @@ code {
   min-width: 0;
 }
 
+.ov,
+.st-popisek {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
 .ov {
   display: flex;
   flex-wrap: wrap;
@@ -546,13 +553,26 @@ details.st-rozbal > summary {
   color: var(--st-muted);
 }
 
-.st-snimky a {
+.st-snimky button {
   display: block;
+  width: 100%;
   height: 190px;
+  padding: 0;
   overflow: hidden;
   border: 1px solid var(--st-linka);
   border-radius: 8px;
   background: var(--st-page);
+  cursor: zoom-in;
+}
+
+/* Klik snímek rozbalí přes celou šířku seznamu. */
+.st-snimky figure.st-velky {
+  grid-column: 1 / -1;
+}
+
+.st-snimky figure.st-velky button {
+  height: auto;
+  cursor: zoom-out;
 }
 
 .st-snimky img {

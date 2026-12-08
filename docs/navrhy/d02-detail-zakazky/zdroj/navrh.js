@@ -259,12 +259,12 @@
   }
 
   /** Co brání posunu. V appce to počítá server (blockingFor), tady stejná pravidla.
-   *  Čip se jmenuje stejně jako řádek nebo karta, kam vede. */
+   *  Čip říká, co chybí, stejnými slovy jako řádek, kam vede. */
   function blokace(o, d) {
     const b = [];
     if (o.faze === "k_zamereni") {
       if (!o.technici.length) b.push({ k: "technik", t: "Technik", kancelar: true });
-      if (!o.jmeno || !o.telefon || !o.email || !o.adresa) b.push({ k: "zakaznik", t: "Zákazník" });
+      if (!o.jmeno || !o.telefon || !o.email || !o.adresa) b.push({ k: "zakaznik", t: "Údaje zákazníka" });
       if (!polozky(o).length) b.push({ k: "polozka", t: "Položka" });
       if (!(Number(o.cenaPrace) > 0)) b.push({ k: "cenaPrace", t: "Cena práce" });
     }
@@ -274,14 +274,14 @@
       if (s.chybi)
         b.push({
           k: "dodani",
-          t: s.chybi === s.pocet ? "Dodání" : `Dodání u${NB}${s.chybi}${NB}${sklon(s.chybi, "položky", "položek", "položek")}`,
+          t: s.chybi === s.pocet ? "Termín dodání" : `Termín dodání u${NB}${s.chybi}${NB}${sklon(s.chybi, "položky", "položek", "položek")}`,
           kancelar: true,
         });
       if (!o.technici.length) b.push({ k: "technik", t: "Technik", kancelar: true });
     }
     if (o.faze === "k_montazi") {
-      if (!o.montaz) b.push({ k: "montaz", t: "Montáž" });
-      else if (!o.podepsano && o.montaz <= DNES) b.push({ k: "podpis", t: "Podpis" });
+      if (!o.montaz) b.push({ k: "montaz", t: "Termín montáže" });
+      else if (!o.podepsano && o.montaz <= DNES) b.push({ k: "podpis", t: "Podpis zákazníka" });
     }
     if (o.faze === "k_fakturaci" && !o.faktura) b.push({ k: "faktura", t: "Číslo faktury", kancelar: true });
     // Technik vidí jen to, co může sám doplnit.
@@ -323,7 +323,7 @@
       h.push({
         druh: "chybi",
         glyf: "todo",
-        html: `<span>Dodání je až po montáži.</span><button type="button" class="blocking-go" data-a="chip" data-k="montaz">Montáž</button>`,
+        html: `<span>Dodání je až po montáži.</span><button type="button" class="blocking-go" data-a="chip" data-k="montaz">Termín montáže</button>`,
       });
     }
     const technikuv = o.faze === "k_zamereni" || o.faze === "k_montazi";
@@ -447,7 +447,7 @@
     else dod = s.ruzne.length === 1 ? nb(datum(s.od)) : `${nb(datum(s.od))} – ${nb(datum(s.do))}`;
     r.push({
       k: "dodani",
-      label: "Dodání",
+      label: "Termín dodání",
       html: dod,
       akce: [SLOT],
       edit: kanc && s.pocet && (f === "k_naceneni" || f === "k_montazi") ? "datum" : null,
@@ -455,7 +455,7 @@
 
     r.push({
       k: "montaz",
-      label: "Montáž",
+      label: "Termín montáže",
       html: o.montaz ? nb(datum(o.montaz)) : f === "k_montazi" ? chybi() : prazdne(),
       akce: [o.montaz ? kal("montáž", "k_montazi") : SLOT],
       edit: f === "k_montazi" ? "datum" : null,
@@ -1158,6 +1158,11 @@
       e.preventDefault();
       nastav(JSON.parse(el.dataset.ukaz));
       $("#nahled").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    // Snímky dnešní appky: klik zvětší snímek na místě (odkaz ven by v artifactu nefungoval).
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest(".st-snimky figure");
+      if (fig) fig.classList.toggle("st-velky");
     });
     window.addEventListener("resize", rozmery);
     // Na úzké obrazovce začni telefonem: PC náhled by byl čtvrtinový.

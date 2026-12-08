@@ -157,6 +157,13 @@ code {
   min-width: 0;
 }
 
+.ov,
+.st-popisek {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
 .ov {
   display: flex;
   flex-wrap: wrap;
@@ -550,13 +557,26 @@ details.st-rozbal > summary {
   color: var(--st-muted);
 }
 
-.st-snimky a {
+.st-snimky button {
   display: block;
+  width: 100%;
   height: 190px;
+  padding: 0;
   overflow: hidden;
   border: 1px solid var(--st-linka);
   border-radius: 8px;
   background: var(--st-page);
+  cursor: zoom-in;
+}
+
+/* Klik snímek rozbalí přes celou šířku seznamu. */
+.st-snimky figure.st-velky {
+  grid-column: 1 / -1;
+}
+
+.st-snimky figure.st-velky button {
+  height: auto;
+  cursor: zoom-out;
 }
 
 .st-snimky img {
@@ -1643,8 +1663,8 @@ details.st-rozbal > summary {
 <section class="st-text" id="dnes">
   <h2>Dnešní appka</h2>
   <details class="st-rozbal">
-    <summary>Snímky dnešního detailu (PC 1440 px a telefon 390 px)</summary>
-    <div class="st-snimky"><figure><a href="pred/pc-k-zamereni.png" target="_blank" rel="noopener"><img src="pred/pc-k-zamereni.png" alt="Dnešní appka: PC, K zaměření" loading="lazy"></a><figcaption>PC · K zaměření</figcaption></figure><figure><a href="pred/pc-k-naceneni.png" target="_blank" rel="noopener"><img src="pred/pc-k-naceneni.png" alt="Dnešní appka: PC, K nacenění" loading="lazy"></a><figcaption>PC · K nacenění</figcaption></figure><figure><a href="pred/pc-k-montazi-bez-terminu.png" target="_blank" rel="noopener"><img src="pred/pc-k-montazi-bez-terminu.png" alt="Dnešní appka: PC, K montáži bez termínu" loading="lazy"></a><figcaption>PC · K montáži bez termínu</figcaption></figure><figure><a href="pred/pc-k-montazi-s-terminem.png" target="_blank" rel="noopener"><img src="pred/pc-k-montazi-s-terminem.png" alt="Dnešní appka: PC, K montáži s termínem" loading="lazy"></a><figcaption>PC · K montáži s termínem</figcaption></figure><figure><a href="pred/pc-zruseno.png" target="_blank" rel="noopener"><img src="pred/pc-zruseno.png" alt="Dnešní appka: PC, Zrušeno" loading="lazy"></a><figcaption>PC · Zrušeno</figcaption></figure><figure><a href="pred/telefon-k-zamereni.png" target="_blank" rel="noopener"><img src="pred/telefon-k-zamereni.png" alt="Dnešní appka: Telefon, K zaměření" loading="lazy"></a><figcaption>Telefon · K zaměření</figcaption></figure><figure><a href="pred/telefon-k-naceneni.png" target="_blank" rel="noopener"><img src="pred/telefon-k-naceneni.png" alt="Dnešní appka: Telefon, K nacenění" loading="lazy"></a><figcaption>Telefon · K nacenění</figcaption></figure><figure><a href="pred/telefon-k-montazi-bez-terminu.png" target="_blank" rel="noopener"><img src="pred/telefon-k-montazi-bez-terminu.png" alt="Dnešní appka: Telefon, K montáži bez termínu" loading="lazy"></a><figcaption>Telefon · K montáži bez termínu</figcaption></figure><figure><a href="pred/telefon-k-montazi-s-terminem.png" target="_blank" rel="noopener"><img src="pred/telefon-k-montazi-s-terminem.png" alt="Dnešní appka: Telefon, K montáži s termínem" loading="lazy"></a><figcaption>Telefon · K montáži s termínem</figcaption></figure><figure><a href="pred/telefon-zruseno.png" target="_blank" rel="noopener"><img src="pred/telefon-zruseno.png" alt="Dnešní appka: Telefon, Zrušeno" loading="lazy"></a><figcaption>Telefon · Zrušeno</figcaption></figure></div>
+    <summary>Snímky dnešního detailu (PC 1440 px a telefon 390 px). Klik snímek zvětší.</summary>
+    <div class="st-snimky"><figure><button type="button" aria-label="Zvětšit snímek: PC, K zaměření"><img src="pred/pc-k-zamereni.png" alt="Dnešní appka: PC, K zaměření" loading="lazy"></button><figcaption>PC · K zaměření</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: PC, K nacenění"><img src="pred/pc-k-naceneni.png" alt="Dnešní appka: PC, K nacenění" loading="lazy"></button><figcaption>PC · K nacenění</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: PC, K montáži bez termínu"><img src="pred/pc-k-montazi-bez-terminu.png" alt="Dnešní appka: PC, K montáži bez termínu" loading="lazy"></button><figcaption>PC · K montáži bez termínu</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: PC, K montáži s termínem"><img src="pred/pc-k-montazi-s-terminem.png" alt="Dnešní appka: PC, K montáži s termínem" loading="lazy"></button><figcaption>PC · K montáži s termínem</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: PC, Zrušeno"><img src="pred/pc-zruseno.png" alt="Dnešní appka: PC, Zrušeno" loading="lazy"></button><figcaption>PC · Zrušeno</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: Telefon, K zaměření"><img src="pred/telefon-k-zamereni.png" alt="Dnešní appka: Telefon, K zaměření" loading="lazy"></button><figcaption>Telefon · K zaměření</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: Telefon, K nacenění"><img src="pred/telefon-k-naceneni.png" alt="Dnešní appka: Telefon, K nacenění" loading="lazy"></button><figcaption>Telefon · K nacenění</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: Telefon, K montáži bez termínu"><img src="pred/telefon-k-montazi-bez-terminu.png" alt="Dnešní appka: Telefon, K montáži bez termínu" loading="lazy"></button><figcaption>Telefon · K montáži bez termínu</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: Telefon, K montáži s termínem"><img src="pred/telefon-k-montazi-s-terminem.png" alt="Dnešní appka: Telefon, K montáži s termínem" loading="lazy"></button><figcaption>Telefon · K montáži s termínem</figcaption></figure><figure><button type="button" aria-label="Zvětšit snímek: Telefon, Zrušeno"><img src="pred/telefon-zruseno.png" alt="Dnešní appka: Telefon, Zrušeno" loading="lazy"></button><figcaption>Telefon · Zrušeno</figcaption></figure></div>
   </details>
 </section>
 
@@ -1912,12 +1932,12 @@ details.st-rozbal > summary {
   }
 
   /** Co brání posunu. V appce to počítá server (blockingFor), tady stejná pravidla.
-   *  Čip se jmenuje stejně jako řádek nebo karta, kam vede. */
+   *  Čip říká, co chybí, stejnými slovy jako řádek, kam vede. */
   function blokace(o, d) {
     const b = [];
     if (o.faze === "k_zamereni") {
       if (!o.technici.length) b.push({ k: "technik", t: "Technik", kancelar: true });
-      if (!o.jmeno || !o.telefon || !o.email || !o.adresa) b.push({ k: "zakaznik", t: "Zákazník" });
+      if (!o.jmeno || !o.telefon || !o.email || !o.adresa) b.push({ k: "zakaznik", t: "Údaje zákazníka" });
       if (!polozky(o).length) b.push({ k: "polozka", t: "Položka" });
       if (!(Number(o.cenaPrace) > 0)) b.push({ k: "cenaPrace", t: "Cena práce" });
     }
@@ -1927,14 +1947,14 @@ details.st-rozbal > summary {
       if (s.chybi)
         b.push({
           k: "dodani",
-          t: s.chybi === s.pocet ? "Dodání" : `Dodání u${NB}${s.chybi}${NB}${sklon(s.chybi, "položky", "položek", "položek")}`,
+          t: s.chybi === s.pocet ? "Termín dodání" : `Termín dodání u${NB}${s.chybi}${NB}${sklon(s.chybi, "položky", "položek", "položek")}`,
           kancelar: true,
         });
       if (!o.technici.length) b.push({ k: "technik", t: "Technik", kancelar: true });
     }
     if (o.faze === "k_montazi") {
-      if (!o.montaz) b.push({ k: "montaz", t: "Montáž" });
-      else if (!o.podepsano && o.montaz <= DNES) b.push({ k: "podpis", t: "Podpis" });
+      if (!o.montaz) b.push({ k: "montaz", t: "Termín montáže" });
+      else if (!o.podepsano && o.montaz <= DNES) b.push({ k: "podpis", t: "Podpis zákazníka" });
     }
     if (o.faze === "k_fakturaci" && !o.faktura) b.push({ k: "faktura", t: "Číslo faktury", kancelar: true });
     // Technik vidí jen to, co může sám doplnit.
@@ -1976,7 +1996,7 @@ details.st-rozbal > summary {
       h.push({
         druh: "chybi",
         glyf: "todo",
-        html: `<span>Dodání je až po montáži.</span><button type="button" class="blocking-go" data-a="chip" data-k="montaz">Montáž</button>`,
+        html: `<span>Dodání je až po montáži.</span><button type="button" class="blocking-go" data-a="chip" data-k="montaz">Termín montáže</button>`,
       });
     }
     const technikuv = o.faze === "k_zamereni" || o.faze === "k_montazi";
@@ -2100,7 +2120,7 @@ details.st-rozbal > summary {
     else dod = s.ruzne.length === 1 ? nb(datum(s.od)) : `${nb(datum(s.od))} – ${nb(datum(s.do))}`;
     r.push({
       k: "dodani",
-      label: "Dodání",
+      label: "Termín dodání",
       html: dod,
       akce: [SLOT],
       edit: kanc && s.pocet && (f === "k_naceneni" || f === "k_montazi") ? "datum" : null,
@@ -2108,7 +2128,7 @@ details.st-rozbal > summary {
 
     r.push({
       k: "montaz",
-      label: "Montáž",
+      label: "Termín montáže",
       html: o.montaz ? nb(datum(o.montaz)) : f === "k_montazi" ? chybi() : prazdne(),
       akce: [o.montaz ? kal("montáž", "k_montazi") : SLOT],
       edit: f === "k_montazi" ? "datum" : null,
@@ -2811,6 +2831,11 @@ details.st-rozbal > summary {
       e.preventDefault();
       nastav(JSON.parse(el.dataset.ukaz));
       $("#nahled").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    // Snímky dnešní appky: klik zvětší snímek na místě (odkaz ven by v artifactu nefungoval).
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest(".st-snimky figure");
+      if (fig) fig.classList.toggle("st-velky");
     });
     window.addEventListener("resize", rozmery);
     // Na úzké obrazovce začni telefonem: PC náhled by byl čtvrtinový.

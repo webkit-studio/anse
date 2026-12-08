@@ -41,8 +41,8 @@ def snimky():
             soubor = f"pred/{zar}-{slug}.png"
             if os.path.exists(os.path.join(KOREN, soubor)):
                 out.append(
-                    f'<figure><a href="{soubor}" target="_blank" rel="noopener">'
-                    f'<img src="{soubor}" alt="Dnešní appka: {nazev}, {text}" loading="lazy"></a>'
+                    f'<figure><button type="button" aria-label="Zvětšit snímek: {nazev}, {text}">'
+                    f'<img src="{soubor}" alt="Dnešní appka: {nazev}, {text}" loading="lazy"></button>'
                     f"<figcaption>{nazev} · {text}</figcaption></figure>"
                 )
     return f'<div class="st-snimky">{"".join(out)}</div>'

@@ -58,7 +58,7 @@ function kontrola() {
     minHodnota = Math.min(minHodnota, Math.round(vr.width));
     // Hodnota je sloupcový flex: víc potomků by se naskládalo pod sebe (rozsah dat na tři řádky).
     if (!row.classList.contains('value-row-editing') && row.querySelector('.value-row-value').children.length !== 1) chyby.push(`hodnota řádku „${jm}" má víc bloků pod sebou`);
-    if (jm === 'Dodání' && vr.width >= 215 && vr.height > 30) chyby.push(`rozsah dodání se zalomil, i když má ${Math.round(vr.width)} px`);
+    if (jm === 'Termín dodání' && vr.width >= 215 && vr.height > 30) chyby.push(`rozsah dodání se zalomil, i když má ${Math.round(vr.width)} px`);
   }
   for (const el of obsah.querySelectorAll('.nv-nb')) if (el.getClientRects().length > 1) chyby.push(`zalomené datum nebo částka: „${el.textContent}"`);
   const hl = [...obsah.querySelectorAll('.nv-hlaska')].map((h) => Math.round(h.getBoundingClientRect().height * 10) / 10);
