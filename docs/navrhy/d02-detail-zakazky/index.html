@@ -165,6 +165,7 @@ code {
 }
 
 .ov {
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   gap: 10px 22px;
@@ -1231,10 +1232,11 @@ details.st-rozbal > summary {
   gap: 6px;
 }
 .vp .nv-hlaska{
-  display: flex;
-  align-items: center;
-  gap: 10px;
   
+  --nv-radek: 44px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   min-height: 48px;
   padding: 1px 14px;
   border: 1px solid transparent;
@@ -1245,6 +1247,7 @@ details.st-rozbal > summary {
 }
 .vp .nv-hlaska > svg{
   flex: none;
+  margin-top: calc((var(--nv-radek) - 14px) / 2);
 }
 .vp .nv-hlaska-telo{
   display: flex;
@@ -1252,6 +1255,9 @@ details.st-rozbal > summary {
   align-items: center;
   gap: 4px 8px;
   min-width: 0;
+}
+.vp .nv-hlaska-telo > span{
+  padding-block: calc((var(--nv-radek) - 1.35em) / 2);
 }
 .vp .nv-hlaska-chybi{
   background: var(--c-warn-soft);
@@ -1349,6 +1355,9 @@ details.st-rozbal > summary {
 .vp .office-main{
   min-height: var(--vp-h);
 }
+@container vp (min-width:1024px){.vp .toast-stack{
+    bottom: calc(var(--tap) + 3 * var(--sp-3));
+  }}
 .vp .nv-pocet{
   margin-left: 8px;
   font-family: var(--font);
@@ -1408,14 +1417,37 @@ details.st-rozbal > summary {
   width: 170px;
   padding-left: 28px;
 }
+.vp .nv-th-akce{
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+@container vp (max-width:1279px){.vp .nv-tab td.nv-produkt{
+    width: 42%;
+  }.vp .nv-tab .nv-c-rozmery{
+    width: 112px;
+  }.vp .nv-tab th.nv-datum,.vp .nv-tab td.nv-datum{
+    width: 132px;
+    padding-left: 14px;
+  }}
+.vp .item-row .card-title,.vp .item-row .card-sub{
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
 .vp .nv-servis{
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: flex-start;
 }
-.vp .nv-servis .field-revealed{
-  width: min(100%, 440px);
+.vp .nv-servis > :last-child{
+  margin-left: auto;
+}
+.vp .btn-ghost.nv-smazat{
+  color: var(--c-text-muted);
+  font-weight: 500;
 }
 .vp .nv-soubor{
   display: flex;
@@ -1457,7 +1489,7 @@ details.st-rozbal > summary {
   <nav class="st-skok" aria-label="Části návrhu">
     <a href="#nahled">Náhled</a>
     <a href="#proc">Proč takhle</a>
-    <a href="#otazky">5 otázek ano/ne</a>
+    <a href="#otazky">4 otázky ano/ne</a>
     <a href="#stavba">Stavba</a>
     <a href="#dnes">Dnešní appka</a>
   </nav>
@@ -1493,14 +1525,14 @@ details.st-rozbal > summary {
       <tr><td class="st-cislo">1</td><td><q>Návrhy jsou neadekvátně velké, telefon širší než obrazovka.</q></td><td>Náhled je jeden a ve skutečné velikosti. Když se nevejde, zmenší se celý a napíše, o kolik. Stránka nikdy není širší než obrazovka.</td><td></td></tr>
       <tr><td class="st-cislo">2</td><td><q>Na telefonu je zbytečné dělení do dlaždic.</q></td><td>Řádky pod sebou. Dlaždice nejsou ani na PC.</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"technik-tel","faze":"k_zamereni","varianta":"zamereno"}'>Ukaž</button></td></tr>
       <tr><td class="st-cislo">3</td><td><q>Tag stavu dvakrát.</q></td><td>Stav je jednou. Na PC ho nese osa kroků, na telefonu odznak v horní liště. V kartách ani u jména není.</td><td></td></tr>
-      <tr><td class="st-cislo">4</td><td><q>Velké CTA vpravo, hlavní obsah je vlevo. Proč CTA?</q></td><td>Hlavní krok je dole vlevo pod obsahem, stejně jako patka na telefonu. Zelený je jen tehdy, když zakázka čeká na toho, kdo se dívá. Jinak je to obyčejné bílé tlačítko.</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_montazi","varianta":"s"}'>Ukaž</button></td></tr>
-      <tr><td class="st-cislo">5</td><td><q>Hláška v tagu, celé to poskočí. Má být nad tím.</q></td><td>Upozornění jsou nad obsahem, mimo stav i karty. Všechna mají stejnou výšku. Co chybí, jsou čipy v jednom řádku. Po doplnění posledního řádek nezmizí, změní se na „Nic nechybí.“</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"prazdne"}'>Ukaž</button></td></tr>
+      <tr><td class="st-cislo">4</td><td><q>Velké CTA vpravo, hlavní obsah je vlevo. Proč CTA?</q></td><td>Hlavní krok je dole vlevo pod obsahem, stejně jako patka na telefonu. Zelený je jen tehdy, když zakázka čeká na toho, kdo se dívá. Jinak je to obyčejné bílé tlačítko. <strong>Proč dole a ne nahoře:</strong> nahoře by ho u 40 položek obsah odroloval. Lišta drží u spodního okraje okna, takže je krok vidět pořád.</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"spolecny"}'>Ukaž</button> <button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"prazdne","nejhorsi":true}'>Ukaž u 40 položek</button></td></tr>
+      <tr><td class="st-cislo">5</td><td><q>Hláška v tagu, celé to poskočí. Má být nad tím.</q></td><td>Upozornění jsou nad obsahem, mimo stav i karty. Řádek má 48 px a ikona sedí vždy na prvním řádku. Co chybí, jsou čipy v jednom řádku. Po doplnění posledního údaje řádek nezmizí, změní se na „Nic nechybí.“</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"prazdne"}'>Ukaž</button></td></tr>
       <tr><td class="st-cislo">6</td><td><q>Smaž clutter „bez čísla, 14 položek“.</q></td><td>Pryč. Počet položek je jen u nadpisu Položky. Číslo zakázky se neukazuje, dnes ho ani nejde zadat.</td><td></td></tr>
-      <tr><td class="st-cislo">7</td><td><q>Proč není čas i datum na jednom řádku?</q></td><td>Jeden tvar všude: „9. 12. 2026, 9:30“. Datum se nezalomí ani na 320 px.</td><td></td></tr>
-      <tr><td class="st-cislo">8</td><td><q>Každá dlaždice má pod sebou text.</q></td><td>Žádné podtexty. Prázdný údaj je „—“. Co brání posunu, je „nezadáno“.</td><td></td></tr>
+      <tr><td class="st-cislo">7</td><td><q>Proč není čas i datum na jednom řádku?</q></td><td>Jeden tvar všude: „9. 12. 2026, 9:30“. Datum s časem se nerozdělí ani na 320 px. Rozsah dvou dat se tam zlomí jen za pomlčkou.</td><td></td></tr>
+      <tr><td class="st-cislo">8</td><td><q>Každá dlaždice má pod sebou text.</q></td><td>Žádné podtexty. Prázdný údaj je „—“. Co brání posunu, je oranžové „nezadáno“, a jen pro toho, kdo to má doplnit. Pryč jsou i vysvětlivky pod Fotkami a Položkami.</td><td></td></tr>
       <tr><td class="st-cislo">9</td><td><q>Na tahu změníme na Čeká na.</q></td><td>V návrhu je jen „Čeká na technika.“ a „Čeká na kancelář.“</td><td></td></tr>
       <tr><td class="st-cislo">10</td><td><q>Nejsi technik: bez jmen, šedivě, ať se dobře stackují.</q></td><td>„Nejsi technik této zakázky.“ Šedý řádek bez jmen. Tři hlášky najednou drží stejnou výšku a pořadí.</td><td><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_zamereni","varianta":"pred"}'>Ukaž</button></td></tr>
-      <tr><td class="st-cislo">11</td><td><q>Chybí mi, jak upravovat. Řádky byly lepší.</q></td><td>Každý údaj, který jde změnit, má tužku na konci řádku. Datum otevře kalendář, technik výběr lidí, cena a poznámka se píšou přímo v řádku.</td><td></td></tr>
+      <tr><td class="st-cislo">11</td><td><q>Chybí mi, jak upravovat. Řádky byly lepší.</q></td><td>Každý údaj, který jde změnit, má tužku na konci řádku. Datum otevře kalendář, technik výběr lidí, cena a poznámka se píšou přímo v řádku. <strong>Řádek bez tužky není zapomenutý.</strong> Je to údaj, který se v té fázi nemění: proběhlé zaměření, podpis, montáž před objednáním. Technik navíc nemění termín dodání a přidělení.</td><td></td></tr>
       <tr><td class="st-cislo">12</td><td><q>Přehledný layout, souhrn jako v CRM, decentně.</q></td><td>Souhrn je karta Zakázka: termíny, lidé, ceny a poznámka vždy ve stejném pořadí na stejném místě. Zákazník, položky a fotky zůstávají, jak je znají.</td><td></td></tr>
     </tbody>
   </table></div>
@@ -1510,9 +1542,9 @@ details.st-rozbal > summary {
     <figure><img src="snimky/karta-zakazka-dnes.png" alt="Karta Zakázka v dnešní appce na telefonu: ikona kalendáře sedí uprostřed řádku, texty se lámou" width="358" height="470"><figcaption>Dnes · telefon 390 px</figcaption></figure>
     <figure><img src="snimky/karta-zakazka-navrh.png" alt="Karta Zakázka v návrhu na telefonu: řádky vyplní kartu, ikony jsou u pravého okraje" width="358" height="470"><figcaption>Návrh · telefon 390 px</figcaption></figure>
     <div>
-      <p><strong>Příčina je v appce, ne jen v návrhu.</strong> Každý řádek má dnes tři pevné sloty akcí po 44 px, i když jich potřebuje míň. Na telefonu 390 px to z 324 px řádku ukrojí 132 px. Hodnotě zbude 180 px, na 320 px jen 110.</p>
-      <p>Karta Zakázka má nejvýš dvě akce. Třetina řádku je proto prázdná, text se láme a kalendář sedí v prvním slotu, 88 px od kraje. Verze 4 to zhoršila: vynechala prázdné sloty, takže osamocená ikona skočila úplně doleva.</p>
-      <p><strong>Oprava má dvě pravidla.</strong> Počet slotů určuje karta: Zakázka má dva (kalendář, tužka), Zákazník tři na PC a dva na telefonu. A akce se řadí od pravého kraje: tužka je vždy poslední, prázdné místo je jen vlevo. Hodnota má na 390 px 224 px místo 180.</p>
+      <p><strong>Příčina je v appce, ne jen v návrhu.</strong> Každý řádek má dnes tři pevná místa pro ikony po 44 px, i když jich potřebuje míň. Na telefonu 390 px to z 324 px řádku ukrojí 132 px. Hodnotě zbude 180 px, na 320 px jen 110.</p>
+      <p>Karta Zakázka má nejvýš dvě akce. Třetina řádku je proto prázdná, text se láme a kalendář sedí na prvním místě, 88 px od kraje. Včerejší návrh to zhoršil: prázdná místa vynechal, takže osamocená ikona skočila úplně doleva.</p>
+      <p><strong>Oprava má dvě pravidla.</strong> Počet míst pro ikony určuje karta: Zakázka má dva (kalendář, tužka), Zákazník tři na PC a dva na telefonu. A akce se řadí od pravého kraje: tužka je vždy poslední, prázdné místo je jen vlevo. Hodnota má na 390 px 224 px místo 180.</p>
     </div>
   </div>
 
@@ -1599,13 +1631,20 @@ details.st-rozbal > summary {
     <li><strong>Pořadí je pevné:</strong> co brání posunu, na koho se čeká, informace.</li>
   </ul>
   <p><button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_zamereni","varianta":"pred"}'>Ukaž tři hlášky</button> <button type="button" class="st-ukaz" data-ukaz='{"kdo":"kancelar-pc","faze":"k_naceneni","varianta":"spolecny"}'>Ukaž stav bez hlášky</button></p>
-  <p>Výjimka je úzký telefon: tři čipy se do jednoho řádku nevejdou a zalomí se na dva. Důvod zrušení má tolik řádků, kolik má textu.</p>
+  <p>Výjimka je úzký telefon: tři čipy se do jednoho řádku nevejdou a zalomí se na dva. Důvod zrušení má tolik řádků, kolik má textu. Ikona i tak zůstává na prvním řádku.</p>
+  <p>Tři hlášky pod sebou jsou nejhorší běžný případ: něco chybí, čeká se na technika a kancelář není přidělená. „Čeká na technika.“ říká, kdo má jednat. „Nejsi technik této zakázky.“ říká, že kancelář jedná za něj.</p>
 
   <h3>Vědomé ústupky</h3>
   <ul>
     <li><strong>Typ se mění tužkou</strong>, ne dvěma čipy v řádku. Je to o klik víc, ale všechny řádky jsou stejně vysoké. Typ se mění zřídka.</li>
-    <li><strong>Na telefonu jde zadat jen společný termín dodání.</strong> Rozdělení po položkách je práce se 40 řádky a patří na PC. Telefon rozdílné termíny ukáže u položek.</li>
-    <li><strong>Na telefonu u zákazníka není ikona Kopírovat.</strong> Třetí slot by vzal hodnotě 44 px a e-mail s adresou by se lámaly. Zavolat, napsat a navigovat zůstává, text jde zkopírovat podržením prstu.</li>
+    <li><strong>Krok v liště opakuje, co říká čip nahoře.</strong> Je to záměr. Čip je u horního okraje a u 40 položek odroluje. Lišta je vidět pořád a vede na stejné místo.</li>
+    <li><strong>Termín dodání má na PC tři vstupy:</strong> tužka v řádku Termín dodání a tužka u sloupce Dodání nastaví všechny položky, zaškrtnutí položek nebo místností jen vybrané. Sheet řekne, kolika položek se termín týká.</li>
+    <li><strong>Na telefonu jde zadat jen společný termín dodání.</strong> Rozdělení po položkách je práce se 40 řádky a patří na PC. Telefon rozdílné termíny ukáže u položek a napíše, u kterých chybí.</li>
+    <li><strong>Na telefonu je Zákazník nad Zakázkou</strong>, jako dnes. Technik z té karty volá a naviguje. Na PC jsou obě karty vidět hned vedle sebe.</li>
+    <li><strong>„Podepsat“ zůstává tmavé jako dnes.</strong> Appka tak značí kroky procesu. Zvýrazní se až v den montáže, do té doby je bílé.</li>
+    <li><strong>Smazání je šedé „Smazat…“</strong> na opačném konci než Zrušit a ptá se dvakrát. Zrušení se ptá na důvod v sheetu. Smazat jde jen na PC, jako dnes.</li>
+    <li><strong>Ikony v řádcích mají 44 px jako dnes</strong>, ne 48 px. Řádky a tlačítka mají aspoň 48 px, čipy v hláškách 44 px. Větší ikony by hodnotě na telefonu vzaly dalších 8 px.</li>
+    <li><strong>Na telefonu u zákazníka není ikona Kopírovat.</strong> Třetí ikona by vzala hodnotě 44 px a e-mail s adresou by se lámaly. Zavolat, napsat a navigovat zůstává, text jde zkopírovat podržením prstu.</li>
     <li><strong>Osa kroků je jen na PC.</strong> Telefon má odznak v horní liště jako dnes.</li>
     <li><strong>Pod 1280 px jsou karty pod sebou.</strong> Vedle sebe by se e-mail a adresa lámaly.</li>
     <li><strong>Podklady pro dodavatele jsou o klik dál:</strong> jedno tlačítko u Položek otevře seznam souborů. Poznámka o neověřených sloupcích se ukáže po stažení.</li>
@@ -1617,27 +1656,27 @@ details.st-rozbal > summary {
 
   <h3>Co jsem ověřil</h3>
     <ul>
-    <li><strong>312 kombinací, 0 chyb.</strong> 13 stavů × běžná a nejhorší data × 3 pohledy (kancelář na PC, kancelář na telefonu, technik na telefonu) × 4 šířky: telefon 320, 360, 390 a 430 px, PC 1024, 1280, 1440 a 1920 px.</li>
-    <li><strong>U každé kombinace se měří:</strong> řádek vyplní kartu, ikony jsou u pravého okraje a žádná nevisí, datum ani částka se nezalomí, nic nepřetéká z rámečku, dotykové cíle mají aspoň 44 px, pole mají písmo 16 px, karty vedle sebe jsou stejně vysoké, v textech není „na tahu“.</li>
+    <li><strong>344 kombinací, 0 chyb.</strong> 15 stavů × běžná a nejhorší data × 3 pohledy (kancelář na PC, kancelář na telefonu, technik na telefonu) × 4 šířky: telefon 320, 360, 390 a 430 px, PC 1024, 1280, 1440 a 1920 px. Technik nemá dva stavy, ve kterých není přidělený.</li>
+    <li><strong>U každé kombinace se měří:</strong> řádek vyplní kartu, ikony jsou u pravého okraje a žádná nevisí, ikona hlášky sedí na prvním řádku, datum ani částka se nerozdělí, název položky se neořízne, nic nepřetéká z rámečku, dotykové cíle mají aspoň 44 px, pole mají písmo 16 px, karty vedle sebe jsou stejně vysoké, v textech není „na tahu“.</li>
     <li><strong>Snímky jsem prošel očima,</strong> ne jen čísla. Tak jsem našel rozsah dat zalomený na tři řádky a poznámku na deset řádků v úzké kartě. Obojí je opravené a hlídá to kontrola.</li>
+    <li><strong>Dvě nezávislé kontroly</strong> (proti zadání a přísná kontrola UI) a koordinátor. Po nich je opravené: zrušení v sheetu a šedé „Smazat…“, ikona hlášky na prvním řádku, „Nic nechybí.“ i když kancelář jedná za technika, oranžové „nezadáno“ jen pro toho, kdo údaj doplňuje, neoříznuté názvy položek na telefonu, přesný čas a volby po týdnech v kalendáři, stavy „Bez technika“ a „Den montáže“, sloupce tabulky na 1024 px.</li>
     <li><strong>Styly jsou z appky.</strong> Náhled kreslí CSS z <code>vite build</code>. Skutečný DOM appky dal v rámečku náhledu stejnou geometrii jako appka ve všech devíti šířkách.</li>
-    <li><strong>Proklikáno 30 kroků:</strong> cena, společný termín, výběr položek a místnosti, dva technici, typ, poznámka, zrušení, telefon technika i kanceláře. Lišta na PC i patka na telefonu drží u spodního okraje okna.</li>
+    <li><strong>Proklikáno 60 kroků:</strong> cena, společný termín, termín všem 40 položkám, výběr položek a místnosti, dva technici, typ, poznámka, zrušení s důvodem, smazání na dva kliky, přesný čas zaměření, den montáže, zakázka bez technika, telefon technika i kanceláře. Lišta na PC i patka na telefonu drží u spodního okraje okna.</li>
     <li><strong>Tahle stránka na telefonu 360 a 390 px:</strong> není širší než obrazovka, náhled telefonu je ve skutečné velikosti.</li>
-    <!--PUBLIKOVANO-->
+    <li><strong>Publikovaná verze:</strong> stáhl jsem ji zpět a je shodná se zdrojem v repu. Tentýž soubor jsem otevřel v prohlížeči artifactů na šířce 1200 a 390 px: bez chyb v konzoli, přepínače i „Ukaž“ fungují.</li>
     <li><strong>Co ověřené není:</strong> skutečný iPhone a Android. Všechno běželo v Chromiu se simulovanou šířkou.</li>
   </ul>
 
 </section>
 
 <section class="st-text" id="otazky">
-  <h2>5 otázek ano/ne</h2>
+  <h2>4 otázky ano/ne</h2>
   <p>Stačí odpovědět „vše podle doporučení“, nebo vypsat výjimky. Všechno ostatní jsem rozhodl a obhájil výš.</p>
   <div class="st-otazky">
     <div class="st-otazka"><h3>1. Poznámku k zakázce vidí a upravuje technik i kancelář, jedno společné pole?</h3><p>Technik ji potřebuje na místě („zvonek nefunguje“). Kancelář pak do ní nesmí psát nic, co technik nemá vidět, třeba marži.</p><span class="st-doporuceni">Doporučuji ano</span></div>
     <div class="st-otazka"><h3>2. Cenu zakázky půjde opravit i po Objednáno, až do Hotovo?</h3><p>Dnes po objednání není ani vidět. Server ji přijímá v každé fázi a technikovi ji neposílá. Změna se zapíše do historie zakázky.</p><span class="st-doporuceni">Doporučuji ano</span></div>
     <div class="st-otazka"><h3>3. Kancelář na telefonu smí nacenit, objednat a uzavřít?</h3><p>Dnes to jde jen na PC. V návrhu je to stejná karta a stejná patka, takže to vyjde skoro zadarmo. Marek jezdí měřit a telefon má u sebe.</p><span class="st-doporuceni">Doporučuji ano</span></div>
     <div class="st-otazka"><h3>4. „Pohled technika“ na PC nestavět?</h3><p>Kancelář udělá kroky technika přímo v detailu: termín zaměření a montáže tužkou, položky v tabulce, odeslání a podpis tlačítkem dole. Druhý pohled na tutéž zakázku by byl druhá cesta k téže věci.</p><span class="st-doporuceni">Doporučuji ano, nestavět</span></div>
-    <div class="st-otazka"><h3>5. Na telefonu nechat kartu Zákazník nad kartou Zakázka?</h3><p>Technik z ní volá a naviguje a jinde v appce ta tlačítka nejsou. Cena: poznámka je na telefonu až na druhé obrazovce. Na PC jsou obě karty vidět hned.</p><span class="st-doporuceni">Doporučuji ano</span></div>
   </div>
 </section>
 
@@ -1647,9 +1686,9 @@ details.st-rozbal > summary {
   <div class="st-tab-obal"><table class="st-tab st-tab-sklad">
     <thead><tr><th>Kód</th><th>Co vznikne</th><th>Migrace</th><th>Závisí na</th></tr></thead>
     <tbody>
-      <tr><td class="st-cislo">S06</td><td><strong>Rozvržení detailu.</strong> Karta Zakázka z řádků (cena zakázky, poznámka, číslo faktury), sloty akcí podle karty, upozornění, osa, lišta dole na PC, konec pravého panelu. Jeden tvar data. Typ a termíny přes sheet. Zrušená s důvodem. Telefon: stejná karta, bez mrtvých tlačítek.</td><td data-l="Migrace">žádná</td><td data-l="Závisí na">schválení D02</td></tr>
+      <tr><td class="st-cislo">S06</td><td><strong>Rozvržení detailu.</strong> Karta Zakázka z řádků (cena zakázky, poznámka, číslo faktury), místa pro ikony podle karty, upozornění, osa, lišta dole na PC, konec pravého panelu. Jeden tvar data. Typ a termíny přes sheet. Zrušení s důvodem v sheetu, šedé „Smazat…“. Telefon: stejná karta, bez mrtvých tlačítek, názvy položek se neořezávají.</td><td data-l="Migrace">žádná</td><td data-l="Závisí na">schválení D02</td></tr>
       <tr><td class="st-cislo">S07</td><td><strong>Kancelář dělá kroky technika, i z telefonu.</strong> Termín zaměření a montáže, odeslání k nacenění, podpis. Hláška „Nejsi technik této zakázky.“ Na telefonu nacenění, objednání a uzavření (otázka 3).</td><td data-l="Migrace">žádná</td><td data-l="Závisí na">S06</td></tr>
-      <tr><td class="st-cislo">S08</td><td><strong>Termín dodání po položkách.</strong> Sloupec u položky, převod z termínů po dodavatelích, výběr položek a místností, společný termín tužkou v řádku Dodání, blokace „Termín dodání u N položek“, změna v K montáži se zprávou.</td><td data-l="Migrace">020</td><td data-l="Závisí na">S06</td></tr>
+      <tr><td class="st-cislo">S08</td><td><strong>Termín dodání po položkách.</strong> Sloupec u položky, převod z termínů po dodavatelích, výběr položek a místností, společný termín tužkou v řádku Termín dodání a u sloupce Dodání, blokace „Termín dodání u N položek“, změna v K montáži se zprávou.</td><td data-l="Migrace">020</td><td data-l="Závisí na">S06</td></tr>
     </tbody>
   </table></div>
   <ul>
@@ -1825,6 +1864,7 @@ details.st-rozbal > summary {
       ["zamereno", "Zaměřeno"],
       ["pred", "Před zaměřením"],
       ["kancelar", "Měří kancelář"],
+      ["bezTechnika", "Bez technika"],
     ],
     k_naceneni: [
       ["prazdne", "Nic nezadáno"],
@@ -1836,6 +1876,7 @@ details.st-rozbal > summary {
       ["bez", "Bez termínu montáže"],
       ["s", "S termínem"],
       ["posun", "Dodání se posunulo"],
+      ["dnes", "Den montáže"],
     ],
     k_fakturaci: [],
     hotovo: [],
@@ -1847,6 +1888,9 @@ details.st-rozbal > summary {
     "technik-tel": { role: "technik", jmeno: "Jakub Svoboda", zar: "tel", popis: "Technik · telefon" },
   };
   const SIRKY = { pc: [1024, 1280, 1440, 1920], tel: [320, 360, 390, 430] };
+  /** Zakázku, kde technik není přidělený, technik vůbec nevidí. */
+  const JEN_KANCELAR = new Set(["kancelar", "bezTechnika"]);
+  const variantyPro = (faze, d) => VARIANTY[faze].filter(([v]) => d.role !== "technik" || !JEN_KANCELAR.has(v));
 
   /** Zakázka v dané fázi a variantě. */
   function zakazka(faze, varianta, nejhorsi) {
@@ -1869,6 +1913,14 @@ details.st-rozbal > summary {
         o.email = "";
       }
       if (varianta === "kancelar") o.technici = ["Marek Konderla"];
+      // Čerstvě založená zakázka: kancelář ještě nikoho nepřidělila.
+      if (varianta === "bezTechnika") {
+        o.technici = [];
+        o.mistnosti = [];
+        o.cenaPrace = "";
+        o.zamereni = null;
+        o.zamereniCas = "";
+      }
     }
     if (faze === "k_naceneni" || faze === "zruseno") {
       if (varianta !== "prazdne" && faze !== "zruseno") o.cenaZak = cena;
@@ -1887,6 +1939,11 @@ details.st-rozbal > summary {
         o.podepsano = o.montaz;
       }
       if (faze === "hotovo") o.faktura = "FV-2027-0012";
+      // Den montáže: zboží je doma, chybí už jen podpis zákazníka.
+      if (faze === "k_montazi" && varianta === "dnes") {
+        o.montaz = DNES;
+        polozky(o).forEach((i) => (i.dodani = "2026-12-04"));
+      }
     }
     if (faze === "zruseno") {
       o.zrusenoV = "k_naceneni";
@@ -1910,7 +1967,6 @@ details.st-rozbal > summary {
     vyber: new Set(),
     edit: null,
     sheet: null,
-    rusim: false,
     mazu: false,
     melChybet: false,
     toast: "",
@@ -1919,6 +1975,8 @@ details.st-rozbal > summary {
   const prideleny = (o, d) => o.technici.includes(d.jmeno);
   /** Čeká zakázka na toho, kdo se dívá? Jen tehdy je hlavní tlačítko zelené. */
   function cekaNaDivaka(o, d) {
+    // Bez technika čeká zakázka na kancelář: musí někoho přidělit.
+    if (o.faze === "k_zamereni" && !o.technici.length) return d.role === "kancelar";
     if (o.faze === "k_zamereni" || o.faze === "k_montazi") return d.role === "technik" || prideleny(o, d);
     if (o.faze === "k_naceneni" || o.faze === "k_fakturaci") return d.role === "kancelar";
     return false;
@@ -1975,7 +2033,7 @@ details.st-rozbal > summary {
       h.push({
         druh: "zruseno",
         glyf: "dead",
-        html: `Zrušil ${esc(o.zrusil)} ${datum(o.zrusenoKdy)}. Důvod: ${esc(o.duvod)}`,
+        html: `<span>Zrušil ${esc(o.zrusil)} ${datum(o.zrusenoKdy)}. Důvod: ${esc(o.duvod)}</span>`,
       });
       return h;
     }
@@ -1988,8 +2046,9 @@ details.st-rozbal > summary {
           .map((x) => `<button type="button" class="blocking-go" data-a="chip" data-k="${x.k}">${x.t}</button>`)
           .join("")}`,
       });
-    } else if (S.melChybet && cekaNaDivaka(o, d)) {
-      h.push({ druh: "klid", glyf: "done", html: "Nic nechybí." });
+    } else if (S.melChybet) {
+      // Kdo doplnil poslední údaj, tomu řádek nezmizí: obsah pod ním neposkočí.
+      h.push({ druh: "klid", glyf: "done", html: "<span>Nic nechybí.</span>" });
     }
     const pozde = dodaniPoMontazi(o);
     if (pozde) {
@@ -2000,11 +2059,11 @@ details.st-rozbal > summary {
       });
     }
     const technikuv = o.faze === "k_zamereni" || o.faze === "k_montazi";
-    if (technikuv && d.role === "kancelar" && !prideleny(o, d)) {
-      h.push({ druh: "klid", glyf: "wait", html: "Čeká na technika." });
-      h.push({ druh: "klid", glyf: "idle", html: "Nejsi technik této zakázky." });
+    if (technikuv && d.role === "kancelar" && o.technici.length && !prideleny(o, d)) {
+      h.push({ druh: "klid", glyf: "wait", html: "<span>Čeká na technika.</span>" });
+      h.push({ druh: "klid", glyf: "idle", html: "<span>Nejsi technik této zakázky.</span>" });
     }
-    if (o.faze === "k_naceneni" && d.role === "technik") h.push({ druh: "klid", glyf: "wait", html: "Čeká na kancelář." });
+    if (o.faze === "k_naceneni" && d.role === "technik") h.push({ druh: "klid", glyf: "wait", html: "<span>Čeká na kancelář.</span>" });
     return h;
   }
 
@@ -2037,7 +2096,8 @@ details.st-rozbal > summary {
     }
     if (f === "k_montazi") {
       if (!o.montaz) return { t: "Zadat termín montáže", a: "chip", k: "montaz" };
-      return { t: "Podepsat", a: "posun", k: "k_fakturaci", system: true };
+      // Podpis se sbírá na montáži. Do termínu jde podepsat, ale tlačítko netlačí.
+      return { t: "Podepsat", a: "posun", k: "k_fakturaci", system: true, brzy: o.montaz > DNES };
     }
     if (f === "k_fakturaci" && kanc) {
       if (b.includes("faktura")) return { t: "Doplnit číslo faktury", a: "chip", k: "faktura" };
@@ -2052,7 +2112,7 @@ details.st-rozbal > summary {
     const out = [];
     const k = krok(o, d);
     if (k) {
-      const styl = !cekaNaDivaka(o, d) ? "btn-secondary" : k.system ? "btn-system" : "btn-primary";
+      const styl = !cekaNaDivaka(o, d) || k.brzy ? "btn-secondary" : k.system ? "btn-system" : "btn-primary";
       if (tel && o.faze === "k_zamereni" && polozky(o).length)
         out.push(`<button type="button" class="btn btn-secondary btn-narrow" data-a="polozka-nova">＋ Položka</button>`);
       out.push(`<button type="button" class="btn ${styl}" data-a="${k.a}" data-k="${k.k}">${k.t}</button>`);
@@ -2113,11 +2173,13 @@ details.st-rozbal > summary {
       edit: f === "k_zamereni" ? "datum" : null,
     });
 
+    // Oranžové „nezadáno" vidí jen ten, kdo termín doplňuje. Technik má „—".
     let dod;
-    if (!s.pocet || (!s.ruzne.length && f !== "k_naceneni")) dod = prazdne();
+    if (!s.pocet) dod = prazdne();
+    else if (!s.chybi) dod = s.ruzne.length === 1 ? nb(datum(s.od)) : `${nb(datum(s.od))} – ${nb(datum(s.do))}`;
+    else if (f !== "k_naceneni" || !kanc) dod = prazdne();
     else if (!s.ruzne.length) dod = chybi();
-    else if (s.chybi) dod = chybi(`u${NB}${s.chybi}${NB}${sklon(s.chybi, "položky", "položek", "položek")} nezadáno`);
-    else dod = s.ruzne.length === 1 ? nb(datum(s.od)) : `${nb(datum(s.od))} – ${nb(datum(s.do))}`;
+    else dod = chybi(`u${NB}${s.chybi}${NB}${sklon(s.chybi, "položky", "položek", "položek")} nezadáno`);
     r.push({
       k: "dodani",
       label: "Termín dodání",
@@ -2251,12 +2313,10 @@ details.st-rozbal > summary {
 
   // --- fotky, zrušení (beze změny proti appce) ---------------------------------
   const fotky = () =>
-    `<section><h2 class="card-section-title">Fotky</h2><div class="card card-pad galerie"><div><span class="field-label">Od zákazníka</span><div class="photo-grid" style="margin-top:8px"><button type="button" class="photo-add" data-a="ukazka"><span aria-hidden="true" style="font-size:20px">＋</span>Přidat</button></div></div><p class="muted t-body-s" style="margin:0">Zatím žádné fotky. Fotky ze zaměření a montáže se sem přidají samy.</p></div></section>`;
+    `<section><h2 class="card-section-title">Fotky</h2><div class="card card-pad galerie"><div><span class="field-label">Od zákazníka</span><div class="photo-grid" style="margin-top:8px"><button type="button" class="photo-add" data-a="ukazka"><span aria-hidden="true" style="font-size:20px">＋</span>Přidat</button></div></div><p class="muted t-body-s" style="margin:0">Zatím žádné fotky.</p></div></section>`;
 
-  function zruseni() {
-    if (!S.rusim) return `<button type="button" class="btn btn-ghost order-delete" data-a="zrusit">Zrušit zakázku</button>`;
-    return `<section class="field-revealed" style="display:grid;gap:8px"><textarea id="nv-duvod" rows="2" placeholder="Důvod zrušení (nutný)" aria-label="Důvod zrušení (nutný)"></textarea><div style="display:flex;gap:8px"><button type="button" class="btn btn-secondary" data-a="zrusit-zpet">Zpět</button><button type="button" class="btn btn-danger" style="flex:1" data-a="zrusit-potvrdit">Zrušit zakázku</button></div></section>`;
-  }
+  // Důvod se píše v sheetu: nic ho nepřekryje a stránka pod ním neposkočí.
+  const zruseni = () => `<button type="button" class="btn btn-ghost order-delete" data-a="zrusit">Zrušit zakázku</button>`;
   function smeZrusit(o, d) {
     if (d.role === "kancelar") return o.faze !== "hotovo" && o.faze !== "zruseno";
     return o.faze === "k_zamereni" || o.faze === "k_naceneni";
@@ -2287,9 +2347,7 @@ details.st-rozbal > summary {
       terminy && vse.length ? `<button type="button" class="btn btn-secondary" data-a="podklady">Podklady pro dodavatele</button>` : ""
     }${f === "k_zamereni" ? `<button type="button" class="btn btn-secondary" data-a="polozka-nova">＋ Přidat položku</button>` : ""}</div></div>`;
     if (!vse.length)
-      return `<section>${hlava}<p class="muted t-body-s">${
-        f === "k_zamereni" ? "Zatím žádné položky. Zadá je technik ze zaměření, nebo je přidej sem." : "Zatím žádné položky."
-      }</p></section>`;
+      return `<section>${hlava}<p class="muted t-body-s">Zatím žádné položky.</p></section>`;
     const radky = o.mistnosti
       .map((m, mi) => {
         const cela = m.polozky.every((i) => S.vyber.has(i.id));
@@ -2312,7 +2370,11 @@ details.st-rozbal > summary {
     const vsechny = vse.length && vse.every((i) => S.vyber.has(i.id));
     return `<section id="nv-polozky">${hlava}<div class="table-wrap"><table class="table nv-tab"><thead><tr>${
       terminy ? `<th class="nv-cb">${cb('data-a="cb-vse"', vsechny, "Vybrat všechny položky")}</th>` : ""
-    }<th>Produkt</th><th class="num nv-c-rozmery">Rozměry</th>${terminy ? '<th class="nv-datum">Dodání</th>' : ""}<th>Poznámka</th></tr></thead><tbody>${radky}</tbody></table></div></section>`;
+    }<th>Produkt</th><th class="num nv-c-rozmery">Rozměry</th>${
+      terminy
+        ? `<th class="nv-datum"><span class="nv-th-akce">Dodání${ib("tuzka", "Zadat termín dodání všem položkám", 'data-a="edit" data-klic="zakazka:dodani"', "value-row-edit")}</span></th>`
+        : ""
+    }<th>Poznámka</th></tr></thead><tbody>${radky}</tbody></table></div></section>`;
   }
 
   function lista(o, d) {
@@ -2328,8 +2390,9 @@ details.st-rozbal > summary {
   function pc(o, d) {
     const servis = [];
     if (smeZrusit(o, d)) servis.push(zruseni());
+    // Smazání je vzácné a nevratné: šedé, stranou od Zrušit, s potvrzením.
     servis.push(
-      `<button type="button" class="btn ${S.mazu ? "btn-danger" : "btn-ghost"} order-delete" data-a="smazat">${S.mazu ? "Opravdu nenávratně smazat?" : "Smazat zakázku"}</button>`,
+      `<button type="button" class="btn ${S.mazu ? "btn-danger" : "btn-ghost nv-smazat"}" data-a="smazat">${S.mazu ? "Opravdu nenávratně smazat?" : "Smazat…"}</button>`,
     );
     return `<div class="office">${RAIL}<div class="office-main"><header class="office-head"><div class="office-head-titles"><h1 class="office-title">${esc(
       o.jmeno,
@@ -2342,16 +2405,20 @@ details.st-rozbal > summary {
   }
 
   // --- telefon ----------------------------------------------------------------
-  function mistnosti(o) {
+  function mistnosti(o, d) {
     const f = o.faze;
     const s = dodaniSouhrn(o);
-    const ruzne = s.ruzne.length > 1;
+    const castecne = s.chybi > 0 && s.chybi < s.pocet;
+    const ruzne = s.ruzne.length > 1 || castecne;
+    const doplnuje = d.role === "kancelar" && f === "k_naceneni";
     const karty = o.mistnosti
       .map(
         (m) =>
           `<div class="card"><div class="card-pad" style="padding-bottom:6px"><span class="queue-title">${esc(m.nazev)}</span></div><div style="padding:0 6px 6px">${m.polozky
             .map((i) => {
-              const sub = `${i.s}${NB}×${NB}${i.v}${NB}mm${i.pozn ? " · " + esc(i.pozn) : ""}${ruzne && i.dodani ? ` · dodání ${datum(i.dodani)}` : ""}`;
+              const sub = `${i.s}${NB}×${NB}${i.v}${NB}mm${i.pozn ? " · " + esc(i.pozn) : ""}${
+                ruzne && i.dodani ? ` · dodání ${datum(i.dodani)}` : castecne && doplnuje ? ` · <span class="nv-chybi">dodání nezadáno</span>` : ""
+              }`;
               return `<div class="item-row"><a class="card-link" style="border-radius:var(--radius)" data-a="ukazka"><span style="flex:none;color:var(--c-text-muted)">${ico(
                 PRODUKT[i.p].ik,
                 24,
@@ -2365,17 +2432,17 @@ details.st-rozbal > summary {
       )
       .join("");
     return `<section><h2 class="card-section-title">Místnosti</h2><div style="display:grid;gap:12px">${karty}${
-      o.mistnosti.length ? "" : `<p class="muted t-body-s">Zatím žádná položka. Přidej první, místnost si založíš rovnou v ní.</p>`
+      o.mistnosti.length ? "" : `<p class="muted t-body-s">Zatím žádné položky.</p>`
     }${f === "k_zamereni" ? `<a class="btn btn-secondary" data-a="polozka-nova">＋ Nová místnost / položka</a>` : ""}</div></section>`;
   }
 
   function tel(o, d) {
-    const ton = TON[d.role][o.faze];
+    const ton = d.role === "kancelar" && o.faze === "k_zamereni" && !o.technici.length ? "todo" : TON[d.role][o.faze];
     const nazev = d.role === "technik" && o.faze === "k_fakturaci" ? "Hotovo" : FAZE_NAZEV[o.faze];
     const t = tlacitka(o, d);
     return `<div class="tech"><div class="tech-bar"><a class="back-btn" data-a="ukazka">← Zakázky</a><span class="badge tone-${ton}">${glyf(ton)}${nazev}</span></div><div class="tech-body${
       t.length ? " tech-body-footer" : ""
-    }"><div><h1 class="t-title" style="margin:4px 0 2px">${esc(o.jmeno)}</h1><p class="muted t-body-s" style="margin:0">${esc(o.adresa)}</p></div>${hlaskyHtml(o, d)}${kartaZakaznik(o, d)}${kartaZakazka(o, d)}${mistnosti(o)}${fotky()}${smeZrusit(o, d) ? zruseni() : ""}</div>${t.length ? `<div class="tech-footer">${t.join("")}</div>` : ""}</div>`;
+    }"><div><h1 class="t-title" style="margin:4px 0 2px">${esc(o.jmeno)}</h1><p class="muted t-body-s" style="margin:0">${esc(o.adresa)}</p></div>${hlaskyHtml(o, d)}${kartaZakaznik(o, d)}${kartaZakazka(o, d)}${mistnosti(o, d)}${fotky()}${smeZrusit(o, d) ? zruseni() : ""}</div>${t.length ? `<div class="tech-footer">${t.join("")}</div>` : ""}</div>`;
   }
 
   // --- sheety (stejné komponenty jako v appce) --------------------------------
@@ -2408,16 +2475,23 @@ details.st-rozbal > summary {
       sh.cil === "zamereni"
         ? `<div class="time-block"><span class="field-label">Čas (nepovinný)</span><div class="chips">${["8:00", "9:00", "10:00", "12:00", "14:00", "16:00"]
             .map((c) => `<button type="button" class="chip ${sh.cas === c ? "chip-active" : ""}" data-a="cas" data-cas="${c}">${c}</button>`)
-            .join("")}</div></div>`
+            .join("")}</div><input type="time" class="time-exact" id="nv-cas" value="${sh.cas ? sh.cas.padStart(5, "0") : ""}" aria-label="Přesný čas"></div>`
         : "";
     return `<div class="sheet-backdrop" data-a="sheet-zavrit"><div class="sheet sheet-date" role="dialog" aria-modal="true" aria-label="${titul}"><div class="sheet-head"><span class="sheet-title">${titul}</span><button type="button" class="sheet-close" aria-label="Zavřít" data-a="sheet-zavrit">✕</button></div><div class="sheet-scroll">${
       pozn ? `<p class="nv-sheet-pozn">${pozn}</p>` : ""
-    }<div class="chips">${[
-      ["Dnes", 0],
-      ["Zítra", 1],
-      ["Za týden", 7],
-    ]
-      .map(([t, dni]) => `<button type="button" class="chip" data-a="den" data-iso="${plus(DNES, dni)}">${t}</button>`)
+    }<div class="chips">${(sh.cil === "dodani" || sh.cil === "vyber"
+      ? [
+          ["Za 2 týdny", 14],
+          ["Za 4 týdny", 28],
+          ["Za 6 týdnů", 42],
+        ]
+      : [
+          ["Dnes", 0],
+          ["Zítra", 1],
+          ["Za týden", 7],
+        ]
+    )
+      .map(([t, dni]) => `<button type="button" class="chip ${sh.den === plus(DNES, dni) ? "chip-active" : ""}" data-a="den" data-iso="${plus(DNES, dni)}">${t}</button>`)
       .join("")}</div><div class="calendar-body"><div class="calendar-head"><button type="button" class="calendar-nav" aria-label="Předchozí měsíc" data-a="mesic" data-o="-1" ${
       sh.mesic <= DNES.slice(0, 7) ? "disabled" : ""
     }>‹</button><span class="calendar-month">${MESICE[m - 1]} ${y}</span><button type="button" class="calendar-nav" aria-label="Další měsíc" data-a="mesic" data-o="1">›</button></div><div class="calendar-grid">${grid}</div></div>${cas}</div><div class="sheet-foot"><p class="sheet-picked">${
@@ -2435,6 +2509,11 @@ details.st-rozbal > summary {
           return `<button type="button" role="checkbox" aria-checked="${on}" class="sheet-option ${on ? "sheet-option-selected" : ""}" data-a="volba" data-v="${l}"><span class="sheet-check" aria-hidden="true">${on ? "✓" : ""}</span>${l}</button>`;
         },
       ).join("")}</div><div class="sheet-foot"><button type="button" class="btn btn-primary" data-a="sheet-ulozit">Hotovo (${sh.vyber.size})</button></div></div></div>`;
+    }
+    if (sh.typ === "zruseni") {
+      return `<div class="sheet-backdrop" data-a="sheet-zavrit"><div class="sheet" role="dialog" aria-modal="true" aria-label="Zrušit zakázku"><div class="sheet-head"><span class="sheet-title">Zrušit zakázku</span><button type="button" class="sheet-close" aria-label="Zavřít" data-a="sheet-zavrit">✕</button></div><div class="sheet-scroll"><label class="field"><span class="field-label">Důvod zrušení</span><textarea id="nv-duvod" rows="3">${esc(
+        sh.duvod,
+      )}</textarea></label></div><div class="sheet-foot"><button type="button" class="btn btn-danger btn-block" data-a="zrusit-potvrdit">Zrušit zakázku</button></div></div></div>`;
     }
     if (sh.typ === "typ") {
       return `<div class="sheet-backdrop" data-a="sheet-zavrit"><div class="sheet" role="dialog" aria-modal="true"><div class="sheet-head"><span class="sheet-title">Typ zakázky</span><button type="button" class="sheet-close" aria-label="Zavřít" data-a="sheet-zavrit">✕</button></div><div class="sheet-options">${[
@@ -2483,7 +2562,11 @@ details.st-rozbal > summary {
         /* e-mail a tel výběr nepodporují */
       }
     }
-    if (S.rusim) $("#nv-duvod")?.focus();
+    const duvod = $("#nv-duvod");
+    if (duvod) {
+      duvod.focus();
+      duvod.setSelectionRange(duvod.value.length, duvod.value.length);
+    }
   }
 
   function rozmery() {
@@ -2538,7 +2621,7 @@ details.st-rozbal > summary {
   }
   function ovladani() {
     const d = divak();
-    const varianty = VARIANTY[S.faze];
+    const varianty = variantyPro(S.faze, d);
     $("#nv-ovladani").innerHTML =
       skupina("Kdo se dívá", Object.entries(DIVAK).map(([k, v]) => [k, v.popis]), S.kdo, "kdo") +
       skupina("Stav", [...FAZE, "zruseno"].map((f) => [f, FAZE_NAZEV[f]]), S.faze, "faze") +
@@ -2553,7 +2636,6 @@ details.st-rozbal > summary {
     S.vyber = new Set();
     S.edit = null;
     S.sheet = null;
-    S.rusim = false;
     S.mazu = false;
     S.melChybet = false;
     S.toast = "";
@@ -2567,7 +2649,12 @@ details.st-rozbal > summary {
     if ("faze" in zmeny && !("varianta" in zmeny)) S.varianta = (VARIANTY[S.faze][0] || [""])[0];
     if (zar !== predZar && !("sirka" in zmeny)) S.sirka = zar === "pc" ? 1440 : SIRKY.tel.filter((s) => s <= Math.max(window.innerWidth, 390)).pop();
     if (zar !== predZar) S.vyber = new Set();
-    if ("faze" in zmeny || "varianta" in zmeny || "nejhorsi" in zmeny) novyScenar();
+    let jinaVarianta = false;
+    if (divak().role === "technik" && S.faze === "k_zamereni" && JEN_KANCELAR.has(S.varianta)) {
+      S.varianta = "zamereno";
+      jinaVarianta = true;
+    }
+    if ("faze" in zmeny || "varianta" in zmeny || "nejhorsi" in zmeny || jinaVarianta) novyScenar();
     S.edit = null;
     S.sheet = null;
     ovladani();
@@ -2694,18 +2781,15 @@ details.st-rozbal > summary {
         ovladani();
         return toast("Zakázka obnovená. Vrací se tam, kde byla.");
       case "zrusit":
-        S.rusim = true;
-        return kresli();
-      case "zrusit-zpet":
-        S.rusim = false;
+        S.sheet = { typ: "zruseni", duvod: "" };
         return kresli();
       case "zrusit-potvrdit": {
         const duvod = $("#nv-duvod").value.trim();
         if (!duvod) return toast("Napiš důvod zrušení.");
+        S.sheet = null;
         Object.assign(o, { zrusenoV: o.faze, zrusil: divak().jmeno, zrusenoKdy: DNES, duvod, faze: "zruseno" });
         S.faze = "zruseno";
         S.varianta = "";
-        S.rusim = false;
         S.vyber = new Set();
         ovladani();
         return toast("Zakázka zrušená");
@@ -2804,6 +2888,14 @@ details.st-rozbal > summary {
       if (el.tagName === "A") e.preventDefault();
       akce(el.dataset.a, el);
     });
+    obsah.addEventListener("input", (e) => {
+      if (e.target.id === "nv-duvod" && S.sheet) S.sheet.duvod = e.target.value;
+    });
+    obsah.addEventListener("change", (e) => {
+      if (e.target.id !== "nv-cas" || !S.sheet) return;
+      S.sheet.cas = e.target.value.replace(/^0/, "");
+      kresli();
+    });
     obsah.addEventListener("keydown", (e) => {
       if (e.target.id !== "nv-pole") return;
       if (e.key === "Enter" && e.target.tagName === "INPUT") uloz();
@@ -2829,7 +2921,8 @@ details.st-rozbal > summary {
       const el = e.target.closest("[data-ukaz]");
       if (!el) return;
       e.preventDefault();
-      nastav(JSON.parse(el.dataset.ukaz));
+      // Každé „Ukaž" začíná z běžných dat v okně, ať nezdědí zátěž z předchozího.
+      nastav({ nejhorsi: false, cela: false, ...JSON.parse(el.dataset.ukaz) });
       $("#nahled").scrollIntoView({ behavior: "smooth", block: "start" });
     });
     // Snímky dnešní appky: klik zvětší snímek na místě (odkaz ven by v artifactu nefungoval).

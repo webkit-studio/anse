@@ -12,11 +12,13 @@ const SNIMKY = arg('snimky', 'vyber');
 const URL = arg('url', 'file://' + path.resolve(__dirname, '..', 'nahled.html'));
 
 const STAVY = [
-  ['k_zamereni', 'zamereno'], ['k_zamereni', 'pred'], ['k_zamereni', 'kancelar'],
+  ['k_zamereni', 'zamereno'], ['k_zamereni', 'pred'], ['k_zamereni', 'kancelar'], ['k_zamereni', 'bezTechnika'],
   ['k_naceneni', 'prazdne'], ['k_naceneni', 'spolecny'], ['k_naceneni', 'rozpracovano'], ['k_naceneni', 'vyplneno'],
-  ['k_montazi', 'bez'], ['k_montazi', 's'], ['k_montazi', 'posun'],
+  ['k_montazi', 'bez'], ['k_montazi', 's'], ['k_montazi', 'posun'], ['k_montazi', 'dnes'],
   ['k_fakturaci', ''], ['hotovo', ''], ['zruseno', ''],
 ];
+/* Zakázku, kde není přidělený, technik v appce nevidí. */
+const JEN_KANCELAR = ['kancelar', 'bezTechnika'];
 const KDO = { 'kancelar-pc': [1024, 1280, 1440, 1920], 'kancelar-tel': [320, 360, 390, 430], 'technik-tel': [320, 360, 390, 430] };
 
 /* Běží ve stránce. Vrací { chyby, varovani, mira }. */
@@ -63,6 +65,23 @@ function kontrola() {
   for (const el of obsah.querySelectorAll('.nv-nb')) if (el.getClientRects().length > 1) chyby.push(`zalomené datum nebo částka: „${el.textContent}"`);
   const hl = [...obsah.querySelectorAll('.nv-hlaska')].map((h) => Math.round(h.getBoundingClientRect().height * 10) / 10);
   hl.forEach((h, i) => { if (h !== 48) varovani.push(`hláška ${i + 1} má ${h} px (čipy se zalomily)`); });
+  // Ikona hlášky sedí na prvním řádku textu, i když se hláška zalomí.
+  for (const h of obsah.querySelectorAll('.nv-hlaska')) {
+    const ik = h.querySelector(':scope > svg').getBoundingClientRect();
+    // Text je blok s odsazením: střed prvního řádku = horní okraj + odsazení + půl řádku.
+    const sp = h.querySelector('.nv-hlaska-telo > span'), cs = getComputedStyle(sp);
+    const stredRadku = sp.getBoundingClientRect().top + parseFloat(cs.paddingTop) + parseFloat(cs.lineHeight) / 2;
+    const d = Math.abs(ik.top + ik.height / 2 - stredRadku);
+    if (d > 2.5) chyby.push(`ikona hlášky je ${Math.round(d)} px mimo první řádek`);
+  }
+  // Název položky ani její druhý řádek se na telefonu neořezávají.
+  for (const el of obsah.querySelectorAll('.item-row .card-title, .item-row .card-sub')) if (el.scrollWidth > el.clientWidth + 1) chyby.push(`oříznutý text položky: ${kdo(el)}`);
+  // Oranžové „nezadáno" vidí jen ten, kdo údaj doplňuje.
+  const st = window.D02.stav;
+  if (st.kdo === 'technik-tel' && st.faze === 'k_naceneni' && obsah.querySelector('.nv-chybi')) chyby.push('technik vidí oranžové „nezadáno", které nemůže doplnit');
+  // Zrušit a Smazat nesmí vypadat stejně.
+  const smaz = obsah.querySelector('.nv-smazat'), zrus = obsah.querySelector('.nv-servis .order-delete');
+  if (smaz && zrus && getComputedStyle(smaz).color === getComputedStyle(zrus).color) chyby.push('Smazat a Zrušit mají stejnou barvu');
   if (touch) for (const el of obsah.querySelectorAll('button, a.btn, a.card-link, .back-btn, a.disclosure')) {
     const r = el.getBoundingClientRect();
     if (r.width && r.height < 43.5 && !el.disabled) chyby.push(`dotykový cíl ${Math.round(r.height)} px: ${kdo(el)}`);
@@ -96,6 +115,7 @@ function kontrola() {
   const vysledky = [];
   let snimku = 0;
   for (const [kdo, sirky] of Object.entries(KDO)) for (const [faze, varianta] of STAVY) for (const nejhorsi of [false, true]) for (const sirka of sirky) {
+    if (kdo === 'technik-tel' && faze === 'k_zamereni' && JEN_KANCELAR.includes(varianta)) continue;
     await p.evaluate((s) => window.D02.nastav(s), { kdo, faze, varianta, sirka, nejhorsi, cela: true });
     await p.waitForTimeout(40);
     const k = await p.evaluate(kontrola);

@@ -152,6 +152,7 @@
       ["zamereno", "Zaměřeno"],
       ["pred", "Před zaměřením"],
       ["kancelar", "Měří kancelář"],
+      ["bezTechnika", "Bez technika"],
     ],
     k_naceneni: [
       ["prazdne", "Nic nezadáno"],
@@ -163,6 +164,7 @@
       ["bez", "Bez termínu montáže"],
       ["s", "S termínem"],
       ["posun", "Dodání se posunulo"],
+      ["dnes", "Den montáže"],
     ],
     k_fakturaci: [],
     hotovo: [],
@@ -174,6 +176,9 @@
     "technik-tel": { role: "technik", jmeno: "Jakub Svoboda", zar: "tel", popis: "Technik · telefon" },
   };
   const SIRKY = { pc: [1024, 1280, 1440, 1920], tel: [320, 360, 390, 430] };
+  /** Zakázku, kde technik není přidělený, technik vůbec nevidí. */
+  const JEN_KANCELAR = new Set(["kancelar", "bezTechnika"]);
+  const variantyPro = (faze, d) => VARIANTY[faze].filter(([v]) => d.role !== "technik" || !JEN_KANCELAR.has(v));
 
   /** Zakázka v dané fázi a variantě. */
   function zakazka(faze, varianta, nejhorsi) {
@@ -196,6 +201,14 @@
         o.email = "";
       }
       if (varianta === "kancelar") o.technici = ["Marek Konderla"];
+      // Čerstvě založená zakázka: kancelář ještě nikoho nepřidělila.
+      if (varianta === "bezTechnika") {
+        o.technici = [];
+        o.mistnosti = [];
+        o.cenaPrace = "";
+        o.zamereni = null;
+        o.zamereniCas = "";
+      }
     }
     if (faze === "k_naceneni" || faze === "zruseno") {
       if (varianta !== "prazdne" && faze !== "zruseno") o.cenaZak = cena;
@@ -214,6 +227,11 @@
         o.podepsano = o.montaz;
       }
       if (faze === "hotovo") o.faktura = "FV-2027-0012";
+      // Den montáže: zboží je doma, chybí už jen podpis zákazníka.
+      if (faze === "k_montazi" && varianta === "dnes") {
+        o.montaz = DNES;
+        polozky(o).forEach((i) => (i.dodani = "2026-12-04"));
+      }
     }
     if (faze === "zruseno") {
       o.zrusenoV = "k_naceneni";
@@ -237,7 +255,6 @@
     vyber: new Set(),
     edit: null,
     sheet: null,
-    rusim: false,
     mazu: false,
     melChybet: false,
     toast: "",
@@ -246,6 +263,8 @@
   const prideleny = (o, d) => o.technici.includes(d.jmeno);
   /** Čeká zakázka na toho, kdo se dívá? Jen tehdy je hlavní tlačítko zelené. */
   function cekaNaDivaka(o, d) {
+    // Bez technika čeká zakázka na kancelář: musí někoho přidělit.
+    if (o.faze === "k_zamereni" && !o.technici.length) return d.role === "kancelar";
     if (o.faze === "k_zamereni" || o.faze === "k_montazi") return d.role === "technik" || prideleny(o, d);
     if (o.faze === "k_naceneni" || o.faze === "k_fakturaci") return d.role === "kancelar";
     return false;
@@ -302,7 +321,7 @@
       h.push({
         druh: "zruseno",
         glyf: "dead",
-        html: `Zrušil ${esc(o.zrusil)} ${datum(o.zrusenoKdy)}. Důvod: ${esc(o.duvod)}`,
+        html: `<span>Zrušil ${esc(o.zrusil)} ${datum(o.zrusenoKdy)}. Důvod: ${esc(o.duvod)}</span>`,
       });
       return h;
     }
@@ -315,8 +334,9 @@
           .map((x) => `<button type="button" class="blocking-go" data-a="chip" data-k="${x.k}">${x.t}</button>`)
           .join("")}`,
       });
-    } else if (S.melChybet && cekaNaDivaka(o, d)) {
-      h.push({ druh: "klid", glyf: "done", html: "Nic nechybí." });
+    } else if (S.melChybet) {
+      // Kdo doplnil poslední údaj, tomu řádek nezmizí: obsah pod ním neposkočí.
+      h.push({ druh: "klid", glyf: "done", html: "<span>Nic nechybí.</span>" });
     }
     const pozde = dodaniPoMontazi(o);
     if (pozde) {
@@ -327,11 +347,11 @@
       });
     }
     const technikuv = o.faze === "k_zamereni" || o.faze === "k_montazi";
-    if (technikuv && d.role === "kancelar" && !prideleny(o, d)) {
-      h.push({ druh: "klid", glyf: "wait", html: "Čeká na technika." });
-      h.push({ druh: "klid", glyf: "idle", html: "Nejsi technik této zakázky." });
+    if (technikuv && d.role === "kancelar" && o.technici.length && !prideleny(o, d)) {
+      h.push({ druh: "klid", glyf: "wait", html: "<span>Čeká na technika.</span>" });
+      h.push({ druh: "klid", glyf: "idle", html: "<span>Nejsi technik této zakázky.</span>" });
     }
-    if (o.faze === "k_naceneni" && d.role === "technik") h.push({ druh: "klid", glyf: "wait", html: "Čeká na kancelář." });
+    if (o.faze === "k_naceneni" && d.role === "technik") h.push({ druh: "klid", glyf: "wait", html: "<span>Čeká na kancelář.</span>" });
     return h;
   }
 
@@ -364,7 +384,8 @@
     }
     if (f === "k_montazi") {
       if (!o.montaz) return { t: "Zadat termín montáže", a: "chip", k: "montaz" };
-      return { t: "Podepsat", a: "posun", k: "k_fakturaci", system: true };
+      // Podpis se sbírá na montáži. Do termínu jde podepsat, ale tlačítko netlačí.
+      return { t: "Podepsat", a: "posun", k: "k_fakturaci", system: true, brzy: o.montaz > DNES };
     }
     if (f === "k_fakturaci" && kanc) {
       if (b.includes("faktura")) return { t: "Doplnit číslo faktury", a: "chip", k: "faktura" };
@@ -379,7 +400,7 @@
     const out = [];
     const k = krok(o, d);
     if (k) {
-      const styl = !cekaNaDivaka(o, d) ? "btn-secondary" : k.system ? "btn-system" : "btn-primary";
+      const styl = !cekaNaDivaka(o, d) || k.brzy ? "btn-secondary" : k.system ? "btn-system" : "btn-primary";
       if (tel && o.faze === "k_zamereni" && polozky(o).length)
         out.push(`<button type="button" class="btn btn-secondary btn-narrow" data-a="polozka-nova">＋ Položka</button>`);
       out.push(`<button type="button" class="btn ${styl}" data-a="${k.a}" data-k="${k.k}">${k.t}</button>`);
@@ -440,11 +461,13 @@
       edit: f === "k_zamereni" ? "datum" : null,
     });
 
+    // Oranžové „nezadáno" vidí jen ten, kdo termín doplňuje. Technik má „—".
     let dod;
-    if (!s.pocet || (!s.ruzne.length && f !== "k_naceneni")) dod = prazdne();
+    if (!s.pocet) dod = prazdne();
+    else if (!s.chybi) dod = s.ruzne.length === 1 ? nb(datum(s.od)) : `${nb(datum(s.od))} – ${nb(datum(s.do))}`;
+    else if (f !== "k_naceneni" || !kanc) dod = prazdne();
     else if (!s.ruzne.length) dod = chybi();
-    else if (s.chybi) dod = chybi(`u${NB}${s.chybi}${NB}${sklon(s.chybi, "položky", "položek", "položek")} nezadáno`);
-    else dod = s.ruzne.length === 1 ? nb(datum(s.od)) : `${nb(datum(s.od))} – ${nb(datum(s.do))}`;
+    else dod = chybi(`u${NB}${s.chybi}${NB}${sklon(s.chybi, "položky", "položek", "položek")} nezadáno`);
     r.push({
       k: "dodani",
       label: "Termín dodání",
@@ -578,12 +601,10 @@
 
   // --- fotky, zrušení (beze změny proti appce) ---------------------------------
   const fotky = () =>
-    `<section><h2 class="card-section-title">Fotky</h2><div class="card card-pad galerie"><div><span class="field-label">Od zákazníka</span><div class="photo-grid" style="margin-top:8px"><button type="button" class="photo-add" data-a="ukazka"><span aria-hidden="true" style="font-size:20px">＋</span>Přidat</button></div></div><p class="muted t-body-s" style="margin:0">Zatím žádné fotky. Fotky ze zaměření a montáže se sem přidají samy.</p></div></section>`;
+    `<section><h2 class="card-section-title">Fotky</h2><div class="card card-pad galerie"><div><span class="field-label">Od zákazníka</span><div class="photo-grid" style="margin-top:8px"><button type="button" class="photo-add" data-a="ukazka"><span aria-hidden="true" style="font-size:20px">＋</span>Přidat</button></div></div><p class="muted t-body-s" style="margin:0">Zatím žádné fotky.</p></div></section>`;
 
-  function zruseni() {
-    if (!S.rusim) return `<button type="button" class="btn btn-ghost order-delete" data-a="zrusit">Zrušit zakázku</button>`;
-    return `<section class="field-revealed" style="display:grid;gap:8px"><textarea id="nv-duvod" rows="2" placeholder="Důvod zrušení (nutný)" aria-label="Důvod zrušení (nutný)"></textarea><div style="display:flex;gap:8px"><button type="button" class="btn btn-secondary" data-a="zrusit-zpet">Zpět</button><button type="button" class="btn btn-danger" style="flex:1" data-a="zrusit-potvrdit">Zrušit zakázku</button></div></section>`;
-  }
+  // Důvod se píše v sheetu: nic ho nepřekryje a stránka pod ním neposkočí.
+  const zruseni = () => `<button type="button" class="btn btn-ghost order-delete" data-a="zrusit">Zrušit zakázku</button>`;
   function smeZrusit(o, d) {
     if (d.role === "kancelar") return o.faze !== "hotovo" && o.faze !== "zruseno";
     return o.faze === "k_zamereni" || o.faze === "k_naceneni";
@@ -614,9 +635,7 @@
       terminy && vse.length ? `<button type="button" class="btn btn-secondary" data-a="podklady">Podklady pro dodavatele</button>` : ""
     }${f === "k_zamereni" ? `<button type="button" class="btn btn-secondary" data-a="polozka-nova">＋ Přidat položku</button>` : ""}</div></div>`;
     if (!vse.length)
-      return `<section>${hlava}<p class="muted t-body-s">${
-        f === "k_zamereni" ? "Zatím žádné položky. Zadá je technik ze zaměření, nebo je přidej sem." : "Zatím žádné položky."
-      }</p></section>`;
+      return `<section>${hlava}<p class="muted t-body-s">Zatím žádné položky.</p></section>`;
     const radky = o.mistnosti
       .map((m, mi) => {
         const cela = m.polozky.every((i) => S.vyber.has(i.id));
@@ -639,7 +658,11 @@
     const vsechny = vse.length && vse.every((i) => S.vyber.has(i.id));
     return `<section id="nv-polozky">${hlava}<div class="table-wrap"><table class="table nv-tab"><thead><tr>${
       terminy ? `<th class="nv-cb">${cb('data-a="cb-vse"', vsechny, "Vybrat všechny položky")}</th>` : ""
-    }<th>Produkt</th><th class="num nv-c-rozmery">Rozměry</th>${terminy ? '<th class="nv-datum">Dodání</th>' : ""}<th>Poznámka</th></tr></thead><tbody>${radky}</tbody></table></div></section>`;
+    }<th>Produkt</th><th class="num nv-c-rozmery">Rozměry</th>${
+      terminy
+        ? `<th class="nv-datum"><span class="nv-th-akce">Dodání${ib("tuzka", "Zadat termín dodání všem položkám", 'data-a="edit" data-klic="zakazka:dodani"', "value-row-edit")}</span></th>`
+        : ""
+    }<th>Poznámka</th></tr></thead><tbody>${radky}</tbody></table></div></section>`;
   }
 
   function lista(o, d) {
@@ -655,8 +678,9 @@
   function pc(o, d) {
     const servis = [];
     if (smeZrusit(o, d)) servis.push(zruseni());
+    // Smazání je vzácné a nevratné: šedé, stranou od Zrušit, s potvrzením.
     servis.push(
-      `<button type="button" class="btn ${S.mazu ? "btn-danger" : "btn-ghost"} order-delete" data-a="smazat">${S.mazu ? "Opravdu nenávratně smazat?" : "Smazat zakázku"}</button>`,
+      `<button type="button" class="btn ${S.mazu ? "btn-danger" : "btn-ghost nv-smazat"}" data-a="smazat">${S.mazu ? "Opravdu nenávratně smazat?" : "Smazat…"}</button>`,
     );
     return `<div class="office">${RAIL}<div class="office-main"><header class="office-head"><div class="office-head-titles"><h1 class="office-title">${esc(
       o.jmeno,
@@ -669,16 +693,20 @@
   }
 
   // --- telefon ----------------------------------------------------------------
-  function mistnosti(o) {
+  function mistnosti(o, d) {
     const f = o.faze;
     const s = dodaniSouhrn(o);
-    const ruzne = s.ruzne.length > 1;
+    const castecne = s.chybi > 0 && s.chybi < s.pocet;
+    const ruzne = s.ruzne.length > 1 || castecne;
+    const doplnuje = d.role === "kancelar" && f === "k_naceneni";
     const karty = o.mistnosti
       .map(
         (m) =>
           `<div class="card"><div class="card-pad" style="padding-bottom:6px"><span class="queue-title">${esc(m.nazev)}</span></div><div style="padding:0 6px 6px">${m.polozky
             .map((i) => {
-              const sub = `${i.s}${NB}×${NB}${i.v}${NB}mm${i.pozn ? " · " + esc(i.pozn) : ""}${ruzne && i.dodani ? ` · dodání ${datum(i.dodani)}` : ""}`;
+              const sub = `${i.s}${NB}×${NB}${i.v}${NB}mm${i.pozn ? " · " + esc(i.pozn) : ""}${
+                ruzne && i.dodani ? ` · dodání ${datum(i.dodani)}` : castecne && doplnuje ? ` · <span class="nv-chybi">dodání nezadáno</span>` : ""
+              }`;
               return `<div class="item-row"><a class="card-link" style="border-radius:var(--radius)" data-a="ukazka"><span style="flex:none;color:var(--c-text-muted)">${ico(
                 PRODUKT[i.p].ik,
                 24,
@@ -692,17 +720,17 @@
       )
       .join("");
     return `<section><h2 class="card-section-title">Místnosti</h2><div style="display:grid;gap:12px">${karty}${
-      o.mistnosti.length ? "" : `<p class="muted t-body-s">Zatím žádná položka. Přidej první, místnost si založíš rovnou v ní.</p>`
+      o.mistnosti.length ? "" : `<p class="muted t-body-s">Zatím žádné položky.</p>`
     }${f === "k_zamereni" ? `<a class="btn btn-secondary" data-a="polozka-nova">＋ Nová místnost / položka</a>` : ""}</div></section>`;
   }
 
   function tel(o, d) {
-    const ton = TON[d.role][o.faze];
+    const ton = d.role === "kancelar" && o.faze === "k_zamereni" && !o.technici.length ? "todo" : TON[d.role][o.faze];
     const nazev = d.role === "technik" && o.faze === "k_fakturaci" ? "Hotovo" : FAZE_NAZEV[o.faze];
     const t = tlacitka(o, d);
     return `<div class="tech"><div class="tech-bar"><a class="back-btn" data-a="ukazka">← Zakázky</a><span class="badge tone-${ton}">${glyf(ton)}${nazev}</span></div><div class="tech-body${
       t.length ? " tech-body-footer" : ""
-    }"><div><h1 class="t-title" style="margin:4px 0 2px">${esc(o.jmeno)}</h1><p class="muted t-body-s" style="margin:0">${esc(o.adresa)}</p></div>${hlaskyHtml(o, d)}${kartaZakaznik(o, d)}${kartaZakazka(o, d)}${mistnosti(o)}${fotky()}${smeZrusit(o, d) ? zruseni() : ""}</div>${t.length ? `<div class="tech-footer">${t.join("")}</div>` : ""}</div>`;
+    }"><div><h1 class="t-title" style="margin:4px 0 2px">${esc(o.jmeno)}</h1><p class="muted t-body-s" style="margin:0">${esc(o.adresa)}</p></div>${hlaskyHtml(o, d)}${kartaZakaznik(o, d)}${kartaZakazka(o, d)}${mistnosti(o, d)}${fotky()}${smeZrusit(o, d) ? zruseni() : ""}</div>${t.length ? `<div class="tech-footer">${t.join("")}</div>` : ""}</div>`;
   }
 
   // --- sheety (stejné komponenty jako v appce) --------------------------------
@@ -735,16 +763,23 @@
       sh.cil === "zamereni"
         ? `<div class="time-block"><span class="field-label">Čas (nepovinný)</span><div class="chips">${["8:00", "9:00", "10:00", "12:00", "14:00", "16:00"]
             .map((c) => `<button type="button" class="chip ${sh.cas === c ? "chip-active" : ""}" data-a="cas" data-cas="${c}">${c}</button>`)
-            .join("")}</div></div>`
+            .join("")}</div><input type="time" class="time-exact" id="nv-cas" value="${sh.cas ? sh.cas.padStart(5, "0") : ""}" aria-label="Přesný čas"></div>`
         : "";
     return `<div class="sheet-backdrop" data-a="sheet-zavrit"><div class="sheet sheet-date" role="dialog" aria-modal="true" aria-label="${titul}"><div class="sheet-head"><span class="sheet-title">${titul}</span><button type="button" class="sheet-close" aria-label="Zavřít" data-a="sheet-zavrit">✕</button></div><div class="sheet-scroll">${
       pozn ? `<p class="nv-sheet-pozn">${pozn}</p>` : ""
-    }<div class="chips">${[
-      ["Dnes", 0],
-      ["Zítra", 1],
-      ["Za týden", 7],
-    ]
-      .map(([t, dni]) => `<button type="button" class="chip" data-a="den" data-iso="${plus(DNES, dni)}">${t}</button>`)
+    }<div class="chips">${(sh.cil === "dodani" || sh.cil === "vyber"
+      ? [
+          ["Za 2 týdny", 14],
+          ["Za 4 týdny", 28],
+          ["Za 6 týdnů", 42],
+        ]
+      : [
+          ["Dnes", 0],
+          ["Zítra", 1],
+          ["Za týden", 7],
+        ]
+    )
+      .map(([t, dni]) => `<button type="button" class="chip ${sh.den === plus(DNES, dni) ? "chip-active" : ""}" data-a="den" data-iso="${plus(DNES, dni)}">${t}</button>`)
       .join("")}</div><div class="calendar-body"><div class="calendar-head"><button type="button" class="calendar-nav" aria-label="Předchozí měsíc" data-a="mesic" data-o="-1" ${
       sh.mesic <= DNES.slice(0, 7) ? "disabled" : ""
     }>‹</button><span class="calendar-month">${MESICE[m - 1]} ${y}</span><button type="button" class="calendar-nav" aria-label="Další měsíc" data-a="mesic" data-o="1">›</button></div><div class="calendar-grid">${grid}</div></div>${cas}</div><div class="sheet-foot"><p class="sheet-picked">${
@@ -762,6 +797,11 @@
           return `<button type="button" role="checkbox" aria-checked="${on}" class="sheet-option ${on ? "sheet-option-selected" : ""}" data-a="volba" data-v="${l}"><span class="sheet-check" aria-hidden="true">${on ? "✓" : ""}</span>${l}</button>`;
         },
       ).join("")}</div><div class="sheet-foot"><button type="button" class="btn btn-primary" data-a="sheet-ulozit">Hotovo (${sh.vyber.size})</button></div></div></div>`;
+    }
+    if (sh.typ === "zruseni") {
+      return `<div class="sheet-backdrop" data-a="sheet-zavrit"><div class="sheet" role="dialog" aria-modal="true" aria-label="Zrušit zakázku"><div class="sheet-head"><span class="sheet-title">Zrušit zakázku</span><button type="button" class="sheet-close" aria-label="Zavřít" data-a="sheet-zavrit">✕</button></div><div class="sheet-scroll"><label class="field"><span class="field-label">Důvod zrušení</span><textarea id="nv-duvod" rows="3">${esc(
+        sh.duvod,
+      )}</textarea></label></div><div class="sheet-foot"><button type="button" class="btn btn-danger btn-block" data-a="zrusit-potvrdit">Zrušit zakázku</button></div></div></div>`;
     }
     if (sh.typ === "typ") {
       return `<div class="sheet-backdrop" data-a="sheet-zavrit"><div class="sheet" role="dialog" aria-modal="true"><div class="sheet-head"><span class="sheet-title">Typ zakázky</span><button type="button" class="sheet-close" aria-label="Zavřít" data-a="sheet-zavrit">✕</button></div><div class="sheet-options">${[
@@ -810,7 +850,11 @@
         /* e-mail a tel výběr nepodporují */
       }
     }
-    if (S.rusim) $("#nv-duvod")?.focus();
+    const duvod = $("#nv-duvod");
+    if (duvod) {
+      duvod.focus();
+      duvod.setSelectionRange(duvod.value.length, duvod.value.length);
+    }
   }
 
   function rozmery() {
@@ -865,7 +909,7 @@
   }
   function ovladani() {
     const d = divak();
-    const varianty = VARIANTY[S.faze];
+    const varianty = variantyPro(S.faze, d);
     $("#nv-ovladani").innerHTML =
       skupina("Kdo se dívá", Object.entries(DIVAK).map(([k, v]) => [k, v.popis]), S.kdo, "kdo") +
       skupina("Stav", [...FAZE, "zruseno"].map((f) => [f, FAZE_NAZEV[f]]), S.faze, "faze") +
@@ -880,7 +924,6 @@
     S.vyber = new Set();
     S.edit = null;
     S.sheet = null;
-    S.rusim = false;
     S.mazu = false;
     S.melChybet = false;
     S.toast = "";
@@ -894,7 +937,12 @@
     if ("faze" in zmeny && !("varianta" in zmeny)) S.varianta = (VARIANTY[S.faze][0] || [""])[0];
     if (zar !== predZar && !("sirka" in zmeny)) S.sirka = zar === "pc" ? 1440 : SIRKY.tel.filter((s) => s <= Math.max(window.innerWidth, 390)).pop();
     if (zar !== predZar) S.vyber = new Set();
-    if ("faze" in zmeny || "varianta" in zmeny || "nejhorsi" in zmeny) novyScenar();
+    let jinaVarianta = false;
+    if (divak().role === "technik" && S.faze === "k_zamereni" && JEN_KANCELAR.has(S.varianta)) {
+      S.varianta = "zamereno";
+      jinaVarianta = true;
+    }
+    if ("faze" in zmeny || "varianta" in zmeny || "nejhorsi" in zmeny || jinaVarianta) novyScenar();
     S.edit = null;
     S.sheet = null;
     ovladani();
@@ -1021,18 +1069,15 @@
         ovladani();
         return toast("Zakázka obnovená. Vrací se tam, kde byla.");
       case "zrusit":
-        S.rusim = true;
-        return kresli();
-      case "zrusit-zpet":
-        S.rusim = false;
+        S.sheet = { typ: "zruseni", duvod: "" };
         return kresli();
       case "zrusit-potvrdit": {
         const duvod = $("#nv-duvod").value.trim();
         if (!duvod) return toast("Napiš důvod zrušení.");
+        S.sheet = null;
         Object.assign(o, { zrusenoV: o.faze, zrusil: divak().jmeno, zrusenoKdy: DNES, duvod, faze: "zruseno" });
         S.faze = "zruseno";
         S.varianta = "";
-        S.rusim = false;
         S.vyber = new Set();
         ovladani();
         return toast("Zakázka zrušená");
@@ -1131,6 +1176,14 @@
       if (el.tagName === "A") e.preventDefault();
       akce(el.dataset.a, el);
     });
+    obsah.addEventListener("input", (e) => {
+      if (e.target.id === "nv-duvod" && S.sheet) S.sheet.duvod = e.target.value;
+    });
+    obsah.addEventListener("change", (e) => {
+      if (e.target.id !== "nv-cas" || !S.sheet) return;
+      S.sheet.cas = e.target.value.replace(/^0/, "");
+      kresli();
+    });
     obsah.addEventListener("keydown", (e) => {
       if (e.target.id !== "nv-pole") return;
       if (e.key === "Enter" && e.target.tagName === "INPUT") uloz();
@@ -1156,7 +1209,8 @@
       const el = e.target.closest("[data-ukaz]");
       if (!el) return;
       e.preventDefault();
-      nastav(JSON.parse(el.dataset.ukaz));
+      // Každé „Ukaž" začíná z běžných dat v okně, ať nezdědí zátěž z předchozího.
+      nastav({ nejhorsi: false, cela: false, ...JSON.parse(el.dataset.ukaz) });
       $("#nahled").scrollIntoView({ behavior: "smooth", block: "start" });
     });
     // Snímky dnešní appky: klik zvětší snímek na místě (odkaz ven by v artifactu nefungoval).

@@ -13,12 +13,15 @@ Klikatelný návrh: odkaz je v komentáři issue #14 (soukromý artifact, Luká�
   na koho se čeká → informace. Čip se jmenuje jako řádek, kam vede.
 - **Hlavní krok dole.** Telefon: patka (jako dnes). PC: lepivá lišta `.nv-akce` místo pravého
   panelu. Tlačítko říká další krok; zelené je jen tehdy, když zakázka čeká na toho, kdo se dívá.
-- **Termín dodání po položkách.** Řádek Dodání nastaví společný termín. V tabulce položek
-  se zaškrtnou položky nebo místnosti a lišta dole nabídne „Zadat termín dodání".
-- **Sloty akcí podle karty** (příčina chyby z telefonu ve v4): Zakázka 2, Zákazník 3 na PC
+- **Termín dodání po položkách.** Tužka v řádku Termín dodání a u sloupce Dodání nastaví
+  společný termín. V tabulce položek se zaškrtnou položky nebo místnosti a lišta dole
+  nabídne „Zadat termín dodání".
+- **Zrušení a smazání.** Zrušení se ptá na důvod v sheetu. Smazání je šedé „Smazat…" na
+  opačném konci než Zrušit a potvrzuje se druhým klikem.
+- **Místa pro ikony podle karty** (příčina chyby z telefonu ve v4): Zakázka 2, Zákazník 3 na PC
   a 2 na telefonu. Akce se řadí od pravého kraje, tužka je vždy poslední.
 
-Obhajoba (připomínky 1–12, čtyři zvažované směry, ústupky, 5 otázek, řez na S06–S08) je
+Obhajoba (připomínky 1–12, čtyři zvažované směry, ústupky, 4 otázky, řez na S06–S08) je
 v artifactu a v `zdroj/stranka.html`.
 
 ## Soubory
@@ -37,6 +40,8 @@ v artifactu a v `zdroj/stranka.html`.
 | `nastroje/css-pro-nahled.py` | CSS appky → `@container`, aby náhled šel v libovolné šířce |
 | `nastroje/sestav.py` | sestaví `index.html`; `--lokalne` přidá `nahled.html` s kostrou stránky |
 | `nastroje/snimky.cjs` | všechny stavy × šířky: měření geometrie + snímky |
+| `nastroje/klikani.cjs` | proklikání hlavních toků (60 kroků) se snímky |
+| `nastroje/stranka.cjs` | stránka návrhu na PC a telefonu: není širší než obrazovka |
 | `nastroje/snimky-pred.cjs`, `snimek-karty.cjs` | snímky dnešní appky a výřez karty |
 
 ## Jak to spustit
@@ -44,7 +49,9 @@ v artifactu a v `zdroj/stranka.html`.
 ```bash
 python3 nastroje/sestav.py --lokalne          # index.html + nahled.html (otevři v prohlížeči)
 PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium \
-  node nastroje/snimky.cjs /tmp/d02-snimky --snimky=vse   # 312 kombinací, kontrola + snímky
+  node nastroje/snimky.cjs /tmp/d02-snimky --snimky=vse   # 344 kombinací, kontrola + snímky
+PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium node nastroje/klikani.cjs /tmp/d02-klik
+PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium node nastroje/stranka.cjs /tmp/d02-stranka
 ```
 
 Ve stránce je `window.D02.nastav({ kdo, faze, varianta, sirka, nejhorsi, cela })` – stejný

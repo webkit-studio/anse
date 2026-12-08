@@ -76,11 +76,12 @@
 }
 
 .nv-hlaska {
+  /* První řádek hlášky má vždy 44 px (čip jako dotykový cíl). S 1 px odsazením
+     a 1 px linkou dává řádek 48 px, s čipem i bez něj. */
+  --nv-radek: 44px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  /* 48 = čip 44 px (dotykový cíl) + 2× 1 px odsazení + 2× 1 px linka. Řádek bez
-     čipu má stejnou výšku, takže se hlášky skládají do stejného rytmu. */
   min-height: 48px;
   padding: 1px 14px;
   border: 1px solid transparent;
@@ -90,8 +91,11 @@
   line-height: 1.35;
 }
 
+/* Ikona sedí na prvním řádku, i když se text nebo čipy zalomí. Nikdy nevisí
+   uprostřed vyšší hlášky. */
 .nv-hlaska > svg {
   flex: none;
+  margin-top: calc((var(--nv-radek) - 14px) / 2);
 }
 
 .nv-hlaska-telo {
@@ -100,6 +104,12 @@
   align-items: center;
   gap: 4px 8px;
   min-width: 0;
+}
+
+/* Text má nad sebou a pod sebou tolik místa, aby jeho první řádek byl ve
+   středu 44 px. Delší text roste dolů po řádcích. */
+.nv-hlaska-telo > span {
+  padding-block: calc((var(--nv-radek) - 1.35em) / 2);
 }
 
 /* co brání posunu */
@@ -234,6 +244,13 @@
   min-height: 100dvh;
 }
 
+/* Toast stojí nad lištou s krokem, stejně jako nad patkou na telefonu. */
+@media (min-width: 1024px) {
+  .toast-stack {
+    bottom: calc(var(--tap) + 3 * var(--sp-3));
+  }
+}
+
 /* --- 6. Položky: místnosti, výběr, termín dodání ---------------------------- */
 .nv-pocet {
   margin-left: 8px;
@@ -308,6 +325,41 @@
   padding-left: 28px;
 }
 
+/* Tužka u názvu sloupce: termín dodání všem položkám najednou. */
+.nv-th-akce {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Užší okno: rozměr a termín jen tak široké, jak je třeba. Místo dostane
+   název produktu a poznámka. */
+@media (max-width: 1279px) {
+  .nv-tab td.nv-produkt {
+    width: 42%;
+  }
+
+  .nv-tab .nv-c-rozmery {
+    width: 112px;
+  }
+
+  .nv-tab th.nv-datum,
+  .nv-tab td.nv-datum {
+    width: 132px;
+    padding-left: 14px;
+  }
+}
+
+/* Položka na telefonu: název i druhý řádek se lámou, neořezávají se. Technik
+   musí poznat produkt, rozměr i poznámku bez otevření položky. */
+.item-row .card-title,
+.item-row .card-sub {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
 /* --- 7. Servisní akce na konci stránky (PC) --------------------------------- */
 .nv-servis {
   display: flex;
@@ -316,8 +368,14 @@
   align-items: flex-start;
 }
 
-.nv-servis .field-revealed {
-  width: min(100%, 440px);
+/* Smazání je vzácné a nevratné: šedé, na opačném konci než Zrušit. */
+.nv-servis > :last-child {
+  margin-left: auto;
+}
+
+.btn-ghost.nv-smazat {
+  color: var(--c-text-muted);
+  font-weight: 500;
 }
 
 /* --- 8. Sheet se soubory pro dodavatele ------------------------------------- */
